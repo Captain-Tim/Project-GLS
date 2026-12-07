@@ -1,0 +1,781 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="keywords" content="probability, linear-algebra, awgn"><title>Random Vectors, Noise &amp; Probability | Project-GLS</title><style>
+:root {
+  --paper: #f5f0e5;
+  --paper-panel: #fffcf4;
+  --ink: #1c2b46;
+  --text: #4a4a44;
+  --muted: #797f8b;
+  --teal: #117a65;
+  --teal-dark: #0e6754;
+  --line: #b0a99c;
+  --line-soft: #e6e0d3;
+  --grid: rgba(164, 144, 106, 0.15);
+  --side: 248px;
+  --content: 1120px;
+  --content-padding: clamp(1.5rem, 4vw, 3.4rem);
+  --measure: none;
+  --display: "Source Serif 4", "Noto Sans TC", Georgia, serif;
+  --sans: "Noto Sans TC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fs-section: 1.32rem;
+  --fs-group: 1.08rem;
+  --fs-item: 1rem;
+  --fs-body: 0.95rem;
+  --fs-aux: 0.88rem;
+  --fs-caption: 0.78rem;
+  --fs-tag: 0.68rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-attachment: fixed;
+  background-size: 14px 14px;
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(17, 122, 101, 0.18);
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), #5cc0a8);
+  box-shadow: 0 0 8px rgba(17, 122, 101, 0.4);
+  transition: width 80ms linear;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar:hover {
+  scrollbar-color: rgba(17, 122, 101, 0.4) transparent;
+}
+
+.sidebar-brand {
+  display: block;
+  padding: 1.4rem 1.4rem 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sidebar-brand__name {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.sidebar-brand__edition {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.side-toc {
+  padding: 0.4rem 0 2rem;
+}
+
+.side-toc__label {
+  padding: 0.9rem 1.4rem 0.45rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.side-toc a {
+  display: block;
+  border-left: 2px solid transparent;
+  padding: 0.34rem 1.4rem;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 130ms, border-color 130ms, background-color 130ms;
+}
+
+.side-toc a.sub {
+  padding-left: 2.2rem;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.side-toc a:hover,
+.side-toc a.active {
+  border-left-color: var(--teal);
+  color: var(--teal-dark);
+  background: rgba(17, 122, 101, 0.05);
+}
+
+.side-toc a.active {
+  font-weight: 700;
+}
+
+.main {
+  width: 100%;
+  max-width: calc(100vw - var(--side));
+  min-width: 0;
+}
+
+.site-header {
+  padding: 2.2rem var(--content-padding) 1.2rem;
+}
+
+.site-header__kicker {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.site-header h1 {
+  margin: 0.55rem 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.site-header p {
+  min-height: 1.25rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.signal {
+  position: relative;
+  width: 200px;
+  height: 2px;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(17, 122, 101, 0.18);
+}
+
+.signal::after {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  content: "";
+  animation: signal-sweep 3.4s ease-in-out infinite;
+}
+
+@keyframes signal-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(290%); }
+}
+
+.chapter-nav {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  gap: 0.1rem;
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+  padding: 0.25rem var(--content-padding) 0;
+  background: rgba(245, 240, 229, 0.93);
+  backdrop-filter: blur(12px);
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.chapter-nav a {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding: 0.6rem 0.85rem;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 150ms, border-color 150ms;
+}
+
+.chapter-nav a:hover {
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+
+.chapter-nav a.active {
+  border-bottom-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content);
+  padding: 2rem var(--content-padding) 5.5rem;
+}
+
+.spec-section {
+  max-width: var(--measure);
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem 2.2rem 2.2rem;
+  background: var(--paper-panel);
+  box-shadow: 0 1px 2px rgba(28, 43, 70, 0.04), 0 12px 30px rgba(28, 43, 70, 0.07);
+}
+
+.spec-section > :first-child {
+  margin-top: 0;
+}
+
+.spec-section h2,
+.spec-section h3,
+.spec-section h4 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.2;
+  scroll-margin-top: 4.5rem;
+}
+
+.spec-section h2 {
+  margin: 0 0 1.2rem;
+  font-size: var(--fs-section);
+}
+
+.spec-section h3 {
+  margin: 2.6rem 0 0.6rem;
+  font-size: var(--fs-group);
+}
+
+.spec-section h4 {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--fs-item);
+}
+
+.spec-section p,
+.spec-section ul,
+.spec-section ol,
+.spec-section blockquote,
+.spec-section pre,
+.spec-section .table-wrap,
+.spec-section figure {
+  max-width: var(--measure);
+}
+
+.spec-section p {
+  margin: 0.9rem 0 0;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+.spec-section ul,
+.spec-section ol {
+  margin: 0.9rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.spec-section li {
+  font-size: var(--fs-body);
+  margin: 0.35rem 0;
+  text-wrap: pretty;
+}
+
+.spec-section li::marker {
+  color: var(--teal);
+}
+
+span[title] {
+  cursor: help;
+}
+
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--teal);
+  padding: 0.7rem 1rem 0.75rem;
+  background: rgba(17, 122, 101, 0.06);
+  font-size: var(--fs-aux);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  margin: 1.2rem 0 0.4rem;
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 0.2rem 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-aux);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom-color: var(--line);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spec-section tbody tr:hover td {
+  background: rgba(17, 122, 101, 0.09);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+figure {
+  margin: 1.4rem 0;
+  overflow: hidden;
+  border: 1px solid #ddd5c6;
+  border-radius: 10px;
+  padding: 1rem 1.2rem 0.9rem;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-box {
+  fill: #fffdf6;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.svg-box--switch {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-box--tl {
+  fill: #dde7f5;
+  stroke: #2f5d9e;
+}
+
+.svg-box--dll {
+  fill: #f6e4cf;
+  stroke: #c27c0e;
+}
+
+.svg-box--phy {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-label {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.svg-note,
+.svg-mono,
+.svg-safe,
+.svg-risk {
+  font-family: var(--sans);
+  font-size: 11.5px;
+}
+
+.svg-note {
+  fill: var(--ink);
+}
+
+.svg-mono {
+  fill: var(--teal-dark);
+  font-weight: 500;
+}
+
+.svg-safe {
+  fill: var(--teal-dark);
+}
+
+.svg-risk {
+  fill: #a33b3b;
+  font-weight: 500;
+}
+
+.svg-bus {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+
+.svg-link {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.svg-port {
+  stroke-width: 1.6;
+}
+
+.svg-port--up {
+  fill: #2f5d9e;
+  stroke: #2f5d9e;
+}
+
+.svg-port--down {
+  fill: #c27c0e;
+  stroke: #c27c0e;
+}
+
+.svg-port--up-pseudo {
+  fill: #fffdf6;
+  stroke: #2f5d9e;
+}
+
+.svg-port--down-pseudo {
+  fill: #fffdf6;
+  stroke: #c27c0e;
+}
+
+figcaption {
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  font-size: var(--fs-aux);
+  font-weight: 700;
+}
+
+figcaption span {
+  display: block;
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+}
+
+.figure--topology-map .svg-label {
+  font-size: 15px;
+}
+
+.figure--topology-map .svg-label[font-size="17"] {
+  font-size: 17px;
+}
+
+.figure--topology-map .svg-note,
+.figure--topology-map .svg-mono {
+  font-size: 13.5px;
+}
+
+/* 圖內文字和正文同大：版面最寬時 viewBox 1000 縮放為約 0.9 倍，17px 約等於正文的 15.2px */
+.figure--body-text .svg-label,
+.figure--body-text .svg-note,
+.figure--body-text .svg-mono,
+.figure--body-text .svg-safe,
+.figure--body-text .svg-risk {
+  font-size: 17px;
+}
+
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 1.4rem 0 0.4rem;
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-grid li {
+  border-left: 2px solid var(--teal);
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.step-grid strong {
+  display: block;
+  color: var(--ink);
+}
+
+pre {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 1rem;
+  background: rgba(21, 42, 73, 0.045);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  border-radius: 4px;
+  padding: 0.08rem 0.3rem;
+  color: var(--ink);
+  background: rgba(21, 42, 73, 0.07);
+}
+
+hr {
+  max-width: var(--measure);
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.landing-page {
+  min-height: 100vh;
+}
+
+.landing {
+  width: min(1040px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 5rem 0;
+}
+
+.landing__header {
+  margin-bottom: 2.4rem;
+}
+
+.landing h1 {
+  margin: 0.35rem 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.landing__header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.chapter-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.4rem;
+  color: var(--text);
+  background: var(--paper-panel);
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+}
+
+.chapter-card__number {
+  color: var(--teal-dark);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapter-card h2 {
+  margin: 0.4rem 0;
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.chapter-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main {
+    max-width: 100vw;
+  }
+
+  .sidebar-brand {
+    min-height: auto;
+  }
+
+  .side-toc {
+    display: flex;
+    gap: 0.2rem;
+    overflow-x: auto;
+    padding: 0 1rem 0.8rem;
+  }
+
+  .side-toc__label {
+    display: none;
+  }
+
+  .side-toc a,
+  .side-toc a.sub {
+    flex: 0 0 auto;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .side-toc a:hover,
+  .side-toc a.active {
+    border-bottom-color: var(--teal);
+  }
+
+  .figure-row,
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.svg-box--lane0 {
+  fill: #dde7f5;
+  stroke: #2f5d9e;
+}
+
+.svg-box--lane1 {
+  fill: #f6e4cf;
+  stroke: #c27c0e;
+}
+
+.svg-box--lane2 {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-box--lane3 {
+  fill: #ece1f0;
+  stroke: #7a4a8c;
+}
+
+[data-release-page][hidden] { display: none; }
+  
+.equation{margin:1.1rem 0;padding:.25rem 0;color:var(--ink);font-family:var(--display);font-size:clamp(1rem,2.1vw,1.27rem);overflow-x:auto;text-align:center;white-space:nowrap}.sim{border:1px solid var(--line-soft);border-radius:10px;padding:1.2rem;margin:1rem 0}.sim label{display:flex;justify-content:space-between;color:var(--ink);font-weight:700}.sim input{width:100%;accent-color:var(--teal);margin:1rem 0}.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.sim-grid div{padding:.8rem;border-top:2px solid #2f5d9e}.sim-grid div+div{border-color:#b97516}.sim-grid strong,.sim-grid small{display:block}.sim-grid strong{font:600 1.5rem var(--mono);color:var(--ink)}.spec-section{scroll-margin-top:3rem}.content{padding-top:1rem}.site-header h1{max-width:900px}.side-toc a{padding-block:.65rem}.site-header p{font-size:.9rem}.svg-note{font-size:13px}.equation sub,.equation sup{font-size:.72em}@media(max-width:600px){.spec-section{padding:1.1rem}.content{padding-inline:.75rem}.site-header{padding-inline:1rem}.sim-grid{gap:.4rem}.sim-grid strong{font-size:1.1rem}figure{padding:.5rem}td:first-child{white-space:normal}}@media print{.sidebar,.scroll-progress,.sim input{display:none}.layout{display:block}.main{max-width:none}.content{max-width:none}.spec-section{box-shadow:none;break-inside:auto}figure,.table-wrap{break-inside:avoid}body{background:white}}
+.equation{white-space:normal;text-align:left;font-size:clamp(1rem,2vw,1.2rem)}.equation .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#power">Power 與 Noise Variance</a><a href="#isotropy">AWGN 與各向同性</a><a href="#joint">Marginal 與 Joint Distribution</a><a href="#connections">Connections</a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / MATHEMATICAL-FOUNDATIONS</div><h1>Random Vectors, Noise &amp; Probability</h1><p>probability · linear-algebra · awgn</p></header><main class="content"><article class="spec-section" id="power"><h2>01. Power 與 Noise Variance</h2><p>實數隨機訊號 \(s\) 的平均功率為 \(\mathbb E[s^2]\)。若零均值，功率等於 Variance。</p><p>設 \(\mathbf n=(n_1,\ldots,n_d)^T\) 為零均值、互不相關且各分量 variance 為 \(\sigma^2\) 的 Noise，\(\mathbf w\) 為確定權重向量。</p>\[\begin{aligned}\mathbb E[(\mathbf w^T\mathbf n)^2]&=\sum_i w_i^2\mathbb E[n_i^2]+2\sum_{i<j}w_iw_j\mathbb E[n_in_j]\\&=\sigma^2\|\mathbf w\|^2.\end{aligned}\]<p>獨立與零均值可使 Cross Term 為零，但此二階矩推導只需不相關與零均值，不需 Gaussian。</p></article><article class="spec-section" id="isotropy"><h2>02. AWGN 與各向同性</h2><p>AWGN 模型取 \(\mathbf n\sim\mathcal N(\mathbf0,\sigma^2\mathbf I)\)。對任意單位方向 \(\mathbf u\)，\(\mathbf u^T\mathbf n\sim\mathcal N(0,\sigma^2)\)。例如旋轉 45°，新座標為 \((n_1+n_2)/\sqrt2\) 與 \((-n_1+n_2)/\sqrt2\)，各自的 variance 仍為 \(\sigma^2\)。</p><p>三維 Noise 投影至 XY 平面後，期望總能量由 \(3\sigma^2\) 變為 \(2\sigma^2\)，但 X、Y 方向各自的 variance 仍為 \(\sigma^2\)。投影消除維度，而不是等比例衰減每個保留方向的 Noise。</p><p>Gaussian Joint PDF 為：</p>\[f_{\mathbf N}(\mathbf n)=(2\pi\sigma^2)^{-d/2}\exp[-\|\mathbf n\|^2/(2\sigma^2)].\]<p>密度只取決於向量長度，等高線為球面。PDF 是密度，不是單點機率。</p></article><article class="spec-section" id="joint"><h2>03. Marginal 與 Joint Distribution</h2><p>各 Symbol 等機率並不代表各 Sequence 等機率。</p><table><thead><tr><th>Sequence</th><th>獨立</th><th>不獨立</th></tr></thead><tbody><tr><td>00</td><td>25%</td><td>40%</td></tr><tr><td>01</td><td>25%</td><td>10%</td></tr><tr><td>10</td><td>25%</td><td>10%</td></tr><tr><td>11</td><td>25%</td><td>40%</td></tr></tbody></table><p>兩欄的每個 Bit 都有 50% 的邊際機率，但第二欄 \(P(X_2=0|X_1=0)=0.8\)。一般應使用 \(P(A,B)=P(A)P(B|A)\)，只有獨立才可換成邊際機率的乘積。</p><p>對完整 Binary Alphabet 的所有長度 \(N\) 序列，均勻先驗等價於各 Symbol 等機率且聯合獨立，此時每一特定序列的機率均為 \(2^{-N}\)。若候選集合因編碼而受限，均勻的候選先驗不必意味 Symbols 獨立。</p></article><article class="spec-section" id="connections"><h2>Connections</h2><p><a href="../../mathematical-foundations/orthogonal-projection/">Orthogonal Projection</a> — 由單位方向上的內積解釋 Noise Power。</p><p><a href="../../detection-and-estimation/matched-filter/">Matched Filter</a> — Noise 的二階矩決定 Combining 後的 SNR。</p><p><a href="../../detection-and-estimation/map-ml/">MAP &amp; ML Detection</a> — Gaussian Joint PDF 與均勻序列先驗分別導出不同的決策等價關係。</p></article></main></div></div><script>document.addEventListener('DOMContentLoaded',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.querySelector('.content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});</script></body></html>
