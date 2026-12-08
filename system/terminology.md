@@ -12,6 +12,7 @@
 | jointly independent | 聯合獨立 |
 | equally likely | 等機率 |
 | marginal distribution | 邊際分布 |
+| marginal probability | 邊際機率 |
 | joint distribution | 聯合分布 |
 | direct sum | 直和 |
 | orthogonal complement | 正交補空間 |
