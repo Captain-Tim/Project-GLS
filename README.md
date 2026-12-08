@@ -35,5 +35,6 @@ Consolidate 完成後，對值得長期保留的知識安排 Day 1、Day 7、Day
 
 - [Design principles](system/principles.md)
 - [Writing style](system/writing-style.md)
+- [Terminology](system/terminology.md)
 
 網站採用原生 HTML、CSS 與 JavaScript，GitHub Pages 的發布來源為 main / docs（需於 Repository Settings 啟用）。
