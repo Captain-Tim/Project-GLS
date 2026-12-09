@@ -1,0 +1,795 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="keywords" content="linear-algebra, quadratic-form, geometry, energy"><title>Quadratic Form | Project-GLS</title><style>
+:root {
+  --paper: #f5f0e5;
+  --paper-panel: #fffcf4;
+  --ink: #1c2b46;
+  --text: #4a4a44;
+  --muted: #797f8b;
+  --teal: #117a65;
+  --teal-dark: #0e6754;
+  --line: #b0a99c;
+  --line-soft: #e6e0d3;
+  --grid: rgba(164, 144, 106, 0.15);
+  --side: 248px;
+  --content: 1120px;
+  --content-padding: clamp(1.5rem, 4vw, 3.4rem);
+  --measure: none;
+  --display: "Source Serif 4", "Noto Sans TC", Georgia, serif;
+  --sans: "Noto Sans TC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fs-section: 1.32rem;
+  --fs-group: 1.08rem;
+  --fs-item: 1rem;
+  --fs-body: 0.95rem;
+  --fs-aux: 0.88rem;
+  --fs-caption: 0.78rem;
+  --fs-tag: 0.68rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-attachment: fixed;
+  background-size: 14px 14px;
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(17, 122, 101, 0.18);
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), #5cc0a8);
+  box-shadow: 0 0 8px rgba(17, 122, 101, 0.4);
+  transition: width 80ms linear;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar:hover {
+  scrollbar-color: rgba(17, 122, 101, 0.4) transparent;
+}
+
+.sidebar-brand {
+  display: block;
+  padding: 1.4rem 1.4rem 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sidebar-brand__name {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.sidebar-brand__edition {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.side-toc {
+  padding: 0.4rem 0 2rem;
+}
+
+.side-toc__label {
+  padding: 0.9rem 1.4rem 0.45rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.side-toc a {
+  display: block;
+  border-left: 2px solid transparent;
+  padding: 0.34rem 1.4rem;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 130ms, border-color 130ms, background-color 130ms;
+}
+
+.side-toc a.sub {
+  padding-left: 2.2rem;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.side-toc a:hover,
+.side-toc a.active {
+  border-left-color: var(--teal);
+  color: var(--teal-dark);
+  background: rgba(17, 122, 101, 0.05);
+}
+
+.side-toc a.active {
+  font-weight: 700;
+}
+
+.main {
+  width: 100%;
+  max-width: calc(100vw - var(--side));
+  min-width: 0;
+}
+
+.site-header {
+  padding: 2.2rem var(--content-padding) 1.2rem;
+}
+
+.site-header__kicker {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.site-header h1 {
+  margin: 0.55rem 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.site-header p {
+  min-height: 1.25rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.signal {
+  position: relative;
+  width: 200px;
+  height: 2px;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(17, 122, 101, 0.18);
+}
+
+.signal::after {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  content: "";
+  animation: signal-sweep 3.4s ease-in-out infinite;
+}
+
+@keyframes signal-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(290%); }
+}
+
+.chapter-nav {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  gap: 0.1rem;
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+  padding: 0.25rem var(--content-padding) 0;
+  background: rgba(245, 240, 229, 0.93);
+  backdrop-filter: blur(12px);
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.chapter-nav a {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding: 0.6rem 0.85rem;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 150ms, border-color 150ms;
+}
+
+.chapter-nav a:hover {
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+
+.chapter-nav a.active {
+  border-bottom-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content);
+  padding: 2rem var(--content-padding) 5.5rem;
+}
+
+.spec-section {
+  max-width: var(--measure);
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem 2.2rem 2.2rem;
+  background: var(--paper-panel);
+  box-shadow: 0 1px 2px rgba(28, 43, 70, 0.04), 0 12px 30px rgba(28, 43, 70, 0.07);
+}
+
+.spec-section > :first-child {
+  margin-top: 0;
+}
+
+.spec-section h2,
+.spec-section h3,
+.spec-section h4 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.2;
+  scroll-margin-top: 4.5rem;
+}
+
+.spec-section h2 {
+  margin: 0 0 1.2rem;
+  font-size: var(--fs-section);
+}
+
+.spec-section h3 {
+  margin: 2.6rem 0 0.6rem;
+  font-size: var(--fs-group);
+}
+
+.spec-section h4 {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--fs-item);
+}
+
+.spec-section p,
+.spec-section ul,
+.spec-section ol,
+.spec-section blockquote,
+.spec-section pre,
+.spec-section .table-wrap,
+.spec-section figure {
+  max-width: var(--measure);
+}
+
+.spec-section p {
+  margin: 0.9rem 0 0;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+.spec-section ul,
+.spec-section ol {
+  margin: 0.9rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.spec-section li {
+  font-size: var(--fs-body);
+  margin: 0.35rem 0;
+  text-wrap: pretty;
+}
+
+.spec-section li::marker {
+  color: var(--teal);
+}
+
+span[title] {
+  cursor: help;
+}
+
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--teal);
+  padding: 0.7rem 1rem 0.75rem;
+  background: rgba(17, 122, 101, 0.06);
+  font-size: var(--fs-aux);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  margin: 1.2rem 0 0.4rem;
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 0.2rem 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-aux);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom-color: var(--line);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spec-section tbody tr:hover td {
+  background: rgba(17, 122, 101, 0.09);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+figure {
+  margin: 1.4rem 0;
+  overflow: hidden;
+  border: 1px solid #ddd5c6;
+  border-radius: 10px;
+  padding: 1rem 1.2rem 0.9rem;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-box {
+  fill: #fffdf6;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.svg-box--switch {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-box--tl {
+  fill: #dde7f5;
+  stroke: #2f5d9e;
+}
+
+.svg-box--dll {
+  fill: #f6e4cf;
+  stroke: #c27c0e;
+}
+
+.svg-box--phy {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-label {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.svg-note,
+.svg-mono,
+.svg-safe,
+.svg-risk {
+  font-family: var(--sans);
+  font-size: 11.5px;
+}
+
+.svg-note {
+  fill: var(--ink);
+}
+
+.svg-mono {
+  fill: var(--teal-dark);
+  font-weight: 500;
+}
+
+.svg-safe {
+  fill: var(--teal-dark);
+}
+
+.svg-risk {
+  fill: #a33b3b;
+  font-weight: 500;
+}
+
+.svg-bus {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+
+.svg-link {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.svg-port {
+  stroke-width: 1.6;
+}
+
+.svg-port--up {
+  fill: #2f5d9e;
+  stroke: #2f5d9e;
+}
+
+.svg-port--down {
+  fill: #c27c0e;
+  stroke: #c27c0e;
+}
+
+.svg-port--up-pseudo {
+  fill: #fffdf6;
+  stroke: #2f5d9e;
+}
+
+.svg-port--down-pseudo {
+  fill: #fffdf6;
+  stroke: #c27c0e;
+}
+
+figcaption {
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  font-size: var(--fs-aux);
+  font-weight: 700;
+}
+
+figcaption span {
+  display: block;
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+}
+
+.figure--topology-map .svg-label {
+  font-size: 15px;
+}
+
+.figure--topology-map .svg-label[font-size="17"] {
+  font-size: 17px;
+}
+
+.figure--topology-map .svg-note,
+.figure--topology-map .svg-mono {
+  font-size: 13.5px;
+}
+
+/* 圖內文字和正文同大：版面最寬時 viewBox 1000 縮放為約 0.9 倍，17px 約等於正文的 15.2px */
+.figure--body-text .svg-label,
+.figure--body-text .svg-note,
+.figure--body-text .svg-mono,
+.figure--body-text .svg-safe,
+.figure--body-text .svg-risk {
+  font-size: 17px;
+}
+
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 1.4rem 0 0.4rem;
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-grid li {
+  border-left: 2px solid var(--teal);
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.step-grid strong {
+  display: block;
+  color: var(--ink);
+}
+
+pre {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 1rem;
+  background: rgba(21, 42, 73, 0.045);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  border-radius: 4px;
+  padding: 0.08rem 0.3rem;
+  color: var(--ink);
+  background: rgba(21, 42, 73, 0.07);
+}
+
+hr {
+  max-width: var(--measure);
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.landing-page {
+  min-height: 100vh;
+}
+
+.landing {
+  width: min(1040px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 5rem 0;
+}
+
+.landing__header {
+  margin-bottom: 2.4rem;
+}
+
+.landing h1 {
+  margin: 0.35rem 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.landing__header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.chapter-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.4rem;
+  color: var(--text);
+  background: var(--paper-panel);
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+}
+
+.chapter-card__number {
+  color: var(--teal-dark);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapter-card h2 {
+  margin: 0.4rem 0;
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.chapter-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main {
+    max-width: 100vw;
+  }
+
+  .sidebar-brand {
+    min-height: auto;
+  }
+
+  .side-toc {
+    display: flex;
+    gap: 0.2rem;
+    overflow-x: auto;
+    padding: 0 1rem 0.8rem;
+  }
+
+  .side-toc__label {
+    display: none;
+  }
+
+  .side-toc a,
+  .side-toc a.sub {
+    flex: 0 0 auto;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .side-toc a:hover,
+  .side-toc a.active {
+    border-bottom-color: var(--teal);
+  }
+
+  .figure-row,
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.svg-box--lane0 {
+  fill: #dde7f5;
+  stroke: #2f5d9e;
+}
+
+.svg-box--lane1 {
+  fill: #f6e4cf;
+  stroke: #c27c0e;
+}
+
+.svg-box--lane2 {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-box--lane3 {
+  fill: #ece1f0;
+  stroke: #7a4a8c;
+}
+
+[data-release-page][hidden] { display: none; }
+  
+.equation{margin:1.1rem 0;padding:.25rem 0;color:var(--ink);font-family:var(--display);font-size:clamp(1rem,2.1vw,1.27rem);overflow-x:auto;text-align:center;white-space:nowrap}.sim{border:1px solid var(--line-soft);border-radius:10px;padding:1.2rem;margin:1rem 0}.sim label{display:flex;justify-content:space-between;color:var(--ink);font-weight:700}.sim input{width:100%;accent-color:var(--teal);margin:1rem 0}.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.sim-grid div{padding:.8rem;border-top:2px solid #2f5d9e}.sim-grid div+div{border-color:#b97516}.sim-grid strong,.sim-grid small{display:block}.sim-grid strong{font:600 1.5rem var(--mono);color:var(--ink)}.spec-section{scroll-margin-top:3rem}.content{padding-top:1rem}.site-header h1{max-width:900px}.side-toc a{padding-block:.65rem}.site-header p{font-size:.9rem}.svg-note{font-size:13px}.equation sub,.equation sup{font-size:.72em}@media(max-width:600px){.spec-section{padding:1.1rem}.content{padding-inline:.75rem}.site-header{padding-inline:1rem}.sim-grid{gap:.4rem}.sim-grid strong{font-size:1.1rem}figure{padding:.5rem}td:first-child{white-space:normal}}@media print{.sidebar,.scroll-progress,.sim input{display:none}.layout{display:block}.main{max-width:none}.content{max-width:none}.spec-section{box-shadow:none;break-inside:auto}figure,.table-wrap{break-inside:avoid}body{background:white}}
+.equation{white-space:normal;text-align:left;font-size:clamp(1rem,2vw,1.2rem)}.equation .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
+/* Dark dot-grid illustrations, independent of article background. */
+#inner figure, #oblique figure {
+  background-color: #17191c;
+  background-image: radial-gradient(circle, rgba(208,216,227,.22) .65px, transparent .85px);
+  background-size: 10px 10px;
+  border-color: #17191c;
+}
+#inner figure figcaption, #oblique figure figcaption { color: #e2e8f0; }
+#inner figure svg, #oblique figure svg { background: transparent; }
+
+.side-toc a { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.45rem; align-items: baseline; }
+.side-toc .toc-number { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.equivalence-figure { background-color:#17191c; background-image:radial-gradient(circle,rgba(208,216,227,.22) .65px,transparent .85px); background-size:10px 10px; border-color:#17191c; }
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#definition"><span class="toc-number">01</span><span>Definition &amp; Motivation</span></a><a href="#terms"><span class="toc-number">02</span><span>Diagonal Terms &amp; Cross Terms</span></a><a href="#symmetry"><span class="toc-number">03</span><span>Why Symmetric Matrix?</span></a><a href="#eigenbasis"><span class="toc-number">04</span><span>Eigenbasis &amp; Decoupling</span></a><a href="#geometry"><span class="toc-number">05</span><span>Geometric Interpretation</span></a><a href="#connections"><span class="toc-number">06</span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / MATHEMATICAL-FOUNDATIONS</div><h1>Quadratic Form</h1><p>linear-algebra · geometry · energy</p></header><main class="content"><article class="spec-section" id="definition"><h2>01. Definition &amp; Motivation</h2><p>向量的 Euclidean norm squared 是最熟悉的平方和。若希望不同方向具有不同權重，甚至允許不同分量彼此影響，就可以在內積中引入矩陣。</p>\[\|\mathbf x\|_2^2=\mathbf x^T\mathbf I\mathbf x,\qquad f(\mathbf x)=\mathbf x^T\mathbf A\mathbf x.\]<p>其中 \(\mathbf x\in\mathbb R^n\) 為實數向量，\(\mathbf I\) 為單位矩陣，\(\mathbf A\in\mathbb R^{n\times n}\) 為任意實數方陣。Quadratic Form 是由此定義的 scalar-valued function。</p><p>從幾何觀點，\(f(\mathbf x)=\langle\mathbf x,\mathbf A\mathbf x\rangle\) 衡量變換後的向量沿原向量方向的有號分量，再乘上原向量的長度。若 \(\mathbf x\ne0\)，令 \(\widehat{\mathbf x}=\mathbf x/\|\mathbf x\|\)，則：</p>\[f(\mathbf x)=\|\mathbf x\|\,\widehat{\mathbf x}^{T}\mathbf A\mathbf x.\]<p>因此 Quadratic Form 不一定為正，也不一定表示能量。只有在特定矩陣與物理模型下，才能賦予它能量意義。</p></article><article class="spec-section" id="terms"><h2>02. Diagonal Terms &amp; Cross Terms</h2><p>以二維為例，令 \(A_{ij}\) 為矩陣元素：</p>\[\mathbf x^T\mathbf A\mathbf x=A_{11}x_1^2+A_{22}x_2^2+(A_{12}+A_{21})x_1x_2.\]<p>Diagonal Terms 是各座標分量的個別貢獻，Cross Terms 則描述它們之間的交互作用。對稱矩陣的 Cross Term 可寫成 \(2A_{12}x_1x_2\)。</p><p>例如 \(\mathbf A=\operatorname{diag}(4,1)\)，在 \(x_1^2+x_2^2=1\) 下，\(f(\mathbf x)=4x_1^2+x_2^2\)。方向不同，權重也不同。最大值為 4，最小值為 1。</p><h3>訊號疊加的物理直覺</h3><p>令 \(\mathbf h_1,\mathbf h_2\) 為兩個實數訊號波形，\(x_1,x_2\) 為其振幅，無 noise 的接收訊號為 \(\mathbf y=x_1\mathbf h_1+x_2\mathbf h_2\)。</p>\[\|\mathbf y\|^2=x_1^2\|\mathbf h_1\|^2+x_2^2\|\mathbf h_2\|^2+2x_1x_2\mathbf h_1^T\mathbf h_2.\]<p>若兩個波形皆為單位能量且夾角為 60°，同號單位振幅使能量為 3，異號則為 1。Cross Term 是非正交訊號疊加或相銷所產生的額外能量貢獻。正交時，能量直接相加，但並不保證接收能量最大。</p><figure style="background:#fff"><svg viewBox="0 0 560 205" role="img" aria-label="兩個單位波形的相加與相減"><defs><marker id="wave" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#397bb8"/></marker><marker id="sum" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#117a65"/></marker></defs><g stroke="#aab2bd" stroke-dasharray="4 4" fill="none"><path d="M35 140L135 140L185 53.4L85 53.4Z"/><path d="M335 50L435 50L385 136.6L285 136.6Z"/></g><g stroke="#397bb8" stroke-width="2" marker-end="url(#wave)"><path d="M35 140L135 140"/><path d="M35 140L85 53.4"/><path d="M335 50L435 50"/><path d="M335 50L285 136.6"/></g><g stroke="#117a65" stroke-width="3" marker-end="url(#sum)"><path d="M35 140L185 53.4"/><path d="M335 50L385 136.6"/></g><g fill="#243047" font-size="15"><text x="80" y="158">h₁</text><text x="48" y="88">h₂</text><text x="140" y="43">h₁ + h₂</text><text x="380" y="40">h₁</text><text x="270" y="92">−h₂</text><text x="390" y="140">h₁ − h₂</text><text x="35" y="190">Constructive：能量 3</text><text x="290" y="190">Destructive：能量 1</text></g></svg></figure></article><article class="spec-section" id="symmetry"><h2>03. Why Symmetric Matrix?</h2><p>Quadratic Form 的定義不要求矩陣對稱。然而任何實數方陣都能分解為 Symmetric part 與 Skew-symmetric part：</p>\[\mathbf A=\underbrace{\frac{\mathbf A+\mathbf A^T}{2}}_{\mathbf S}+\underbrace{\frac{\mathbf A-\mathbf A^T}{2}}_{\mathbf K},\quad\mathbf S^T=\mathbf S,\quad\mathbf K^T=-\mathbf K.\]<p>令 \(c=\mathbf x^T\mathbf K\mathbf x\)。因為 \(c\) 是 scalar，轉置不改變其值：</p>\[c=c^T=\mathbf x^T\mathbf K^T\mathbf x=-c\Rightarrow c=0.\]\[\mathbf x^T\mathbf A\mathbf x=\mathbf x^T\mathbf S\mathbf x.\]<p>幾何上，\(\mathbf K\mathbf x\) 永遠垂直於 \(\mathbf x\)（或為零），因此不會對兩者的內積作出貢獻。例如下列矩陣將二維向量旋轉 90°：</p>\[\mathbf K=\begin{bmatrix}0&-1\\1&0\end{bmatrix}.\]<figure style="background:#fff"><svg viewBox="0 0 440 210" role="img" aria-label="Skew-symmetric matrix 的九十度旋轉例子"><defs><marker id="kb" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#397bb8"/></marker><marker id="ko" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c47a27"/></marker></defs><path d="M90 105H350M220 10V200" stroke="#aab2bd"/><circle cx="220" cy="105" r="85" fill="none" stroke="#cbd2da" stroke-dasharray="4 4"/><path d="M220 105L288 54" stroke="#397bb8" stroke-width="3" marker-end="url(#kb)"/><path d="M220 105L169 37" stroke="#c47a27" stroke-width="3" marker-end="url(#ko)"/><path d="M232 96L223 84L211 93" fill="none" stroke="#8390a0"/><g font-size="16"><text x="300" y="54" fill="#397bb8">x</text><text x="130" y="31" fill="#c47a27">Kx</text></g></svg><figcaption>此例保留長度，但一般 Skew-symmetric matrix 不必保留長度。</figcaption></figure><p>所以研究實數 Quadratic Form 時，可以不失一般性地使用對稱矩陣。注意，這不代表原本的線性變換 \(\mathbf A\) 與 \(\mathbf S\) 相同，只代表兩者的 Quadratic Form 相同。</p></article><article class="spec-section" id="eigenbasis"><h2>04. Eigenbasis &amp; Decoupling</h2><p>Cross Terms 使各座標分量的貢獻彼此耦合。我們希望改用一組正交單位基底，使同一個 Quadratic Form 成為各方向的獨立加權平方和。</p><p>以下令 \(\mathbf A\) 為實對稱矩陣（一般情況可先替換為其 Symmetric part）。Spectral Theorem 保證存在一組完整的 orthonormal eigenvectors \(\mathbf v_i\)，其 eigenvalues 為 \(\lambda_i\)。令 \(a_i\) 為向量在新基底上的座標：</p>\[\mathbf x=\sum_{i=1}^{n}a_i\mathbf v_i,\qquad \mathbf A\mathbf v_i=\lambda_i\mathbf v_i.\]<p>由正交性 \(\mathbf v_i^T\mathbf v_j=0\)（\(i\ne j\)），所有 Cross Terms 消失：</p>\[\begin{aligned}\|\mathbf x\|^2&=\sum_i a_i^2,\\ f(\mathbf x)&=\sum_i\lambda_i a_i^2.\end{aligned}\]<p>在新基底中，每個方向的貢獻都可獨立描述，\(\lambda_i\) 是該方向的權重。若矩陣為 Gram Matrix，權重就是該 mode 的 energy gain。Spectral Theorem 的存在性證明與 EVD 的完整座標解釋留在各自的知識主題。</p></article><article class="spec-section" id="geometry"><h2>05. Geometric Interpretation</h2><p>Level Set 是所有具有相同函數值的輸入向量所形成的集合。固定 \(f(\mathbf x)=1\)，在 eigenbasis 下：</p>\[\sum_i\lambda_i a_i^2=1.\]<p>若所有 eigenvalues 為正，二維 Level Set 為橢圓，主軸沿 eigenvectors，半軸長度由 \(r^2\lambda_i=1\) 得到：</p>\[r_i=\frac{1}{\sqrt{\lambda_i}}.\]<p>較大的正 eigenvalue 對應較短的半軸。對 Gram Matrix 而言，較強的 mode 只需要較少的輸入能量就能達到固定輸出能量。若某個方向沒有 gain，沿該方向增加輸入不會影響輸出能量。</p><h3>Eigenvalue 的符號與 Level Set</h3><figure style="background:#fff"><svg viewBox="0 0 660 230" role="img" aria-label="正定、奇異半正定、不定矩陣的二維等值曲線"><g fill="#243047" font-size="14" text-anchor="middle"><text x="110" y="18">Positive Definite</text><text x="330" y="18">Singular PSD</text><text x="550" y="18">Indefinite</text><text x="110" y="215">2a₁² + 0.5a₂² = 1</text><text x="330" y="215">2a₁² = 1</text><text x="550" y="215">2a₁² − a₂² = 1</text></g><g stroke="#aab2bd" stroke-width="1"><path d="M15 110H205M110 30V190M235 110H425M330 30V190M455 110H645M550 30V190"/></g><g stroke="#397bb8" stroke-width="2.5" fill="none"><ellipse cx="110" cy="110" rx="35.355" ry="70.711"/><path d="M294.645 30V190M365.355 30V190"/><path d="M483.2916796793683 190 L484.4866425833632 188 L485.6727118556984 186 L486.8493863846122 184 L488.0161311307531 182 L489.1723746970178 180 L490.3175067544929 178 L491.45087532678224 176 L492.5717839385551 174 L493.6794886386851 172 L494.7731949140637 170 L495.8520545172765 168 L496.915162240052 166 L497.96155267496925 164 L498.9901970205726 162 L500 160 L500.9897969806286 158 L501.95835140214274 156 L502.90435264273356 154 L503.82641447753923 152 L504.7230743093129 150 L505.592793377651 148 L506.43395817841605 146 L507.2448833471361 144 L508.0238162763693 142 L508.7689437438234 140 L509.4784008212904 138 L510.1502823096574 136 L510.78265689774486 134 L511.37358416834405 132 L511.92113447068044 130 L512.4234115438882 128 L512.8785776134588 126 L513.2848804986284 124 L513.6406820746043 122 L513.94448724536 120 L514.1949724200637 118 L514.3910123704703 116 L514.5317042980636 114 L514.6163879740917 112 L514.6446609406726 110 L514.6163879740917 108 L514.5317042980636 106 L514.3910123704703 104 L514.1949724200637 102 L513.94448724536 100 L513.6406820746043 98 L513.2848804986284 96 L512.8785776134588 94 L512.4234115438882 92 L511.92113447068044 90 L511.37358416834405 88 L510.78265689774486 86 L510.1502823096574 84 L509.4784008212904 82 L508.7689437438234 80 L508.0238162763693 78 L507.2448833471361 76 L506.43395817841605 74 L505.592793377651 72 L504.7230743093129 70 L503.82641447753923 68 L502.90435264273356 66 L501.95835140214274 64 L500.9897969806286 62 L500 60 L498.9901970205726 58 L497.96155267496925 56 L496.915162240052 53.99999999999999 L495.8520545172765 52.00000000000001 L494.7731949140637 50 L493.6794886386851 48 L492.5717839385551 46 L491.45087532678224 44 L490.3175067544929 42 L489.1723746970178 40 L488.0161311307531 38 L486.8493863846122 36 L485.6727118556984 34 L484.4866425833632 32 L483.2916796793683 30"/><path d="M616.7083203206316 190 L615.5133574166368 188 L614.3272881443015 186 L613.1506136153878 184 L611.983868869247 182 L610.8276253029821 180 L609.6824932455071 178 L608.5491246732178 176 L607.4282160614449 174 L606.3205113613149 172 L605.2268050859363 170 L604.1479454827236 168 L603.084837759948 166 L602.0384473250308 164 L601.0098029794274 162 L600 160 L599.0102030193714 158 L598.0416485978573 156 L597.0956473572664 154 L596.1735855224608 152 L595.2769256906871 150 L594.407206622349 148 L593.5660418215839 146 L592.7551166528639 144 L591.9761837236307 142 L591.2310562561765 140 L590.5215991787096 138 L589.8497176903426 136 L589.2173431022552 134 L588.6264158316559 132 L588.0788655293195 130 L587.5765884561118 128 L587.1214223865412 126 L586.7151195013716 124 L586.3593179253957 122 L586.05551275464 120 L585.8050275799363 118 L585.6089876295297 116 L585.4682957019364 114 L585.3836120259083 112 L585.3553390593274 110 L585.3836120259083 108 L585.4682957019364 106 L585.6089876295297 104 L585.8050275799363 102 L586.05551275464 100 L586.3593179253957 98 L586.7151195013716 96 L587.1214223865412 94 L587.5765884561118 92 L588.0788655293195 90 L588.6264158316559 88 L589.2173431022552 86 L589.8497176903426 84 L590.5215991787096 82 L591.2310562561765 80 L591.9761837236307 78 L592.7551166528639 76 L593.5660418215839 74 L594.407206622349 72 L595.2769256906871 70 L596.1735855224608 68 L597.0956473572664 66 L598.0416485978573 64 L599.0102030193714 62 L600 60 L601.0098029794274 58 L602.0384473250308 56 L603.084837759948 53.99999999999999 L604.1479454827236 52.00000000000001 L605.2268050859363 50 L606.3205113613149 48 L607.4282160614449 46 L608.5491246732178 44 L609.6824932455071 42 L610.8276253029821 40 L611.983868869247 38 L613.1506136153878 36 L614.3272881443015 34 L615.5133574166368 32 L616.7083203206316 30"/></g><g fill="#65746d" font-size="11"><text x="195" y="103">a₁</text><text x="117" y="40">a₂</text><text x="415" y="103">a₁</text><text x="337" y="40">a₂</text><text x="635" y="103">a₁</text><text x="557" y="40">a₂</text></g></svg><figcaption>以二維 eigenbasis、Level Set 常數為 1 的三種例子比較，座標尺度一致。</figcaption></figure><div class="table-wrap"><table><thead><tr><th>矩陣性質</th><th>Eigenvalues（本例）</th><th>幾何圖形</th></tr></thead><tbody><tr><td>Positive Definite</td><td>2, 0.5</td><td>橢圓</td></tr><tr><td>Singular PSD</td><td>2, 0</td><td>兩條平行直線</td></tr><tr><td>Indefinite</td><td>2, −1</td><td>雙曲線</td></tr></tbody></table></div><p>Indefinite 的正負方向貢獻可相互抵消，因此 Level Set 為雙曲線。這類矩陣不可能是實數 Gram Matrix，因為後者的 Quadratic Form 是非負的平方 norm。</p><h3>不要混淆兩種橢圓</h3><p>令 \(\mathbf H\) 為 Channel Matrix，\(\mathbf G=\mathbf H^T\mathbf H\)，並假設 \(\mathbf G\) 正定。Input Level Set 固定輸出能量，而 Mapped Unit Circle 固定輸入能量。前者的半軸為 \(1/\sqrt{\lambda_i}\)，後者在對應正交輸出方向的半軸為 \(\sqrt{\lambda_i}\)。</p><figure style="background:#fff"><svg viewBox="0 0 480 210" role="img" aria-label="固定輸出能量與固定輸入能量的橢圓比較"><g fill="#243047" font-size="14" text-anchor="middle"><text x="120" y="19">Input Level Set</text><text x="360" y="19">Mapped Unit Circle</text><text x="120" y="200">固定輸出能量</text><text x="360" y="200">固定輸入能量</text></g><g stroke="#aab2bd"><path d="M25 105H215M120 28V182M265 105H455M360 28V182"/></g><g fill="none" stroke="#aab2bd" stroke-dasharray="4 4"><circle cx="120" cy="105" r="50"/><circle cx="360" cy="105" r="50"/></g><g fill="#397bb8" fill-opacity=".06" stroke="#397bb8" stroke-width="2"><ellipse cx="120" cy="105" rx="35.355" ry="70.711"/><ellipse cx="360" cy="105" rx="70.711" ry="35.355"/></g><g fill="#243047" font-size="11"><text x="195" y="100">Mode 1</text><text x="125" y="39">Mode 2</text><text x="435" y="100">Mode 1</text><text x="365" y="39">Mode 2</text></g></svg><figcaption>以 eigenvalues 2 與 0.5 為例，虛線為單位圓，兩圖的 Mode 1 皆對應較大 eigenvalue。</figcaption></figure></article><article class="spec-section" id="connections"><h2>06. Connections</h2><p>Gram Matrix 是 Quadratic Form 具有明確能量意義的特殊情況：</p>\[\mathbf x^T\mathbf H^T\mathbf H\mathbf x=\|\mathbf H\mathbf x\|^2.\]<p>在 Sequence Detection 中，將輸入替換成兩個候選序列的差向量，就能描述接收端的距離平方。能量與可辨識性的詳細比較留給 Gram Matrix 主題。</p><p><a href="../orthogonal-projection/">Inner Product &amp; Orthogonal Projection</a> — 有號座標、內積與正交基底的基礎。</p><p><a href="../../detection-and-estimation/map-ml/">Joint Detection: MAP, ML &amp; Minimum Distance</a> — 接收距離與偵測問題。</p><h3>Dive Deeper</h3><p>Rayleigh Quotient 將方向的權重表示成 \(\mathbf x^T\mathbf A\mathbf x/(\mathbf x^T\mathbf x)\)（\(\mathbf x\ne0\)）。其最佳化性質、Spectral Theorem 的完整存在性證明，以及 EVD / SVD 將在各自的主題深入討論。</p></article></main></div></div><script>document.addEventListener('DOMContentLoaded',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.querySelector('.content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});</script></body></html>
