@@ -781,6 +781,33 @@ hr {
 .equation{white-space:normal;text-align:left;font-size:clamp(1rem,2vw,1.2rem)}.equation .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
 .side-toc a { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.45rem; align-items: baseline; }
 .side-toc .toc-number { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.dark-diagram{background-color:#17191c;background-image:radial-gradient(circle,rgba(208,216,227,.22) .65px,transparent .85px);background-size:10px 10px;border-color:#17191c}.dark-diagram svg{background:transparent}.dark-diagram figcaption,.dark-diagram figcaption span{color:#e2e8f0}
+/* Text and stroke classes for the dark dot-grid diagrams. */
+.dark-diagram .pn-t{fill:#e2e8f0;font-size:18px;font-weight:700}
+.dark-diagram .note-t{fill:#9099a5;font-size:15px;font-weight:600}
+.dark-diagram .vec-t{fill:#86b7ff;font-size:17px;font-weight:700}
+.dark-diagram .sum-t{fill:#68d6ae;font-size:17px;font-weight:700}
+.dark-diagram .res-t{fill:#efba70;font-size:17px;font-weight:700}
+.dark-diagram .eq-t{fill:#e2e8f0;font-size:18px;font-weight:600}
+.dark-diagram .nm{font-family:"Cambria Math","Segoe UI Symbol",serif;font-weight:400}
+.dark-diagram .ok-t{fill:#68d6ae;font-size:15px;font-weight:700}
+.dark-diagram .warn-t{fill:#f28b82;font-size:15px;font-weight:700}
+.dark-diagram .vec{stroke:#86b7ff;stroke-width:2.2;fill:none}
+.dark-diagram .lnk{stroke:#68d6ae;stroke-width:3;fill:none}
+.dark-diagram .res{stroke:#efba70;stroke-width:3;fill:none}
+.dark-diagram .axis{stroke:#9099a5;stroke-width:1.2;fill:none}
+.dark-diagram .guide{stroke:#9099a5;stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.dark-diagram .guide.solid{stroke-dasharray:none}
+.dark-diagram .sep{stroke:rgba(208,216,227,.25);stroke-width:1.5;stroke-dasharray:4 5}
+.dark-diagram .lvl{stroke:#86b7ff;stroke-width:2.5;fill:rgba(134,183,255,.06)}
+.dark-diagram path.lvl{fill:none}
+.dark-diagram .lvl.out{stroke:#68d6ae;fill:rgba(104,214,174,.06)}
+.dark-diagram .box{fill:#202c2c;stroke:#68d6ae;stroke-width:1.4}
+.dark-diagram .box-t{fill:#e2e8f0;font-size:17px;font-weight:700}
+.dark-diagram .box-s{fill:#68d6ae;font-size:15px;font-weight:600}
+.dark-diagram .c{text-anchor:middle}
+.dark-diagram .e{text-anchor:end}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#goal"><span class="toc-number">01</span><span>Signal and Interference</span></a><a href="#zf"><span class="toc-number">02</span><span>Zero Forcing</span></a><a href="#loss"><span class="toc-number">03</span><span>The Cost of Zero Forcing</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / DETECTION-AND-ESTIMATION</div><h1>Zero Forcing &amp; Interference Cancellation</h1><p>equalization · linear-algebra · detection</p></header><main class="content"><article class="spec-section" id="goal"><h2>01. Signal and Interference</h2><p>考慮兩個未知 symbols 的接收模型：</p>
 \[\mathbf y=x_1\mathbf h_1+x_2\mathbf h_2+\mathbf n\]
 <p>若目標是估測 \(x_1\)，選擇固定且非零的權重向量 \(\mathbf w_1\)，得到線性輸出：</p>
@@ -796,7 +823,7 @@ hr {
 \[\mathbf P_\perp\mathbf h_1\]
 <p>在固定權重長度下，選擇與此向量平行的方向，即可在完全消除干擾的條件下最大化 signal power。</p>
 \[\mathbf w_1\propto\mathbf P_\perp\mathbf h_1\]
-<p>此處假設 \(\mathbf h_1,\mathbf h_2\) 線性獨立，因此投影後的向量不為零。</p><figure><svg viewBox="0 0 440 280" role="img" aria-label="干擾方向與正交投影"><defs><pattern id="zfgrid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="0.8" fill="#d0d8e3" opacity=".22"/></pattern><marker id="zf-signal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6 L0 12 L3.5 6 Z" fill="#86b7ff"/></marker><marker id="zf-projection" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6 L0 12 L3.5 6 Z" fill="#68d6ae"/></marker><marker id="zf-residual" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6 L0 12 L3.5 6 Z" fill="#efba70"/></marker><marker id="zf-axis" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#9099a5"/></marker></defs><rect width="440" height="280" rx="5" fill="#17191c"/><rect width="440" height="280" rx="5" fill="url(#zfgrid)"/><g fill="none"><path d="M38 232 H409 M58 252 V20" stroke="#9099a5" marker-end="url(#zf-axis)"/><path d="M38 232 H409" stroke="#9099a5" marker-end="url(#zf-axis)"/><path d="M58 82 H318 V232" stroke="#9099a5" stroke-dasharray="5 5"/><path d="M58 232 L318 82" stroke="#86b7ff" stroke-width="3" marker-end="url(#zf-signal)"/><path d="M58 232 V82" stroke="#68d6ae" stroke-width="3" marker-end="url(#zf-projection)"/><path d="M58 232 H318" stroke="#efba70" stroke-width="3" marker-end="url(#zf-residual)"/><path d="M108 232 A50 50 0 0 0 101.3 207 M58 220 H70 V232" stroke="#d0d8e3"/></g><g font-size="15"><text x="330" y="77" fill="#86b7ff">h₁</text><text x="326" y="254" fill="#efba70">h₂ direction</text><text x="70" y="69" fill="#68d6ae">P⊥h₁</text><text x="75" y="40" fill="#68d6ae">Orthogonal Complement</text><text x="119" y="215" fill="#d0d8e3">θ</text></g></svg><figcaption>保留與干擾方向正交的訊號分量。</figcaption></figure></article><article class="spec-section" id="loss"><h2>03. The Cost of Zero Forcing</h2><h3>Signal Power Loss</h3><p>消除干擾的同時，我們也失去了 \(\mathbf h_1\) 沿著 \(\mathbf h_2\) 方向的訊號分量。</p><p>假設兩個 channel vectors 的夾角為 \(\theta\)，投影後的訊號幅度為：</p>
+<p>此處假設 \(\mathbf h_1,\mathbf h_2\) 線性獨立，因此投影後的向量不為零。</p><figure class="dark-diagram"><svg viewBox="0 0 1000 290" role="img" aria-label="干擾方向與正交投影"><defs><marker id="zf-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86b7ff"/></marker><marker id="zf-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#68d6ae"/></marker><marker id="zf-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#efba70"/></marker><marker id="zf-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">Zero Forcing Direction</tspan><tspan class="note-t" dx="10">投影到 h₂ 的 orthogonal complement</tspan></text><path class="axis" d="M80 250H500" marker-end="url(#zf-x)"/><path class="axis" d="M110 272V52" marker-end="url(#zf-x)"/><path class="guide" d="M110 90H387.13V250"/><path class="guide solid" d="M160 250A50 50 0 0 0 153.3 225M110 238H122V250"/><path class="vec" d="M110 250L387.13 90" style="stroke-width:3" marker-end="url(#zf-b)"/><path class="lnk" d="M110 250V90" marker-end="url(#zf-t)"/><path class="res" d="M110 250H387.13" marker-end="url(#zf-a)"/><circle cx="110" cy="250" r="3.5" fill="#e2e8f0"/><text class="vec-t" x="397.13" y="86">h₁</text><text class="sum-t" x="124" y="70">Orthogonal Complement</text><text class="sum-t e" x="98" y="120">P⊥h₁</text><text class="res-t c" x="387.13" y="276">h₂ direction</text><text class="note-t" x="168" y="240">θ</text><line class="sep" x1="560" y1="60" x2="560" y2="270"/><text class="eq-t" x="600" y="150">w₁ ∝ P⊥h₁</text><text class="ok-t" x="600" y="182">與 h₂ 正交，干擾完全消除</text><text class="note-t" x="600" y="210">固定權重長度下，signal power 最大</text></svg><figcaption>保留與干擾方向正交的訊號分量。</figcaption></figure></article><article class="spec-section" id="loss"><h2>03. The Cost of Zero Forcing</h2><h3>Signal Power Loss</h3><p>消除干擾的同時，我們也失去了 \(\mathbf h_1\) 沿著 \(\mathbf h_2\) 方向的訊號分量。</p><p>假設兩個 channel vectors 的夾角為 \(\theta\)，投影後的訊號幅度為：</p>
 \[\|\mathbf P_\perp\mathbf h_1\|=\|\mathbf h_1\|\sin\theta\]
 <p>因此，保留的訊號能量比例為：</p>
 \[\frac{\|\mathbf P_\perp\mathbf h_1\|^2}{\|\mathbf h_1\|^2}=\sin^2\theta\]
