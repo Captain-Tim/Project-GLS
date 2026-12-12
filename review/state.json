@@ -144,10 +144,10 @@
       "id": "qf-eigenbasis-4",
       "name": "Diagonalization 消除 Coupling 的原因",
       "section": "eigenbasis",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-12T09:43:03.000Z",
+      "due": "2026-12-13T09:43:03.000Z"
     },
     {
       "id": "qf-eigenbasis-5",
@@ -313,6 +313,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T09:38:41.000Z"
+    },
+    {
+      "id": "qf-eigenbasis-4",
+      "rating": 1,
+      "at": "2026-12-12T09:43:03.000Z",
+      "d": 6.4133,
+      "s": 0.212,
+      "due": "2026-12-13T09:43:03.000Z"
     }
   ]
 }
