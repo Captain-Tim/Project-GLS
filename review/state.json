@@ -216,10 +216,10 @@
       "id": "qf-geometry-6",
       "name": "Channel 映射 Gram Eigenvectors 後的正交性與伸縮",
       "section": "geometry",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:35:49.000Z",
+      "due": "2026-12-15T10:35:49.000Z"
     },
     {
       "id": "qf-connections-1",
@@ -377,6 +377,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:34:01.000Z"
+    },
+    {
+      "id": "qf-geometry-6",
+      "rating": 4,
+      "at": "2026-12-12T10:35:49.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:35:49.000Z"
     }
   ]
 }
