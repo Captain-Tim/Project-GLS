@@ -63,10 +63,10 @@
       "id": "qf-terms-1",
       "name": "Diagonal / Off-diagonal Elements 與 Coupling",
       "section": "terms",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:46:19.000Z",
+      "due": "2026-12-15T10:46:19.000Z"
     },
     {
       "id": "qf-terms-2",
@@ -417,6 +417,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:44:39.000Z"
+    },
+    {
+      "id": "qf-terms-1",
+      "rating": 4,
+      "at": "2026-12-12T10:46:19.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:46:19.000Z"
     }
   ]
 }
