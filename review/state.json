@@ -117,10 +117,10 @@
       "id": "qf-eigenbasis-1",
       "name": "Spectral Theorem 與 Orthonormal Eigenbasis",
       "section": "eigenbasis",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-12T09:35:27.000Z",
+      "due": "2026-12-13T09:35:27.000Z"
     },
     {
       "id": "qf-eigenbasis-2",
@@ -289,6 +289,14 @@
       "d": 6.4133,
       "s": 0.212,
       "due": "2026-12-13T09:34:15.000Z"
+    },
+    {
+      "id": "qf-eigenbasis-1",
+      "rating": 3,
+      "at": "2026-12-12T09:35:27.000Z",
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "due": "2026-12-13T09:35:27.000Z"
     }
   ]
 }
