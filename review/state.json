@@ -234,10 +234,10 @@
       "id": "qf-connections-2",
       "name": "Zero Mean Noise Covariance 與投影 Variance",
       "section": "connections",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-12T09:03:46.000Z",
+      "due": "2026-12-13T09:03:46.000Z"
     },
     {
       "id": "qf-connections-3",
@@ -257,6 +257,14 @@
       "d": 6.4133,
       "s": 0.212,
       "due": "2026-12-13T09:02:18.000Z"
+    },
+    {
+      "id": "qf-connections-2",
+      "rating": 1,
+      "at": "2026-12-12T09:03:46.000Z",
+      "d": 6.4133,
+      "s": 0.212,
+      "due": "2026-12-13T09:03:46.000Z"
     }
   ]
 }
