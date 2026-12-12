@@ -99,10 +99,10 @@
       "id": "qf-terms-5",
       "name": "Matched Filter Output 與 ISI Coupling",
       "section": "terms",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:52:15.000Z",
+      "due": "2026-12-15T10:52:15.000Z"
     },
     {
       "id": "qf-terms-6",
@@ -449,6 +449,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:50:45.000Z"
+    },
+    {
+      "id": "qf-terms-5",
+      "rating": 4,
+      "at": "2026-12-12T10:52:15.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:52:15.000Z"
     }
   ]
 }
