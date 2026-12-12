@@ -15,3 +15,7 @@
 - 知識文件存放於 docs/<domain>/<topic>/index.html，新增主題時更新 docs/index.html
 - 修改保持最小。沒有具體需求時，不加入 dependency、自動化或空分類
 - 發布前檢查公式、範例、圖表與連結。不發布機密或未經授權的內容
+
+## Review 2.0 Pilot
+
+- Quadratic Form 的詢問式複習試行規範見 [review/README.md](review/README.md)。其他主題及既有提醒暫維持原流程。
