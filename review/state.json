@@ -54,10 +54,10 @@
       "id": "qf-symmetry-4",
       "name": "Quadratic Form 等價不代表 Linear Transformation 等價",
       "section": "symmetry",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:44:39.000Z",
+      "due": "2026-12-15T10:44:39.000Z"
     },
     {
       "id": "qf-terms-1",
@@ -409,6 +409,14 @@
       "d": 6.4133,
       "s": 0.212,
       "due": "2026-12-13T10:43:33.000Z"
+    },
+    {
+      "id": "qf-symmetry-4",
+      "rating": 4,
+      "at": "2026-12-12T10:44:39.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:44:39.000Z"
     }
   ]
 }
