@@ -243,10 +243,10 @@
       "id": "qf-connections-3",
       "name": "White Noise 投影 Variance 與 Isotropy",
       "section": "connections",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-12T09:28:38.000Z",
+      "due": "2026-12-13T09:28:38.000Z"
     }
   ],
   "history": [
@@ -265,6 +265,14 @@
       "d": 6.4133,
       "s": 0.212,
       "due": "2026-12-13T09:03:46.000Z"
+    },
+    {
+      "id": "qf-connections-3",
+      "rating": 3,
+      "at": "2026-12-12T09:28:38.000Z",
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "due": "2026-12-13T09:28:38.000Z"
     }
   ]
 }
