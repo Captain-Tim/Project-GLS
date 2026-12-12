@@ -45,10 +45,10 @@
       "id": "qf-symmetry-3",
       "name": "Matrix Decomposition 與 Vector Decomposition 的差異",
       "section": "symmetry",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-12T10:43:33.000Z",
+      "due": "2026-12-13T10:43:33.000Z"
     },
     {
       "id": "qf-symmetry-4",
@@ -401,6 +401,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:38:46.000Z"
+    },
+    {
+      "id": "qf-symmetry-3",
+      "rating": 1,
+      "at": "2026-12-12T10:43:33.000Z",
+      "d": 6.4133,
+      "s": 0.212,
+      "due": "2026-12-13T10:43:33.000Z"
     }
   ]
 }
