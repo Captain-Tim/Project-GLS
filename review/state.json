@@ -90,10 +90,10 @@
       "id": "qf-terms-4",
       "name": "Constructive / Destructive Superposition 與正交能量相加",
       "section": "terms",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:50:45.000Z",
+      "due": "2026-12-15T10:50:45.000Z"
     },
     {
       "id": "qf-terms-5",
@@ -441,6 +441,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:49:29.000Z"
+    },
+    {
+      "id": "qf-terms-4",
+      "rating": 4,
+      "at": "2026-12-12T10:50:45.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:50:45.000Z"
     }
   ]
 }
