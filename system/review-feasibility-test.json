@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "target_retention": 0.95,
+  "concepts": [
+    {
+      "id": "test-only",
+      "stability": 30,
+      "difficulty": 5,
+      "last_review": "2026-12-01T00:00:00Z"
+    }
+  ]
+}
