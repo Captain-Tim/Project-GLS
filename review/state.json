@@ -207,10 +207,10 @@
       "id": "qf-geometry-5",
       "name": "Input Level Set 與 Mapped Unit Circle 的區別",
       "section": "geometry",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:34:01.000Z",
+      "due": "2026-12-15T10:34:01.000Z"
     },
     {
       "id": "qf-geometry-6",
@@ -369,6 +369,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:32:24.000Z"
+    },
+    {
+      "id": "qf-geometry-5",
+      "rating": 4,
+      "at": "2026-12-12T10:34:01.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:34:01.000Z"
     }
   ]
 }
