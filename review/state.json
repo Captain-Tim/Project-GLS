@@ -36,10 +36,10 @@
       "id": "qf-symmetry-2",
       "name": "Skew-symmetric part 的零貢獻證明與幾何意義",
       "section": "symmetry",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:38:46.000Z",
+      "due": "2026-12-15T10:38:46.000Z"
     },
     {
       "id": "qf-symmetry-3",
@@ -393,6 +393,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:36:37.000Z"
+    },
+    {
+      "id": "qf-symmetry-2",
+      "rating": 4,
+      "at": "2026-12-12T10:38:46.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:38:46.000Z"
     }
   ]
 }
