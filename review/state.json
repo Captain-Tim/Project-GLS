@@ -135,10 +135,10 @@
       "id": "qf-eigenbasis-3",
       "name": "Eigenbasis 下 Quadratic Form 的加權平方和",
       "section": "eigenbasis",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T09:38:41.000Z",
+      "due": "2026-12-15T09:38:41.000Z"
     },
     {
       "id": "qf-eigenbasis-4",
@@ -305,6 +305,14 @@
       "d": 2.118103970459015,
       "s": 2.3065,
       "due": "2026-12-13T09:37:09.000Z"
+    },
+    {
+      "id": "qf-eigenbasis-3",
+      "rating": 4,
+      "at": "2026-12-12T09:38:41.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T09:38:41.000Z"
     }
   ]
 }
