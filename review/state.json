@@ -189,10 +189,10 @@
       "id": "qf-geometry-3",
       "name": "Eigenvalue 符號與 Level Set 幾何",
       "section": "geometry",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-12T10:30:22.000Z",
+      "due": "2026-12-15T10:30:22.000Z"
     },
     {
       "id": "qf-geometry-4",
@@ -353,6 +353,14 @@
       "d": 1,
       "s": 8.2956,
       "due": "2026-12-15T10:28:50.000Z"
+    },
+    {
+      "id": "qf-geometry-3",
+      "rating": 4,
+      "at": "2026-12-12T10:30:22.000Z",
+      "d": 1,
+      "s": 8.2956,
+      "due": "2026-12-15T10:30:22.000Z"
     }
   ]
 }
