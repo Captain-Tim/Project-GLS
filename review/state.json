@@ -225,10 +225,10 @@
       "id": "qf-connections-1",
       "name": "候選序列差向量與接收距離平方",
       "section": "connections",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-12T09:02:18.000Z",
+      "due": "2026-12-13T09:02:18.000Z"
     },
     {
       "id": "qf-connections-2",
@@ -249,5 +249,14 @@
       "due": null
     }
   ],
-  "history": []
+  "history": [
+    {
+      "id": "qf-connections-1",
+      "rating": 1,
+      "at": "2026-12-12T09:02:18.000Z",
+      "d": 6.4133,
+      "s": 0.212,
+      "due": "2026-12-13T09:02:18.000Z"
+    }
+  ]
 }
