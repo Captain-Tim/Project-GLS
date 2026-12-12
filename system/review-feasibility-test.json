@@ -6,7 +6,9 @@
       "id": "test-only",
       "stability": 30,
       "difficulty": 5,
-      "last_review": "2026-12-01T00:00:00Z"
+      "last_review": "2026-12-01T00:00:00Z",
+      "interval_days": 12.076760759699761,
+      "due": "2026-12-13T01:50:32.129Z"
     }
   ]
 }
