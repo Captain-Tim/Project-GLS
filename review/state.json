@@ -432,10 +432,10 @@
     {
       "id": "op-inner-1",
       "name": "內積的有號座標、正交基底換算",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -446,10 +446,10 @@
     {
       "id": "op-inner-2",
       "name": "平行與正交補空間的投影矩陣及 Gram-Schmidt",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -464,10 +464,10 @@
     {
       "id": "op-properties-1",
       "name": "Idempotence 與保留、消除分量的拆解",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -478,10 +478,10 @@
     {
       "id": "op-subspaces-1",
       "name": "Projection Column Space 的固定點與 Null Space",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -492,10 +492,10 @@
     {
       "id": "op-oblique-1",
       "name": "Orthogonal / Oblique Projection 的幾何差異",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -506,10 +506,10 @@
     {
       "id": "op-orthogonality-1",
       "name": "Symmetry 與 Idempotence 推出整個 Column Space、Null Space 正交",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -520,10 +520,10 @@
     {
       "id": "op-orthogonality-2",
       "name": "四大基本子空間的正交補關係",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -534,10 +534,10 @@
     {
       "id": "op-eigen-1",
       "name": "Projection 的 0/1 Eigenvalues 與 Eigenspaces",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -548,10 +548,10 @@
     {
       "id": "op-eigen-2",
       "name": "相同 Eigenvalue 的 Eigenspace 內 Gram-Schmidt",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -566,10 +566,10 @@
     {
       "id": "op-summary-1",
       "name": "Projection 三種等價觀點及反向證明的適用前提",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "op",
@@ -580,10 +580,10 @@
     {
       "id": "np-power-1",
       "name": "平均功率、Variance 與 zero mean 的關係",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "np",
@@ -594,10 +594,10 @@
     {
       "id": "np-power-2",
       "name": "Uncorrelated、Gaussian 與 independence 在 noise power 推導中的不同角色",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "np",
@@ -612,10 +612,10 @@
     {
       "id": "np-isotropy-2",
       "name": "AWGN Joint PDF 的等長等密度與各向同性",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "np",
@@ -626,10 +626,10 @@
     {
       "id": "np-joint-1",
       "name": "Marginal equally likely 不代表 Joint equally likely",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "np",
@@ -640,10 +640,10 @@
     {
       "id": "np-joint-2",
       "name": "Joint independence 與候選序列等機率的條件、編碼限制",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "np",
@@ -654,10 +654,10 @@
     {
       "id": "cm-model-1",
       "name": "有限 memory 的 convolution 與矩陣模型、邊界條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "cm",
@@ -672,10 +672,10 @@
     {
       "id": "cm-model-2",
       "name": "ISI 同時是干擾與其他觀測中的資訊",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "cm",
@@ -690,10 +690,10 @@
     {
       "id": "cm-toeplitz-1",
       "name": "Toeplitz 帶狀矩陣與 LTI 的 column shift",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "cm",
@@ -704,10 +704,10 @@
     {
       "id": "cm-gram-1",
       "name": "完整 convolution 下 Gram Matrix 與 impulse response autocorrelation 的關係",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "cm",
@@ -718,10 +718,10 @@
     {
       "id": "mf-observations-1",
       "name": "多次含雜訊觀測的線性 combining 與等權平均",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "mf",
@@ -732,10 +732,10 @@
     {
       "id": "mf-optimal-1",
       "name": "白雜訊下 Matched Filter 的最佳方向、最大 SNR 與權重尺度不變性",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "mf",
@@ -746,10 +746,10 @@
     {
       "id": "mf-matrix-1",
       "name": "單一未知 symbol 的最佳 SNR 不等於多 symbol 的最佳 SINR",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "mf",
@@ -764,10 +764,10 @@
     {
       "id": "zf-goal-1",
       "name": "Signal、Interference、Noise 分解與 SINR 的假設",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "zf",
@@ -778,10 +778,10 @@
     {
       "id": "zf-zf-1",
       "name": "干擾正交約束與最佳 ZF 權重方向、線性獨立條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "zf",
@@ -792,10 +792,10 @@
     {
       "id": "zf-loss-1",
       "name": "ZF 的 sin²θ 能量保留與 SNR loss、noise enhancement",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "zf",
@@ -806,10 +806,10 @@
     {
       "id": "zf-loss-2",
       "name": "正交 channel 下 MF 與 ZF 的等價及 zero ISI",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "zf",
@@ -824,10 +824,10 @@
     {
       "id": "map-map-1",
       "name": "Sequence MAP 的 posterior 目標與 Bayes 推導",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -838,10 +838,10 @@
     {
       "id": "map-likelihood-1",
       "name": "MAP 與 ML 等價的 prior 條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -856,10 +856,10 @@
     {
       "id": "map-likelihood-2",
       "name": "Likelihood 與 conditional PDF、posterior 的區別",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -870,10 +870,10 @@
     {
       "id": "map-md-1",
       "name": "Independent AWGN 下 ML 到 minimum Euclidean distance 的推導與幾何",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -888,10 +888,10 @@
     {
       "id": "map-isi-1",
       "name": "ISI 改變候選點幾何、不可區分的極端情況",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -906,10 +906,10 @@
     {
       "id": "map-isi-2",
       "name": "Minimum Distance 與完整 Sequence Error Rate 的差異",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -920,10 +920,10 @@
     {
       "id": "map-comparison-1",
       "name": "MF、ZF、Sequence MAP 的判決方式與最佳化目標",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -938,10 +938,10 @@
     {
       "id": "map-comparison-2",
       "name": "最小 Sequence Error Rate 不保證最低 BER",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "map",
@@ -952,10 +952,10 @@
     {
       "id": "mlsd-objective-1",
       "name": "已知邊界下矩陣 metric 與時間域 distance metric 等價",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "mlsd",
@@ -966,10 +966,10 @@
     {
       "id": "mlsd-objective-2",
       "name": "Finite Channel Memory 與每步 metric 最多涉及 L+1 symbols",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-17T12:07:10.000Z",
       "sources": [
         {
           "document": "mlsd",
@@ -980,10 +980,10 @@
     {
       "id": "mlsd-complexity-1",
       "name": "Brute Force 的 M^N 候選數及有限 memory 與搜尋複雜度的差異",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-14T12:07:10.000Z",
+      "due": "2026-12-15T12:07:10.000Z",
       "sources": [
         {
           "document": "mlsd",
