@@ -1,4 +1,4 @@
-// FSRS 6 core equations, daily scheduling adaptation.
+// FSRS 6 core equations, daily scheduling adaptation. Not yet cross-checked entry by entry against the official package.
 // Reference: https://github.com/open-spaced-repetition/py-fsrs/blob/56a949122ea7f5d1057224a78cd7c27086706ced/fsrs/scheduler.py
 // No dependencies, fuzzing, or learning steps. No policy maximum interval.
 const w=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542];
