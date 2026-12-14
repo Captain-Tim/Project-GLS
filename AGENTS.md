@@ -7,7 +7,7 @@
 
 - 流程：Explore、Reconstruct（不看原始資料，獨立重建知識）、Validate（一次提出一個問題或反例，由學習者自行修正）、Consolidate（只把已驗證的理解寫成文件）。依主題重要性調整深度，不必每次走完全部步驟
 - 理解由學習者主導。驗證時一次處理一個理解漏洞。Consolidate 只收錄已驗證的知識，尚未探索的延伸主題放入 Dive Deeper
-- Consolidate 後，提議在 Day 1、7、30 安排 spaced repetition 複習，以文件完成日為 Day 0，並依複習結果調整間隔。經學習者同意後才建立提醒，提醒附上知識文件 URL，不重複建立。每次複習約 5–10 分鐘，以文件內容為範圍，一次問一題 active recall，等學習者回答後才給回饋，只在發現缺漏時回頭看文件
+- Consolidate 後，提議將已驗證的 Core Knowledge 納入 Spaced Repetition。經學習者同意後登錄，依 [review/README.md](review/README.md) 進行詢問式複習與動態排程。尚未納入的主題可沿用既有固定提醒，不重複安排。
 
 ## Implementation（Local AI）
 
@@ -16,6 +16,6 @@
 - 修改保持最小。沒有具體需求時，不加入 dependency、自動化或空分類
 - 發布前檢查公式、範例、圖表與連結。不發布機密或未經授權的內容
 
-## Review 2.0 Pilot
+## Spaced Repetition
 
-- Quadratic Form 的詢問式複習試行規範見 [review/README.md](review/README.md)。其他主題及既有提醒暫維持原流程。
+- 正式資料與操作規範見 [review/README.md](review/README.md)。讀寫使用 main，不再使用 Pilot branch。
