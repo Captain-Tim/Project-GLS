@@ -24,5 +24,5 @@ function review(c,r,t,target=.95){
  return {...c,s,d,last:new Date(now).toISOString(),due:new Date(now+interval*DAY).toISOString()};
 }
 function queue(state,t){const now=timestamp(t);return state.concepts.filter(c=>c.due==null||timestamp(c.due)<=now).map(c=>({...c,r:retrievability(c,t)})).sort((a,b)=>(a.r??-1)-(b.r??-1)||a.id.localeCompare(b.id));}
-function record(state,id,r,t){const c=state.concepts.find(c=>c.id===id);if(!c)throw Error("Unknown concept");const next=review(c,r,t,state.target_retention);return {...state,concepts:state.concepts.map(x=>x.id===id?next:x),history:[...state.history,{id,rating:r,at:next.last,d:next.d,s:next.s,due:next.due}]};}
+function record(state,id,r,t){const c=state.concepts.find(c=>c.id===id);if(!c)throw Error("Unknown concept");const next=review(c,r,t,state.target_retention);return {state:{...state,concepts:state.concepts.map(x=>x.id===id?next:x)},entry:{id,rating:r,at:next.last,d:next.d,s:next.s,due:next.due}};}
 if(typeof module!=="undefined")module.exports={review,queue,record,retrievability};
