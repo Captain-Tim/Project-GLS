@@ -7,7 +7,7 @@
 
 - 流程：Explore、Reconstruct（不看原始資料，獨立重建知識）、Validate（一次提出一個問題或反例，由學習者自行修正）、Consolidate（只把已驗證的理解寫成文件）。依主題重要性調整深度，不必每次走完全部步驟
 - 理解由學習者主導。驗證時一次處理一個理解漏洞。Consolidate 只收錄已驗證的知識，尚未探索的延伸主題放入 Dive Deeper
-- Consolidate 後，提議將已驗證的 Core Knowledge 納入 Spaced Repetition。經學習者同意後登錄，依 [review/README.md](review/README.md) 進行詢問式複習與動態排程。尚未納入的主題可沿用既有固定提醒，不重複安排。
+- Consolidate 後，提議將已驗證的 Core Knowledge 納入 Spaced Repetition。經學習者同意後登錄，依 [review/README.md](review/README.md) 進行詢問式複習與動態排程。FSRS 為唯一複習排程，不再使用固定提醒。
 
 ## Implementation（Local AI）
 

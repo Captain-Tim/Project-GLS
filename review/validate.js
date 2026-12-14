@@ -5,6 +5,14 @@ const iso=t=>typeof t==="string"&&Number.isFinite(Date.parse(t))&&new Date(t).to
 function validate(state,history){
  check(Array.isArray(state.concepts)&&Array.isArray(history)&&!("history" in state),"Invalid data structure");
  check(Number.isFinite(state.target_retention)&&state.target_retention>0&&state.target_retention<1,"Invalid retention");
+ if(state.schema===2){
+  check(state.sources&&typeof state.sources==="object"&&!Array.isArray(state.sources),"Invalid sources");
+  const paths=new Set();
+  for(const [key,src] of Object.entries(state.sources)){
+   check(key.length&&src&&typeof src.path==="string"&&src.path.endsWith("/index.html")&&/^[0-9a-f]{40}$/.test(src.sha)&&!paths.has(src.path),"Invalid source");paths.add(src.path);
+  }
+  for(const c of state.concepts)check(Object.hasOwn(state.sources,c.source)&&typeof c.section==="string"&&c.section.length,"Invalid concept source or section");
+ }else check(state.schema===1||state.schema===undefined,"Unsupported schema");
  const ids=new Set(),latest=new Map();
  for(const c of state.concepts){check(typeof c.id==="string"&&c.id.length&&!ids.has(c.id),"Invalid or duplicate concept ID");ids.add(c.id);}
  for(const h of history){

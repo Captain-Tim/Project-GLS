@@ -1,9 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "model": "FSRS-6-daily",
   "target_retention": 0.95,
-  "source": "docs/communications/mathematical-foundations/quadratic-form/index.html",
-  "source_sha": "9f97aa06c14a414c13c64e8fa9ff54c37f142371",
   "concepts": [
     {
       "id": "qf-definition-1",
@@ -12,7 +10,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T09:30:28.000Z",
-      "due": "2026-12-15T09:30:28.000Z"
+      "due": "2026-12-15T09:30:28.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-definition-2",
@@ -21,7 +20,8 @@
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T05:46:08.151Z",
-      "due": "2026-12-15T05:46:08.151Z"
+      "due": "2026-12-15T05:46:08.151Z",
+      "source": "qf"
     },
     {
       "id": "qf-symmetry-1",
@@ -30,7 +30,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:36:37.000Z",
-      "due": "2026-12-15T10:36:37.000Z"
+      "due": "2026-12-15T10:36:37.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-symmetry-2",
@@ -39,7 +40,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:38:46.000Z",
-      "due": "2026-12-15T10:38:46.000Z"
+      "due": "2026-12-15T10:38:46.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-symmetry-3",
@@ -48,7 +50,8 @@
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T06:15:58.624Z",
-      "due": "2026-12-15T06:15:58.624Z"
+      "due": "2026-12-15T06:15:58.624Z",
+      "source": "qf"
     },
     {
       "id": "qf-symmetry-4",
@@ -57,7 +60,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:44:39.000Z",
-      "due": "2026-12-15T10:44:39.000Z"
+      "due": "2026-12-15T10:44:39.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-terms-1",
@@ -66,7 +70,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:46:19.000Z",
-      "due": "2026-12-15T10:46:19.000Z"
+      "due": "2026-12-15T10:46:19.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-terms-2",
@@ -75,7 +80,8 @@
       "d": 3.464114297554884,
       "s": 7.385511550172748,
       "last": "2026-12-14T06:21:30.571Z",
-      "due": "2026-12-17T06:21:30.571Z"
+      "due": "2026-12-17T06:21:30.571Z",
+      "source": "qf"
     },
     {
       "id": "qf-terms-3",
@@ -84,7 +90,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:49:29.000Z",
-      "due": "2026-12-15T10:49:29.000Z"
+      "due": "2026-12-15T10:49:29.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-terms-4",
@@ -93,7 +100,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:50:45.000Z",
-      "due": "2026-12-15T10:50:45.000Z"
+      "due": "2026-12-15T10:50:45.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-terms-5",
@@ -102,7 +110,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:52:15.000Z",
-      "due": "2026-12-15T10:52:15.000Z"
+      "due": "2026-12-15T10:52:15.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-terms-6",
@@ -111,7 +120,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:53:39.000Z",
-      "due": "2026-12-15T10:53:39.000Z"
+      "due": "2026-12-15T10:53:39.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-eigenbasis-1",
@@ -120,7 +130,8 @@
       "d": 2.1112142357853942,
       "s": 7.315300744077282,
       "last": "2026-12-14T06:30:10.362Z",
-      "due": "2026-12-17T06:30:10.362Z"
+      "due": "2026-12-17T06:30:10.362Z",
+      "source": "qf"
     },
     {
       "id": "qf-eigenbasis-2",
@@ -129,7 +140,8 @@
       "d": 1,
       "s": 11.687482913582341,
       "last": "2026-12-14T06:33:24.625Z",
-      "due": "2026-12-19T06:33:24.625Z"
+      "due": "2026-12-19T06:33:24.625Z",
+      "source": "qf"
     },
     {
       "id": "qf-eigenbasis-3",
@@ -138,7 +150,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T09:38:41.000Z",
-      "due": "2026-12-15T09:38:41.000Z"
+      "due": "2026-12-15T09:38:41.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-eigenbasis-4",
@@ -147,7 +160,8 @@
       "d": 5.200020369516838,
       "s": 3.348709732599786,
       "last": "2026-12-14T05:59:51.552Z",
-      "due": "2026-12-15T05:59:51.552Z"
+      "due": "2026-12-15T05:59:51.552Z",
+      "source": "qf"
     },
     {
       "id": "qf-eigenbasis-5",
@@ -156,7 +170,8 @@
       "d": 1,
       "s": 11.687482913582341,
       "last": "2026-12-14T06:35:55.228Z",
-      "due": "2026-12-19T06:35:55.228Z"
+      "due": "2026-12-19T06:35:55.228Z",
+      "source": "qf"
     },
     {
       "id": "qf-eigenbasis-6",
@@ -165,7 +180,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:26:20.000Z",
-      "due": "2026-12-15T10:26:20.000Z"
+      "due": "2026-12-15T10:26:20.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-geometry-1",
@@ -174,7 +190,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:27:18.000Z",
-      "due": "2026-12-15T10:27:18.000Z"
+      "due": "2026-12-15T10:27:18.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-geometry-2",
@@ -183,7 +200,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:28:50.000Z",
-      "due": "2026-12-15T10:28:50.000Z"
+      "due": "2026-12-15T10:28:50.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-geometry-3",
@@ -192,7 +210,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:30:22.000Z",
-      "due": "2026-12-15T10:30:22.000Z"
+      "due": "2026-12-15T10:30:22.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-geometry-4",
@@ -201,7 +220,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:32:24.000Z",
-      "due": "2026-12-15T10:32:24.000Z"
+      "due": "2026-12-15T10:32:24.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-geometry-5",
@@ -210,7 +230,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:34:01.000Z",
-      "due": "2026-12-15T10:34:01.000Z"
+      "due": "2026-12-15T10:34:01.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-geometry-6",
@@ -219,7 +240,8 @@
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:35:49.000Z",
-      "due": "2026-12-15T10:35:49.000Z"
+      "due": "2026-12-15T10:35:49.000Z",
+      "source": "qf"
     },
     {
       "id": "qf-connections-1",
@@ -228,7 +250,8 @@
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T05:29:06.439Z",
-      "due": "2026-12-15T05:29:06.439Z"
+      "due": "2026-12-15T05:29:06.439Z",
+      "source": "qf"
     },
     {
       "id": "qf-connections-2",
@@ -237,7 +260,8 @@
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T05:37:40.525Z",
-      "due": "2026-12-15T05:37:40.525Z"
+      "due": "2026-12-15T05:37:40.525Z",
+      "source": "qf"
     },
     {
       "id": "qf-connections-3",
@@ -246,7 +270,432 @@
       "d": 2.1112142357853942,
       "s": 7.315300744077282,
       "last": "2026-12-14T06:27:34.319Z",
-      "due": "2026-12-17T06:27:34.319Z"
+      "due": "2026-12-17T06:27:34.319Z",
+      "source": "qf"
+    },
+    {
+      "id": "op-inner-1",
+      "name": "內積的有號座標、正交基底換算",
+      "section": "inner",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-inner-2",
+      "name": "平行與正交補空間的投影矩陣及 Gram-Schmidt",
+      "section": "inner",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-properties-1",
+      "name": "Idempotence 與保留、消除分量的拆解",
+      "section": "properties",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-subspaces-1",
+      "name": "Projection Column Space 的固定點與 Null Space",
+      "section": "subspaces",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-oblique-1",
+      "name": "Orthogonal / Oblique Projection 的幾何差異",
+      "section": "oblique",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-orthogonality-1",
+      "name": "Symmetry 與 Idempotence 推出整個 Column Space、Null Space 正交",
+      "section": "orthogonality",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-orthogonality-2",
+      "name": "四大基本子空間的正交補關係",
+      "section": "orthogonality",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-eigen-1",
+      "name": "Projection 的 0/1 Eigenvalues 與 Eigenspaces",
+      "section": "eigen",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-eigen-2",
+      "name": "相同 Eigenvalue 的 Eigenspace 內 Gram-Schmidt",
+      "section": "eigen",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "op-summary-1",
+      "name": "Projection 三種等價觀點及反向證明的適用前提",
+      "section": "summary",
+      "source": "op",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "np-power-1",
+      "name": "平均功率、Variance 與 zero mean 的關係",
+      "section": "power",
+      "source": "np",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "np-power-2",
+      "name": "Uncorrelated、Gaussian 與 independence 在 noise power 推導中的不同角色",
+      "section": "power",
+      "source": "np",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "np-isotropy-1",
+      "name": "正交投影消除維度但保留每個方向的 variance",
+      "section": "isotropy",
+      "source": "np",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "np-isotropy-2",
+      "name": "AWGN Joint PDF 的等長等密度與各向同性",
+      "section": "isotropy",
+      "source": "np",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "np-joint-1",
+      "name": "Marginal equally likely 不代表 Joint equally likely",
+      "section": "joint",
+      "source": "np",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "np-joint-2",
+      "name": "Joint independence 與候選序列等機率的條件、編碼限制",
+      "section": "joint",
+      "source": "np",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "cm-model-1",
+      "name": "有限 memory 的 convolution 與矩陣模型、邊界條件",
+      "section": "model",
+      "source": "cm",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "cm-model-2",
+      "name": "ISI 同時是干擾與其他觀測中的資訊",
+      "section": "model",
+      "source": "cm",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "cm-toeplitz-1",
+      "name": "Toeplitz 帶狀矩陣與 LTI 的 column shift",
+      "section": "toeplitz",
+      "source": "cm",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "cm-gram-1",
+      "name": "完整 convolution 下 Gram Matrix 與 impulse response autocorrelation 的關係",
+      "section": "gram",
+      "source": "cm",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mf-observations-1",
+      "name": "多次含雜訊觀測的線性 combining 與等權平均",
+      "section": "observations",
+      "source": "mf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mf-optimal-1",
+      "name": "白雜訊下 SNR 的方向最佳化與權重尺度不變性",
+      "section": "optimal",
+      "source": "mf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mf-optimal-2",
+      "name": "Matched Filter 的最大 SNR 與較強觀測的權重",
+      "section": "optimal",
+      "source": "mf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mf-matrix-1",
+      "name": "單一未知 symbol 的最佳 SNR 不等於多 symbol 的最佳 SINR",
+      "section": "matrix",
+      "source": "mf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "zf-goal-1",
+      "name": "Signal、Interference、Noise 分解與 SINR 的假設",
+      "section": "goal",
+      "source": "zf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "zf-zf-1",
+      "name": "干擾正交約束與最佳 ZF 權重方向、線性獨立條件",
+      "section": "zf",
+      "source": "zf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "zf-loss-1",
+      "name": "ZF 的 sin²θ 能量保留與 SNR loss、noise enhancement",
+      "section": "loss",
+      "source": "zf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "zf-loss-2",
+      "name": "正交 channel 下 MF 與 ZF 的等價及 zero ISI",
+      "section": "loss",
+      "source": "zf",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-map-1",
+      "name": "Sequence MAP 的 posterior 目標與 Bayes 推導",
+      "section": "map",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-likelihood-1",
+      "name": "MAP 與 ML 等價的 prior 條件",
+      "section": "likelihood",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-likelihood-2",
+      "name": "Likelihood 與 conditional PDF、posterior 的區別",
+      "section": "likelihood",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-md-1",
+      "name": "Independent AWGN 下 ML 到 minimum Euclidean distance 的推導與幾何",
+      "section": "md",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-isi-1",
+      "name": "ISI 改變候選點幾何、不可區分的極端情況",
+      "section": "isi",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-isi-2",
+      "name": "Minimum Distance 與完整 Sequence Error Rate 的差異",
+      "section": "isi",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-comparison-1",
+      "name": "MF、ZF、Sequence MAP 的判決方式與最佳化目標",
+      "section": "comparison",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "map-comparison-2",
+      "name": "最小 Sequence Error Rate 不保證最低 BER",
+      "section": "comparison",
+      "source": "map",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mlsd-objective-1",
+      "name": "已知邊界下矩陣 metric 與時間域 distance metric 等價",
+      "section": "objective",
+      "source": "mlsd",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mlsd-objective-2",
+      "name": "Finite Channel Memory 與每步 metric 最多涉及 L+1 symbols",
+      "section": "objective",
+      "source": "mlsd",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
+    },
+    {
+      "id": "mlsd-complexity-1",
+      "name": "Brute Force 的 M^N 候選數及有限 memory 與搜尋複雜度的差異",
+      "section": "complexity",
+      "source": "mlsd",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null
     }
-  ]
+  ],
+  "sources": {
+    "qf": {
+      "path": "docs/communications/mathematical-foundations/quadratic-form/index.html",
+      "sha": "9f97aa06c14a414c13c64e8fa9ff54c37f142371"
+    },
+    "op": {
+      "path": "docs/communications/mathematical-foundations/orthogonal-projection/index.html",
+      "sha": "20083ba726a4d2f9721f21a05d3c90048112ca1d"
+    },
+    "np": {
+      "path": "docs/communications/mathematical-foundations/noise-and-probability/index.html",
+      "sha": "c6b12daea57cb926cca265967862f50010578441"
+    },
+    "cm": {
+      "path": "docs/communications/signals-and-systems/convolution-matrix/index.html",
+      "sha": "0ae1d5b78b9cf98db2ab38e3a4b2f0e228b7a4c8"
+    },
+    "mf": {
+      "path": "docs/communications/detection-and-estimation/matched-filter/index.html",
+      "sha": "03744c6d94a6c2595c3c0aa2ebaa2b9b4e9bb7be"
+    },
+    "zf": {
+      "path": "docs/communications/detection-and-estimation/zero-forcing/index.html",
+      "sha": "ef22d163083a7ba72852f90eeff484a89de852a2"
+    },
+    "map": {
+      "path": "docs/communications/detection-and-estimation/map-ml/index.html",
+      "sha": "b9e2b010acac3f935ad8144775301756aad05a0a"
+    },
+    "mlsd": {
+      "path": "docs/communications/sequence-detection/mlsd-fundamentals/index.html",
+      "sha": "5bfe48039f142822e0c7cb82897425fbf56a4387"
+    }
+  }
 }
