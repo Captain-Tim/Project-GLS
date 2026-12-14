@@ -1,667 +1,995 @@
 {
-  "schema": 2,
+  "schema": 3,
   "model": "FSRS-6-daily",
   "target_retention": 0.95,
   "concepts": [
     {
       "id": "qf-definition-1",
       "name": "Quadratic Form 定義與內積意義",
-      "section": "definition",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T09:30:28.000Z",
       "due": "2026-12-15T09:30:28.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "definition"
+        }
+      ]
     },
     {
       "id": "qf-definition-2",
       "name": "加權平方和與能量意義的適用條件",
-      "section": "definition",
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T05:46:08.151Z",
       "due": "2026-12-15T05:46:08.151Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "definition"
+        }
+      ]
     },
     {
       "id": "qf-symmetry-1",
       "name": "Symmetric / Skew-symmetric Matrix Decomposition",
-      "section": "symmetry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:36:37.000Z",
       "due": "2026-12-15T10:36:37.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "symmetry"
+        }
+      ]
     },
     {
       "id": "qf-symmetry-2",
       "name": "Skew-symmetric part 的零貢獻證明與幾何意義",
-      "section": "symmetry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:38:46.000Z",
       "due": "2026-12-15T10:38:46.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "symmetry"
+        }
+      ]
     },
     {
       "id": "qf-symmetry-3",
       "name": "Matrix Decomposition 與 Vector Decomposition 的差異",
-      "section": "symmetry",
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T06:15:58.624Z",
       "due": "2026-12-15T06:15:58.624Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "symmetry"
+        }
+      ]
     },
     {
       "id": "qf-symmetry-4",
       "name": "Quadratic Form 等價不代表 Linear Transformation 等價",
-      "section": "symmetry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:44:39.000Z",
       "due": "2026-12-15T10:44:39.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "symmetry"
+        }
+      ]
     },
     {
       "id": "qf-terms-1",
       "name": "Diagonal / Off-diagonal Elements 與 Coupling",
-      "section": "terms",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:46:19.000Z",
       "due": "2026-12-15T10:46:19.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "terms"
+        }
+      ]
     },
     {
       "id": "qf-terms-2",
       "name": "Diagonal Terms 與 Cross Terms 展開",
-      "section": "terms",
       "d": 3.464114297554884,
       "s": 7.385511550172748,
       "last": "2026-12-14T06:21:30.571Z",
       "due": "2026-12-17T06:21:30.571Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "terms"
+        }
+      ]
     },
     {
       "id": "qf-terms-3",
       "name": "Channel Response 疊加與接收能量",
-      "section": "terms",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:49:29.000Z",
       "due": "2026-12-15T10:49:29.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "terms"
+        },
+        {
+          "document": "cm",
+          "section": "model"
+        }
+      ]
     },
     {
       "id": "qf-terms-4",
       "name": "Constructive / Destructive Superposition 與正交能量相加",
-      "section": "terms",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:50:45.000Z",
       "due": "2026-12-15T10:50:45.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "terms"
+        },
+        {
+          "document": "mf",
+          "section": "matrix"
+        }
+      ]
     },
     {
       "id": "qf-terms-5",
       "name": "Matched Filter Output 與 ISI Coupling",
-      "section": "terms",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:52:15.000Z",
       "due": "2026-12-15T10:52:15.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "terms"
+        },
+        {
+          "document": "cm",
+          "section": "gram"
+        },
+        {
+          "document": "mf",
+          "section": "matrix"
+        },
+        {
+          "document": "zf",
+          "section": "loss"
+        }
+      ]
     },
     {
       "id": "qf-terms-6",
       "name": "Gram Matrix 的元素、增益及能量交互作用",
-      "section": "terms",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:53:39.000Z",
       "due": "2026-12-15T10:53:39.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "terms"
+        },
+        {
+          "document": "cm",
+          "section": "gram"
+        }
+      ]
     },
     {
       "id": "qf-eigenbasis-1",
       "name": "Spectral Theorem 與 Orthonormal Eigenbasis",
-      "section": "eigenbasis",
       "d": 2.1112142357853942,
       "s": 7.315300744077282,
       "last": "2026-12-14T06:30:10.362Z",
       "due": "2026-12-17T06:30:10.362Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        }
+      ]
     },
     {
       "id": "qf-eigenbasis-2",
       "name": "EVD 與雙向座標轉換",
-      "section": "eigenbasis",
       "d": 1,
       "s": 11.687482913582341,
       "last": "2026-12-14T06:33:24.625Z",
       "due": "2026-12-19T06:33:24.625Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        }
+      ]
     },
     {
       "id": "qf-eigenbasis-3",
       "name": "Eigenbasis 下 Quadratic Form 的加權平方和",
-      "section": "eigenbasis",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T09:38:41.000Z",
       "due": "2026-12-15T09:38:41.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        }
+      ]
     },
     {
       "id": "qf-eigenbasis-4",
       "name": "Diagonalization 消除 Coupling 的原因",
-      "section": "eigenbasis",
       "d": 5.200020369516838,
       "s": 3.348709732599786,
       "last": "2026-12-14T05:59:51.552Z",
       "due": "2026-12-15T05:59:51.552Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        }
+      ]
     },
     {
       "id": "qf-eigenbasis-5",
       "name": "Orthonormal 座標轉換保持內積與長度",
-      "section": "eigenbasis",
       "d": 1,
       "s": 11.687482913582341,
       "last": "2026-12-14T06:35:55.228Z",
       "due": "2026-12-19T06:35:55.228Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        },
+        {
+          "document": "op",
+          "section": "inner"
+        }
+      ]
     },
     {
       "id": "qf-eigenbasis-6",
       "name": "Gram Matrix Eigenvalue 與 Energy / Amplitude Gain",
-      "section": "eigenbasis",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:26:20.000Z",
       "due": "2026-12-15T10:26:20.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        }
+      ]
     },
     {
       "id": "qf-geometry-1",
       "name": "Function Surface 與 Level Set",
-      "section": "geometry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:27:18.000Z",
       "due": "2026-12-15T10:27:18.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "geometry"
+        }
+      ]
     },
     {
       "id": "qf-geometry-2",
       "name": "正定 Quadratic Form 的主軸及半軸長度",
-      "section": "geometry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:28:50.000Z",
       "due": "2026-12-15T10:28:50.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "geometry"
+        }
+      ]
     },
     {
       "id": "qf-geometry-3",
       "name": "Eigenvalue 符號與 Level Set 幾何",
-      "section": "geometry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:30:22.000Z",
       "due": "2026-12-15T10:30:22.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "geometry"
+        }
+      ]
     },
     {
       "id": "qf-geometry-4",
       "name": "Gram Matrix 的 Positive Semidefinite 性質",
-      "section": "geometry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:32:24.000Z",
       "due": "2026-12-15T10:32:24.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "geometry"
+        },
+        {
+          "document": "cm",
+          "section": "gram"
+        }
+      ]
     },
     {
       "id": "qf-geometry-5",
       "name": "Input Level Set 與 Mapped Unit Circle 的區別",
-      "section": "geometry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:34:01.000Z",
       "due": "2026-12-15T10:34:01.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "geometry"
+        }
+      ]
     },
     {
       "id": "qf-geometry-6",
       "name": "Channel 映射 Gram Eigenvectors 後的正交性與伸縮",
-      "section": "geometry",
       "d": 1,
       "s": 8.2956,
       "last": "2026-12-12T10:35:49.000Z",
       "due": "2026-12-15T10:35:49.000Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "geometry"
+        }
+      ]
     },
     {
       "id": "qf-connections-1",
       "name": "候選序列差向量與接收距離平方",
-      "section": "connections",
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T05:29:06.439Z",
       "due": "2026-12-15T05:29:06.439Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "connections"
+        },
+        {
+          "document": "map",
+          "section": "isi"
+        }
+      ]
     },
     {
       "id": "qf-connections-2",
       "name": "Zero Mean Noise Covariance 與投影 Variance",
-      "section": "connections",
       "d": 8.806304468856837,
       "s": 0.10088578982099844,
       "last": "2026-12-14T05:37:40.525Z",
       "due": "2026-12-15T05:37:40.525Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "connections"
+        },
+        {
+          "document": "np",
+          "section": "power"
+        }
+      ]
     },
     {
       "id": "qf-connections-3",
       "name": "White Noise 投影 Variance 與 Isotropy",
-      "section": "connections",
       "d": 2.1112142357853942,
       "s": 7.315300744077282,
       "last": "2026-12-14T06:27:34.319Z",
       "due": "2026-12-17T06:27:34.319Z",
-      "source": "qf"
+      "sources": [
+        {
+          "document": "qf",
+          "section": "connections"
+        },
+        {
+          "document": "np",
+          "section": "isotropy"
+        },
+        {
+          "document": "zf",
+          "section": "loss"
+        }
+      ]
     },
     {
       "id": "op-inner-1",
       "name": "內積的有號座標、正交基底換算",
-      "section": "inner",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "inner"
+        }
+      ]
     },
     {
       "id": "op-inner-2",
       "name": "平行與正交補空間的投影矩陣及 Gram-Schmidt",
-      "section": "inner",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "inner"
+        },
+        {
+          "document": "zf",
+          "section": "zf"
+        }
+      ]
     },
     {
       "id": "op-properties-1",
       "name": "Idempotence 與保留、消除分量的拆解",
-      "section": "properties",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "properties"
+        }
+      ]
     },
     {
       "id": "op-subspaces-1",
       "name": "Projection Column Space 的固定點與 Null Space",
-      "section": "subspaces",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "subspaces"
+        }
+      ]
     },
     {
       "id": "op-oblique-1",
       "name": "Orthogonal / Oblique Projection 的幾何差異",
-      "section": "oblique",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "oblique"
+        }
+      ]
     },
     {
       "id": "op-orthogonality-1",
       "name": "Symmetry 與 Idempotence 推出整個 Column Space、Null Space 正交",
-      "section": "orthogonality",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "orthogonality"
+        }
+      ]
     },
     {
       "id": "op-orthogonality-2",
       "name": "四大基本子空間的正交補關係",
-      "section": "orthogonality",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "orthogonality"
+        }
+      ]
     },
     {
       "id": "op-eigen-1",
       "name": "Projection 的 0/1 Eigenvalues 與 Eigenspaces",
-      "section": "eigen",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "eigen"
+        }
+      ]
     },
     {
       "id": "op-eigen-2",
       "name": "相同 Eigenvalue 的 Eigenspace 內 Gram-Schmidt",
-      "section": "eigen",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "eigen"
+        },
+        {
+          "document": "op",
+          "section": "symmetry"
+        }
+      ]
     },
     {
       "id": "op-summary-1",
       "name": "Projection 三種等價觀點及反向證明的適用前提",
-      "section": "summary",
-      "source": "op",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "op",
+          "section": "summary"
+        }
+      ]
     },
     {
       "id": "np-power-1",
       "name": "平均功率、Variance 與 zero mean 的關係",
-      "section": "power",
-      "source": "np",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "power"
+        }
+      ]
     },
     {
       "id": "np-power-2",
       "name": "Uncorrelated、Gaussian 與 independence 在 noise power 推導中的不同角色",
-      "section": "power",
-      "source": "np",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
-    },
-    {
-      "id": "np-isotropy-1",
-      "name": "正交投影消除維度但保留每個方向的 variance",
-      "section": "isotropy",
-      "source": "np",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "power"
+        },
+        {
+          "document": "qf",
+          "section": "connections"
+        }
+      ]
     },
     {
       "id": "np-isotropy-2",
       "name": "AWGN Joint PDF 的等長等密度與各向同性",
-      "section": "isotropy",
-      "source": "np",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "isotropy"
+        }
+      ]
     },
     {
       "id": "np-joint-1",
       "name": "Marginal equally likely 不代表 Joint equally likely",
-      "section": "joint",
-      "source": "np",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "joint"
+        }
+      ]
     },
     {
       "id": "np-joint-2",
       "name": "Joint independence 與候選序列等機率的條件、編碼限制",
-      "section": "joint",
-      "source": "np",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "joint"
+        }
+      ]
     },
     {
       "id": "cm-model-1",
       "name": "有限 memory 的 convolution 與矩陣模型、邊界條件",
-      "section": "model",
-      "source": "cm",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "cm",
+          "section": "model"
+        },
+        {
+          "document": "mlsd",
+          "section": "objective"
+        }
+      ]
     },
     {
       "id": "cm-model-2",
       "name": "ISI 同時是干擾與其他觀測中的資訊",
-      "section": "model",
-      "source": "cm",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "cm",
+          "section": "model"
+        },
+        {
+          "document": "mlsd",
+          "section": "objective"
+        }
+      ]
     },
     {
       "id": "cm-toeplitz-1",
       "name": "Toeplitz 帶狀矩陣與 LTI 的 column shift",
-      "section": "toeplitz",
-      "source": "cm",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "cm",
+          "section": "toeplitz"
+        }
+      ]
     },
     {
       "id": "cm-gram-1",
       "name": "完整 convolution 下 Gram Matrix 與 impulse response autocorrelation 的關係",
-      "section": "gram",
-      "source": "cm",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "cm",
+          "section": "gram"
+        }
+      ]
     },
     {
       "id": "mf-observations-1",
       "name": "多次含雜訊觀測的線性 combining 與等權平均",
-      "section": "observations",
-      "source": "mf",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "mf",
+          "section": "observations"
+        }
+      ]
     },
     {
       "id": "mf-optimal-1",
-      "name": "白雜訊下 SNR 的方向最佳化與權重尺度不變性",
-      "section": "optimal",
-      "source": "mf",
+      "name": "白雜訊下 Matched Filter 的最佳方向、最大 SNR 與權重尺度不變性",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
-    },
-    {
-      "id": "mf-optimal-2",
-      "name": "Matched Filter 的最大 SNR 與較強觀測的權重",
-      "section": "optimal",
-      "source": "mf",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "mf",
+          "section": "optimal"
+        }
+      ]
     },
     {
       "id": "mf-matrix-1",
       "name": "單一未知 symbol 的最佳 SNR 不等於多 symbol 的最佳 SINR",
-      "section": "matrix",
-      "source": "mf",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "mf",
+          "section": "matrix"
+        },
+        {
+          "document": "zf",
+          "section": "goal"
+        }
+      ]
     },
     {
       "id": "zf-goal-1",
       "name": "Signal、Interference、Noise 分解與 SINR 的假設",
-      "section": "goal",
-      "source": "zf",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "zf",
+          "section": "goal"
+        }
+      ]
     },
     {
       "id": "zf-zf-1",
       "name": "干擾正交約束與最佳 ZF 權重方向、線性獨立條件",
-      "section": "zf",
-      "source": "zf",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "zf",
+          "section": "zf"
+        }
+      ]
     },
     {
       "id": "zf-loss-1",
       "name": "ZF 的 sin²θ 能量保留與 SNR loss、noise enhancement",
-      "section": "loss",
-      "source": "zf",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "zf",
+          "section": "loss"
+        }
+      ]
     },
     {
       "id": "zf-loss-2",
       "name": "正交 channel 下 MF 與 ZF 的等價及 zero ISI",
-      "section": "loss",
-      "source": "zf",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "zf",
+          "section": "loss"
+        },
+        {
+          "document": "mf",
+          "section": "matrix"
+        }
+      ]
     },
     {
       "id": "map-map-1",
       "name": "Sequence MAP 的 posterior 目標與 Bayes 推導",
-      "section": "map",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "map"
+        }
+      ]
     },
     {
       "id": "map-likelihood-1",
       "name": "MAP 與 ML 等價的 prior 條件",
-      "section": "likelihood",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "likelihood"
+        },
+        {
+          "document": "mlsd",
+          "section": "objective"
+        }
+      ]
     },
     {
       "id": "map-likelihood-2",
       "name": "Likelihood 與 conditional PDF、posterior 的區別",
-      "section": "likelihood",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "likelihood"
+        }
+      ]
     },
     {
       "id": "map-md-1",
       "name": "Independent AWGN 下 ML 到 minimum Euclidean distance 的推導與幾何",
-      "section": "md",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "md"
+        },
+        {
+          "document": "mlsd",
+          "section": "objective"
+        }
+      ]
     },
     {
       "id": "map-isi-1",
       "name": "ISI 改變候選點幾何、不可區分的極端情況",
-      "section": "isi",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "isi"
+        },
+        {
+          "document": "qf",
+          "section": "connections"
+        }
+      ]
     },
     {
       "id": "map-isi-2",
       "name": "Minimum Distance 與完整 Sequence Error Rate 的差異",
-      "section": "isi",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "isi"
+        }
+      ]
     },
     {
       "id": "map-comparison-1",
       "name": "MF、ZF、Sequence MAP 的判決方式與最佳化目標",
-      "section": "comparison",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "comparison"
+        },
+        {
+          "document": "zf",
+          "section": "loss"
+        }
+      ]
     },
     {
       "id": "map-comparison-2",
       "name": "最小 Sequence Error Rate 不保證最低 BER",
-      "section": "comparison",
-      "source": "map",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "comparison"
+        }
+      ]
     },
     {
       "id": "mlsd-objective-1",
       "name": "已知邊界下矩陣 metric 與時間域 distance metric 等價",
-      "section": "objective",
-      "source": "mlsd",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsd",
+          "section": "objective"
+        }
+      ]
     },
     {
       "id": "mlsd-objective-2",
       "name": "Finite Channel Memory 與每步 metric 最多涉及 L+1 symbols",
-      "section": "objective",
-      "source": "mlsd",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsd",
+          "section": "objective"
+        }
+      ]
     },
     {
       "id": "mlsd-complexity-1",
       "name": "Brute Force 的 M^N 候選數及有限 memory 與搜尋複雜度的差異",
-      "section": "complexity",
-      "source": "mlsd",
       "d": null,
       "s": null,
       "last": null,
-      "due": null
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsd",
+          "section": "complexity"
+        }
+      ]
     }
   ],
   "sources": {

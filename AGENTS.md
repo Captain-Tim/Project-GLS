@@ -18,4 +18,6 @@
 
 ## Spaced Repetition
 
+- Concept 是知識的基本單位，文件只是來源。新增前跨文件檢查是否已有相同 Concept，相同知識只增加來源，不重複排程。
+
 - 正式資料與操作規範見 [review/README.md](review/README.md)。讀寫使用 main，不再使用 Pilot branch。
