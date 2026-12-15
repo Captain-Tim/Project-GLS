@@ -990,6 +990,118 @@
           "section": "complexity"
         }
       ]
+    },
+    {
+      "id": "determinant-area",
+      "name": "Determinant 的面積／體積縮放意義與二維幾何推導",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "geometry"
+        }
+      ]
+    },
+    {
+      "id": "gram-area",
+      "name": "Gram Matrix determinant 與面積平方、正交與共線",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "connections"
+        }
+      ]
+    },
+    {
+      "id": "determinant-collapse",
+      "name": "Scaling、Shearing、Dimension Collapse 與 Rank／Null Space",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "examples"
+        }
+      ]
+    },
+    {
+      "id": "determinant-properties",
+      "name": "Determinant 的乘法、Transpose 與 Eigenvalue 乘積",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "properties"
+        }
+      ]
+    },
+    {
+      "id": "orthogonal-volume",
+      "name": "Orthogonal Matrix 的 determinant 與體積保持",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "properties"
+        }
+      ]
+    },
+    {
+      "id": "pdf-conservation",
+      "name": "Probability Conservation 與一維 PDF Transformation、絕對值",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "jacobian"
+        }
+      ]
+    },
+    {
+      "id": "jacobian-volume",
+      "name": "多維 Jacobian determinant 與線性 PDF Transformation 推導",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "jacobian"
+        }
+      ]
+    },
+    {
+      "id": "orthogonal-pdf",
+      "name": "Orthogonal Transformation 下 PDF 的座標代換",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "dj",
+          "section": "jacobian"
+        }
+      ]
     }
   ],
   "sources": {
@@ -1024,6 +1136,10 @@
     "mlsd": {
       "path": "docs/communications/sequence-detection/mlsd-fundamentals/index.html",
       "sha": "5bfe48039f142822e0c7cb82897425fbf56a4387"
+    },
+    "dj": {
+      "path": "docs/communications/mathematical-foundations/determinant-jacobian/index.html",
+      "sha": "5ea685bc13714f4ba5407fbcc64a7ca84e092c98"
     }
   }
 }
