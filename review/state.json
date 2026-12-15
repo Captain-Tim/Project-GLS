@@ -192,6 +192,10 @@
         {
           "document": "cm",
           "section": "gram"
+        },
+        {
+          "document": "qf",
+          "section": "connections"
         }
       ]
     },
@@ -206,6 +210,14 @@
         {
           "document": "qf",
           "section": "eigenbasis"
+        },
+        {
+          "document": "np",
+          "section": "multivariate"
+        },
+        {
+          "document": "nw",
+          "section": "decor"
         }
       ]
     },
@@ -404,6 +416,10 @@
         {
           "document": "np",
           "section": "power"
+        },
+        {
+          "document": "np",
+          "section": "covariance"
         }
       ]
     },
@@ -606,6 +622,14 @@
         {
           "document": "qf",
           "section": "connections"
+        },
+        {
+          "document": "np",
+          "section": "multivariate"
+        },
+        {
+          "document": "nw",
+          "section": "decor"
         }
       ]
     },
@@ -831,7 +855,7 @@
       "sources": [
         {
           "document": "map",
-          "section": "map"
+          "section": "likelihood"
         }
       ]
     },
@@ -845,7 +869,7 @@
       "sources": [
         {
           "document": "map",
-          "section": "likelihood"
+          "section": "map"
         },
         {
           "document": "mlsd",
@@ -863,7 +887,7 @@
       "sources": [
         {
           "document": "map",
-          "section": "likelihood"
+          "section": "map"
         }
       ]
     },
@@ -1044,6 +1068,10 @@
         {
           "document": "dj",
           "section": "properties"
+        },
+        {
+          "document": "np",
+          "section": "multivariate"
         }
       ]
     },
@@ -1100,6 +1128,206 @@
         {
           "document": "dj",
           "section": "jacobian"
+        },
+        {
+          "document": "np",
+          "section": "multivariate"
+        }
+      ]
+    },
+    {
+      "id": "eigenbasis-completeness",
+      "name": "Eigenvector 不足與 Rank Deficiency 的差異、Eigenbasis 適用條件",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "qf",
+          "section": "eigenbasis"
+        }
+      ]
+    },
+    {
+      "id": "covariance-direction",
+      "name": "Covariance Matrix 的元素、PSD 與 Eigenvalue 的方向 Variance 意義",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "covariance"
+        }
+      ]
+    },
+    {
+      "id": "gaussian-joint-pdf",
+      "name": "Independent Gaussian 到一般 Multivariate Gaussian PDF 的推導與正定條件",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "multivariate"
+        }
+      ]
+    },
+    {
+      "id": "gaussian-contour",
+      "name": "Gaussian 等密度輪廓、Covariance Eigenvectors 與半軸長度",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "np",
+          "section": "geometry"
+        }
+      ]
+    },
+    {
+      "id": "ffe-noise-correlation",
+      "name": "FFE 共享輸入 samples 造成 Noise Autocorrelation 與 Colored Noise PSD",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "nw",
+          "section": "ffe"
+        }
+      ]
+    },
+    {
+      "id": "covariance-transform",
+      "name": "線性變換下 Covariance Transformation 的推導",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "nw",
+          "section": "cov"
+        },
+        {
+          "document": "np",
+          "section": "multivariate"
+        },
+        {
+          "document": "nw",
+          "section": "decor"
+        }
+      ]
+    },
+    {
+      "id": "white-noise-row-geometry",
+      "name": "白雜訊經線性變換後的 Row Inner Product、Variance 與維持 White 的條件",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "nw",
+          "section": "cov"
+        }
+      ]
+    },
+    {
+      "id": "decorrelation-independence",
+      "name": "EVD Decorrelation、Joint Gaussian Independence 與不等 Variance",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "nw",
+          "section": "decor"
+        },
+        {
+          "document": "np",
+          "section": "multivariate"
+        }
+      ]
+    },
+    {
+      "id": "whitening-transform",
+      "name": "Whitening Matrix 推導、Identity Covariance 與 Gaussianity 的適用條件",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "nw",
+          "section": "white"
+        }
+      ]
+    },
+    {
+      "id": "mahalanobis-whitening",
+      "name": "Mahalanobis Distance 與 Whitening 後 Euclidean Distance 等價及幾何意義",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "nw",
+          "section": "metric"
+        },
+        {
+          "document": "map",
+          "section": "colored-noise"
+        },
+        {
+          "document": "qf",
+          "section": "connections"
+        },
+        {
+          "document": "np",
+          "section": "geometry"
+        }
+      ]
+    },
+    {
+      "id": "colored-noise-ml",
+      "name": "Colored Gaussian Noise 的 Residual Likelihood 與 ML Metric、AWGN Metric 的限制",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "colored-noise"
+        }
+      ]
+    },
+    {
+      "id": "whitened-detection-model",
+      "name": "Whitening 必須同時變換 Received Signal、Channel 與 Noise，維持 ML Metric",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "map",
+          "section": "colored-noise"
+        },
+        {
+          "document": "nw",
+          "section": "metric"
         }
       ]
     }
@@ -1107,7 +1335,7 @@
   "sources": {
     "qf": {
       "path": "docs/communications/mathematical-foundations/quadratic-form/index.html",
-      "sha": "9f97aa06c14a414c13c64e8fa9ff54c37f142371"
+      "sha": "8cd192e69d9713bc1532f90abcd0c204f2eeb5c0"
     },
     "op": {
       "path": "docs/communications/mathematical-foundations/orthogonal-projection/index.html",
@@ -1115,7 +1343,7 @@
     },
     "np": {
       "path": "docs/communications/mathematical-foundations/noise-and-probability/index.html",
-      "sha": "c6b12daea57cb926cca265967862f50010578441"
+      "sha": "5c2a311df61de402e0a13835848ffd261cc4a703"
     },
     "cm": {
       "path": "docs/communications/signals-and-systems/convolution-matrix/index.html",
@@ -1131,7 +1359,7 @@
     },
     "map": {
       "path": "docs/communications/detection-and-estimation/map-ml/index.html",
-      "sha": "b9e2b010acac3f935ad8144775301756aad05a0a"
+      "sha": "332fd5c1200efdc6f00f45f6893c33b5760a1eae"
     },
     "mlsd": {
       "path": "docs/communications/sequence-detection/mlsd-fundamentals/index.html",
@@ -1140,6 +1368,10 @@
     "dj": {
       "path": "docs/communications/mathematical-foundations/determinant-jacobian/index.html",
       "sha": "5ea685bc13714f4ba5407fbcc64a7ca84e092c98"
+    },
+    "nw": {
+      "path": "docs/communications/signals-and-systems/noise-whitening/index.html",
+      "sha": "febe259f6ab2deae5fd7c6b93aadcc5ed4890d83"
     }
   }
 }
