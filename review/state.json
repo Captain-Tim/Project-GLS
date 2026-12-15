@@ -91,9 +91,9 @@
       "id": "qf-terms-1",
       "name": "Diagonal / Off-diagonal Elements 與 Coupling",
       "d": 1,
-      "s": 8.2956,
-      "last": "2026-12-12T10:46:19.000Z",
-      "due": "2026-12-15T10:46:19.000Z",
+      "s": 18.13611987198287,
+      "last": "2026-12-15T03:24:00.000Z",
+      "due": "2026-12-22T03:24:00.000Z",
       "sources": [
         {
           "document": "qf",
