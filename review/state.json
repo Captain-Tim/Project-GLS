@@ -462,10 +462,10 @@
     {
       "id": "op-inner-2",
       "name": "平行與正交補空間的投影矩陣及 Gram-Schmidt",
-      "d": 2.1112142357853942,
-      "s": 2.3065,
-      "last": "2026-12-15T03:24:00.000Z",
-      "due": "2026-12-16T03:24:00.000Z",
+      "d": 2.1043313908464474,
+      "s": 7.319186097840144,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-19T09:58:09.632Z",
       "sources": [
         {
           "document": "op",
@@ -1032,10 +1032,10 @@
     {
       "id": "gram-area",
       "name": "Gram Matrix determinant 與面積平方、正交與共線",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1046,10 +1046,10 @@
     {
       "id": "determinant-collapse",
       "name": "Scaling、Shearing、Dimension Collapse 與 Rank／Null Space",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1060,10 +1060,10 @@
     {
       "id": "determinant-properties",
       "name": "Determinant 的乘法、Transpose 與 Eigenvalue 乘積",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-19T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1078,10 +1078,10 @@
     {
       "id": "orthogonal-volume",
       "name": "Orthogonal Matrix 的 determinant 與體積保持",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1092,10 +1092,10 @@
     {
       "id": "pdf-conservation",
       "name": "Probability Conservation 與一維 PDF Transformation、絕對值",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 5.112170705601055,
+      "s": 1.2931,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1106,10 +1106,10 @@
     {
       "id": "jacobian-volume",
       "name": "多維 Jacobian determinant 與線性 PDF Transformation 推導",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1120,10 +1120,10 @@
     {
       "id": "orthogonal-pdf",
       "name": "Orthogonal Transformation 下 PDF 的座標代換",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "dj",
@@ -1138,10 +1138,10 @@
     {
       "id": "eigenbasis-completeness",
       "name": "Eigenvector 不足與 Rank Deficiency 的差異、Eigenbasis 適用條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-19T09:58:09.632Z",
       "sources": [
         {
           "document": "qf",
@@ -1152,10 +1152,10 @@
     {
       "id": "covariance-direction",
       "name": "Covariance Matrix 的元素、PSD 與 Eigenvalue 的方向 Variance 意義",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "np",
@@ -1166,10 +1166,10 @@
     {
       "id": "gaussian-joint-pdf",
       "name": "Independent Gaussian 到一般 Multivariate Gaussian PDF 的推導與正定條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "np",
@@ -1180,10 +1180,10 @@
     {
       "id": "gaussian-contour",
       "name": "Gaussian 等密度輪廓、Covariance Eigenvectors 與半軸長度",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "np",
@@ -1194,10 +1194,10 @@
     {
       "id": "ffe-noise-correlation",
       "name": "FFE 共享輸入 samples 造成 Noise Autocorrelation 與 Colored Noise PSD",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-19T09:58:09.632Z",
       "sources": [
         {
           "document": "nw",
@@ -1208,10 +1208,10 @@
     {
       "id": "covariance-transform",
       "name": "線性變換下 Covariance Transformation 的推導",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 1,
+      "s": 8.2956,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-19T09:58:09.632Z",
       "sources": [
         {
           "document": "nw",
@@ -1230,10 +1230,10 @@
     {
       "id": "white-noise-row-geometry",
       "name": "白雜訊經線性變換後的 Row Inner Product、Variance 與維持 White 的條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "nw",
@@ -1244,10 +1244,10 @@
     {
       "id": "decorrelation-independence",
       "name": "EVD Decorrelation、Joint Gaussian Independence 與不等 Variance",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "nw",
@@ -1262,10 +1262,10 @@
     {
       "id": "whitening-transform",
       "name": "Whitening Matrix 推導、Identity Covariance 與 Gaussianity 的適用條件",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "nw",
@@ -1276,10 +1276,10 @@
     {
       "id": "mahalanobis-whitening",
       "name": "Mahalanobis Distance 與 Whitening 後 Euclidean Distance 等價及幾何意義",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "nw",
@@ -1302,10 +1302,10 @@
     {
       "id": "colored-noise-ml",
       "name": "Colored Gaussian Noise 的 Residual Likelihood 與 ML Metric、AWGN Metric 的限制",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "map",
@@ -1316,10 +1316,10 @@
     {
       "id": "whitened-detection-model",
       "name": "Whitening 必須同時變換 Received Signal、Channel 與 Noise，維持 ML Metric",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-16T09:58:09.632Z",
+      "due": "2026-12-17T09:58:09.632Z",
       "sources": [
         {
           "document": "map",
