@@ -822,9 +822,7 @@ hr {
 <p>這就是 maximum likelihood (ML)，只比較不同候選的 conditional PDF 在實際觀測值處的大小，不考慮候選在觀測前的機率。Equally likely 是 MAP 與 ML 等價的充分條件，而不是使用 ML 的必要條件。</p><h3>Likelihood Function</h3><p>條件 PDF \(f_{\mathbf Y|\mathbf X}(\mathbf y|\mathbf x)\) 有兩種觀察方式：</p>
 <table><thead><tr><th>固定的變數</th><th>變動的變數</th><th>意義</th></tr></thead><tbody><tr><td>\(\mathbf x\)</td><td>\(\mathbf y\)</td><td>假設傳送特定候選，觀察接收訊號的 conditional PDF。</td></tr><tr><td>\(\mathbf y\)</td><td>\(\mathbf x\)</td><td>固定實際接收訊號，比較不同候選的 likelihood。</td></tr></tbody></table>
 <p>兩者使用同一個數學式，但觀察的角度不同。Likelihood 不是候選向量的 posterior probability。</p>
-<h3>Example</h3><p>考慮 \(y=x+n\)，其中 \(x\in\{-1,+1\}\)，noise 為與輸入 independent 的 zero mean Gaussian。假設收到 \(y=0.8\)：</p>
-<table><thead><tr><th>候選 \(x\)</th><th>預期接收值</th><th>所需 noise \(y-x\)</th></tr></thead><tbody><tr><td>+1</td><td>+1</td><td>−0.2</td></tr><tr><td>−1</td><td>−1</td><td>1.8</td></tr></tbody></table>
-<p>Gaussian PDF 在 −0.2 的值高於 1.8 的值，因此 +1 的 likelihood 較高。但若兩個候選在觀測前的機率不同，likelihood 較高不一定代表 posterior probability 較高。</p></article><article class="spec-section" id="md"><h2>03. AWGN 與 Minimum Euclidean Distance</h2>
+</article><article class="spec-section" id="md"><h2>03. AWGN 與 Minimum Euclidean Distance</h2>
 <h3>Likelihood under AWGN</h3><p>假設 \(d\) 維 noise vector 與輸入 independent，且 \(\mathbf n\sim\mathcal N(\mathbf 0,\sigma^2\mathbf I)\)。對任一候選 \(\mathbf x\)，若它是實際傳送的向量，則所需的 noise 為：</p>
 \[\mathbf e=\mathbf y-\mathbf H\mathbf x\]
 <p>代入 Gaussian PDF，得到該候選的 likelihood：</p>
