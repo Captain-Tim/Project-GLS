@@ -782,18 +782,11 @@ hr {
 .side-toc a { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.45rem; align-items: baseline; }
 .side-toc .toc-number { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#observations"><span class="toc-number">01</span><span>多時間點的觀測</span></a><a href="#optimal"><span class="toc-number">02</span><span>SNR Maximization</span></a><a href="#matrix"><span class="toc-number">03</span><span>多個未知 Symbols</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / DETECTION-AND-ESTIMATION</div><h1>Matched Filter &amp; SNR Maximization</h1><p>detection · linear-algebra · awgn</p></header><main class="content"><article class="spec-section" id="observations"><h2>01. 多時間點的觀測</h2>
-<h3>Signal Model</h3><p>假設 channel 的 impulse response 為 \(h=[1,0.5]\)，則同一個 symbol \(x[k]\) 會出現在兩個時間點的接收訊號中：</p>
-\[\begin{aligned}y[k]&=x[k]+0.5x[k-1]+n[k]\\y[k+1]&=x[k+1]+0.5x[k]+n[k+1]\end{aligned}\]
-<p>為了單純探討如何結合觀測，暫時假設相鄰 symbols 已知，並扣除它們造成的 ISI，得到：</p>
+<h3>Signal Model</h3><p>對 impulse response \(h=[1,0.5]\)，同一個 symbol \(x[k]\) 會出現在兩個時間點的接收訊號中。假設相鄰 symbols 已知並扣除其 ISI，可得：</p>
 \[\begin{aligned}r_0&=x+n_0\\r_1&=0.5x+n_1\end{aligned}\]
 <p>其中 \(x=x[k]\in\{-1,+1\}\)，\(n_0=n[k]\)，\(n_1=n[k+1]\)。Noise 分量彼此 independent、zero mean，且具有相同 variance \(\sigma^2\)。</p>
-<h3>Equal-weight Combining</h3><p>最直覺的做法是將兩個觀測值取平均：</p>
-\[\begin{aligned}z&=\frac{r_0+r_1}{2}\\&=0.75x+\frac{n_0+n_1}{2}\end{aligned}\]
-<p>平均後，signal power 與 noise power 都會改變：</p>
-\[P_s=0.75^2=0.5625\]
-\[P_n=\frac{\sigma^2}{2}\]
-<h3>SNR Comparison</h3><table><thead><tr><th>觀測方式</th><th>Signal Power</th><th>Noise Power</th><th>SNR</th></tr></thead><tbody><tr><td>\(r_0\)</td><td>1</td><td>\(\sigma^2\)</td><td>\(\frac{1}{\sigma^2}\)</td></tr><tr><td>\(r_1\)</td><td>0.25</td><td>\(\sigma^2\)</td><td>\(\frac{0.25}{\sigma^2}\)</td></tr><tr><td>等權平均</td><td>0.5625</td><td>\(\frac{\sigma^2}{2}\)</td><td>\(\frac{1.125}{\sigma^2}\)</td></tr></tbody></table>
-<p>即使第二個觀測的 SNR 較低，在此例中結合兩個觀測仍能獲得更高的 SNR。</p><p>然而，兩個觀測中的訊號強度不同，給予相同的權重是否合理？我們能否透過調整權重，進一步提高 SNR？</p></article><article class="spec-section" id="optimal"><h2>02. SNR Maximization</h2>
+<h3>Equal-weight Combining</h3><p>令 \(z=(r_0+r_1)/2\)，比較各觀測的 SNR：</p>
+<table><thead><tr><th>觀測方式</th><th>Signal Power</th><th>Noise Power</th><th>SNR</th></tr></thead><tbody><tr><td>\(r_0\)</td><td>1</td><td>\(\sigma^2\)</td><td>\(\frac{1}{\sigma^2}\)</td></tr><tr><td>\(r_1\)</td><td>0.25</td><td>\(\sigma^2\)</td><td>\(\frac{0.25}{\sigma^2}\)</td></tr><tr><td>等權平均</td><td>0.5625</td><td>\(\frac{\sigma^2}{2}\)</td><td>\(\frac{1.125}{\sigma^2}\)</td></tr></tbody></table><p>不同觀測具有不同的 signal strength，如何選擇 combining weights，使 SNR 最大化？</p></article><article class="spec-section" id="optimal"><h2>02. SNR Maximization</h2>
 <h3>Weighted Combining</h3><p>將上一節的兩個觀測寫成向量形式：</p>
 \[\mathbf r=\begin{bmatrix}r_0\\r_1\end{bmatrix}=\mathbf h x+\mathbf n,\qquad \mathbf h=\begin{bmatrix}1\\0.5\end{bmatrix},\quad \mathbf n=\begin{bmatrix}n_0\\n_1\end{bmatrix}\]
 <p>選擇固定且非零的權重向量 \(\mathbf w=(w_0,w_1)^T\)，將觀測值加權相加：</p>
