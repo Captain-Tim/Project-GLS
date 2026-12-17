@@ -1333,7 +1333,7 @@
     },
     {
       "id": "wss-noise-sum-difference-modes",
-      "name": "WSS Noise 二維 Covariance 的對稱結構、Common / Differential Mode 與方向 Variance",
+      "name": "WSS Noise：Common / Differential Mode 與方向 Variance",
       "d": null,
       "s": null,
       "last": null,
