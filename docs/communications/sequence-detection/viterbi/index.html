@@ -781,6 +781,33 @@ hr {
 .equation{white-space:normal;text-align:left;font-size:clamp(1rem,2vw,1.2rem)}.equation .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
 .side-toc a { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.45rem; align-items: baseline; }
 .side-toc .toc-number { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.dark-diagram{background-color:#17191c;background-image:radial-gradient(circle,rgba(208,216,227,.22) .65px,transparent .85px);background-size:10px 10px;border-color:#17191c}.dark-diagram svg{background:transparent}.dark-diagram figcaption,.dark-diagram figcaption span{color:#e2e8f0}
+/* Text and stroke classes for the dark dot-grid diagrams. */
+.dark-diagram .pn-t{fill:#e2e8f0;font-size:18px;font-weight:700}
+.dark-diagram .note-t{fill:#9099a5;font-size:15px;font-weight:600}
+.dark-diagram .vec-t{fill:#86b7ff;font-size:17px;font-weight:700}
+.dark-diagram .sum-t{fill:#68d6ae;font-size:17px;font-weight:700}
+.dark-diagram .res-t{fill:#efba70;font-size:17px;font-weight:700}
+.dark-diagram .eq-t{fill:#e2e8f0;font-size:18px;font-weight:600}
+.dark-diagram .nm{font-family:"Cambria Math","Segoe UI Symbol",serif;font-weight:400}
+.dark-diagram .ok-t{fill:#68d6ae;font-size:15px;font-weight:700}
+.dark-diagram .warn-t{fill:#f28b82;font-size:15px;font-weight:700}
+.dark-diagram .vec{stroke:#86b7ff;stroke-width:2.2;fill:none}
+.dark-diagram .lnk{stroke:#68d6ae;stroke-width:3;fill:none}
+.dark-diagram .res{stroke:#efba70;stroke-width:3;fill:none}
+.dark-diagram .axis{stroke:#9099a5;stroke-width:1.2;fill:none}
+.dark-diagram .guide{stroke:#9099a5;stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.dark-diagram .guide.solid{stroke-dasharray:none}
+.dark-diagram .sep{stroke:rgba(208,216,227,.25);stroke-width:1.5;stroke-dasharray:4 5}
+.dark-diagram .lvl{stroke:#86b7ff;stroke-width:2.5;fill:rgba(134,183,255,.06)}
+.dark-diagram path.lvl{fill:none}
+.dark-diagram .lvl.out{stroke:#68d6ae;fill:rgba(104,214,174,.06)}
+.dark-diagram .box{fill:#202c2c;stroke:#68d6ae;stroke-width:1.4}
+.dark-diagram .box-t{fill:#e2e8f0;font-size:17px;font-weight:700}
+.dark-diagram .box-s{fill:#68d6ae;font-size:15px;font-weight:600}
+.dark-diagram .c{text-anchor:middle}
+.dark-diagram .e{text-anchor:end}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#trellis"><span class="toc-number">01</span><span>From Finite Memory to Trellis</span></a><a href="#metrics"><span class="toc-number">02</span><span>Branch Metric &amp; Path Metric</span></a><a href="#optimality"><span class="toc-number">03</span><span>Path Merging &amp; Optimality</span></a><a href="#traceback"><span class="toc-number">04</span><span>Traceback &amp; Decision Latency</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / SEQUENCE-DETECTION</div><h1>Viterbi Algorithm</h1><p>sequence-detection · trellis · dynamic programming</p></header><main class="content">
 <article class="spec-section" id="trellis"><h2>01. From Finite Memory to Trellis</h2>
 <p><a href="../mlsd-fundamentals/">MLSD Fundamentals</a> 將 Sequence Detection 表示為距離最小化問題。Viterbi Algorithm 利用有限的 Channel Memory，避免逐一搜尋所有完整序列。</p>
@@ -789,11 +816,24 @@ hr {
 <p>其中 \(x[k]\in\mathcal A\) 為 symbol，\(y[k]\) 為 observation，\(h[\ell]\) 為 impulse response，\(n[k]\) 為 noise，\(L\ge1\) 為 Channel Memory，\(M=|\mathcal A|\) 為 symbol alphabet 大小。處理 \(y[k]\) 前，最近的 \(L\) 個 symbols 已涵蓋會影響當前及未來 observations 的歷史資訊，因此定義 state：</p>
 \[s_k=(x[k-1],\ldots,x[k-L]).\]
 <p>加入新的 symbol \(x[k]\) 後，即得到下一個 state \(s_{k+1}=(x[k],\ldots,x[k-L+1])\)。Trellis 是所有可能 states 隨時間排列的結構，branch 代表一次 symbol transition。</p>
-<figure><figcaption>NRZ Trellis（\(L=1\)）</figcaption>
-<svg viewBox="0 0 520 220" role="img" aria-labelledby="trellis-title" style="max-width:620px;margin:auto"><title id="trellis-title">兩個狀態各有兩條可能的 transition，選擇負一的新 symbol 時抵達負一狀態。</title><defs><marker id="trellis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#797f8b"/></marker><marker id="trellis-active-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#117a65"/></marker></defs>
-<g font-size="15" font-family="var(--sans)" fill="var(--ink)" text-anchor="middle"><text x="90" y="24">State sₖ</text><text x="430" y="24">State sₖ₊₁</text><text x="90" y="67">+1</text><text x="90" y="189">−1</text><text x="430" y="67">+1</text><text x="430" y="189">−1</text></g>
-<g stroke="#797f8b" stroke-width="3" fill="none" marker-end="url(#trellis-arrow)"><path d="M99 85H421"/><path d="M99 158L421 85"/><path d="M99 158H421"/></g><path d="M99 85L421 158" stroke="#117a65" stroke-width="3" fill="none" marker-end="url(#trellis-active-arrow)"/>
-<g fill="#1c2b46"><circle cx="90" cy="85" r="6"/><circle cx="90" cy="158" r="6"/><circle cx="430" cy="85" r="6"/><circle cx="430" cy="158" r="6"/></g><text x="246" y="153" fill="#117a65" font-size="15" text-anchor="middle" font-family="var(--sans)">x[k] = −1</text></svg>
+<figure class="dark-diagram">
+<svg viewBox="0 0 1000 290" role="img" aria-label="NRZ Trellis，L 等於 1：sₖ 的 +1 與 −1 兩個 states 各有兩條 transition 通往 sₖ₊₁，共四條 branches。從 +1 選擇 x[k] 等於 −1 時抵達 −1">
+<defs><marker id="vt-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker><marker id="vt-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#68d6ae"/></marker></defs>
+<text x="20" y="30"><tspan class="pn-t">NRZ Trellis</tspan><tspan class="note-t" dx="10">L = 1</tspan></text>
+<text class="note-t c" x="150" y="70">State s<tspan dy="4" font-size="11">k</tspan></text><text class="note-t c" x="600" y="70">State s<tspan dy="4" font-size="11">k+1</tspan></text>
+<rect class="box" x="105" y="86" width="90" height="48" rx="10"/><text class="box-t c" x="150" y="116">+1</text>
+<rect class="box" x="105" y="216" width="90" height="48" rx="10"/><text class="box-t c" x="150" y="246">−1</text>
+<rect class="box" x="555" y="86" width="90" height="48" rx="10"/><text class="box-t c" x="600" y="116">+1</text>
+<rect class="box" x="555" y="216" width="90" height="48" rx="10"/><text class="box-t c" x="600" y="246">−1</text>
+<g fill="none" stroke="#9099a5" stroke-width="2.2" marker-end="url(#vt-x)"><path d="M195 110H547"/><path d="M195 240H547"/><path d="M195 228L547 122"/></g>
+<path class="lnk" d="M195 122L547 228" marker-end="url(#vt-t)"/>
+<text class="ok-t c" x="420" y="218">x[k] = −1</text>
+<line class="sep" x1="700" y1="56" x2="700" y2="270"/>
+<path d="M730 125h30" fill="none" stroke="#9099a5" stroke-width="2.2"/>
+<text class="eq-t" x="774" y="130">Possible Transition</text><text class="note-t" x="774" y="151">4 branches / step</text>
+<path class="lnk" d="M730 195h30"/>
+<text class="eq-t" x="774" y="200">Example Transition</text><text class="note-t" x="774" y="221">s<tspan dy="4" font-size="11">k</tspan><tspan dy="-4"> = +1 → s</tspan><tspan dy="4" font-size="11">k+1</tspan><tspan dy="-4"> = −1</tspan></text>
+</svg>
 </figure>
 <p>完整 Trellis 的規模為：</p>
 \[N_{\text{states}}=M^L,\qquad N_{\text{branches per step}}=M^{L+1}.\]
@@ -810,11 +850,27 @@ hr {
 </article>
 <article class="spec-section" id="optimality"><h2>03. Path Merging &amp; Optimality</h2>
 <p>當兩條路徑進入相同的完整 state 時，它們保留了完全相同、足以影響未來 observations 的歷史資訊。對任意相同的未來 symbol sequence，兩條路徑將產生相同的未來 Branch Metrics。</p>
-<figure><figcaption>Path Merging 與 Survivor Selection<span>Path Metric 較大的路徑不可能在相同的未來延伸中反超，因此可以安全淘汰。</span></figcaption>
-<svg viewBox="0 0 530 200" role="img" aria-labelledby="merge-title" style="max-width:620px;margin:auto"><title id="merge-title">兩條路徑進入同一狀態，累積 metric 為三的路徑保留，metric 為五的路徑淘汰，並且共享相同的未來選擇。</title><defs><marker id="merge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#117a65"/></marker><marker id="prune-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a33b3b"/></marker></defs>
-<path d="M43 49H132L250 100" fill="none" stroke="#117a65" stroke-width="3" marker-end="url(#merge-arrow)"/><path d="M43 151H132L250 100" fill="none" stroke="#a33b3b" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#prune-arrow)"/>
-<path d="M262 100L377 49H487 M262 100L377 151H487" fill="none" stroke="#117a65" stroke-width="3" marker-end="url(#merge-arrow)"/>
-<g fill="#1c2b46"><circle cx="43" cy="49" r="5"/><circle cx="43" cy="151" r="5"/><circle cx="132" cy="49" r="5"/><circle cx="132" cy="151" r="5"/><circle cx="256" cy="100" r="6"/></g><g font-family="var(--sans)" font-size="15"><text x="44" y="32" fill="#117a65">Path A：Jₐ = 3</text><text x="44" y="177" fill="#a33b3b">Path B：Jᵦ = 5</text><text x="256" y="124" text-anchor="middle" fill="#1c2b46">Same State</text><text x="428" y="100" text-anchor="middle" fill="#117a65">相同的未來選擇</text></g></svg>
+<figure class="dark-diagram">
+<svg viewBox="0 0 1000 300" role="img" aria-label="Path A 的 Path Metric 為 3，Path B 為 5，兩條路徑進入同一個 state。Path A 保留為 Survivor Path，Path B 被淘汰，兩者之後共享相同的未來選擇">
+<defs><marker id="vm-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#68d6ae"/></marker><marker id="vm-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f28b82"/></marker><marker id="vm-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86b7ff"/></marker></defs>
+<text x="20" y="30"><tspan class="pn-t">Path Merging &amp; Survivor Selection</tspan></text>
+<path class="lnk" d="M70 100H210L342 160" marker-end="url(#vm-t)"/>
+<path d="M70 240H210L342 180" fill="none" stroke="#f28b82" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#vm-r)"/>
+<path class="vec" d="M490 160L590 100H672" marker-end="url(#vm-b)"/>
+<path class="vec" d="M490 180L590 240H672" marker-end="url(#vm-b)"/>
+<g fill="#e2e8f0"><circle cx="70" cy="100" r="4"/><circle cx="210" cy="100" r="4"/><circle cx="70" cy="240" r="4"/><circle cx="210" cy="240" r="4"/></g>
+<rect class="box" x="350" y="144" width="140" height="52" rx="10"/><text class="box-t c" x="420" y="176">Same State</text>
+<text class="ok-t" x="70" y="80">Path A：J<tspan dy="4" font-size="12">A</tspan><tspan dy="-4"> = 3</tspan></text>
+<text class="warn-t" x="70" y="272">Path B：J<tspan dy="4" font-size="12">B</tspan><tspan dy="-4"> = 5</tspan></text>
+<line class="sep" x1="720" y1="56" x2="720" y2="280"/>
+<path class="lnk" d="M750 105h30"/>
+<text class="eq-t" x="794" y="110">Survivor Path</text><text class="note-t" x="794" y="131">Path Metric 較小，保留</text>
+<path d="M750 170h30" fill="none" stroke="#f28b82" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text class="eq-t" x="794" y="175">Pruned Path</text><text class="note-t" x="794" y="196">Path Metric 較大，淘汰</text>
+<path class="vec" d="M750 235h30"/>
+<text class="eq-t" x="794" y="240">相同的未來選擇</text><text class="note-t" x="794" y="261">兩條路徑的後續成本相同</text>
+</svg>
+<figcaption>Path Metric 較大的路徑不可能在相同的未來延伸中反超，因此可以安全淘汰。</figcaption>
 </figure>
 <p>若目前兩條路徑的累積成本 \(J_A&lt;J_B\)，對任意相同的未來路徑成本 \(J_{\text{future}}\)：</p>
 \[J_A+J_{\text{future}}&lt;J_B+J_{\text{future}}.\]
