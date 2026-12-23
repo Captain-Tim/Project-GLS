@@ -868,6 +868,7 @@ hr {
 <p>WSS 保證統計特性不隨時間改變，Ergodicity 才讓單條 realization 的長時間平均代表對應的 Ensemble Average。兩者不能混為一談。</p>
 </article>
 <article class="spec-section" id="power"><h2>06. Noise Power Estimation</h2>
+<p>實務上往往難以取得多條 independent realizations，因此以下假設只能觀測一條 realization，並沿時間取得 samples 來估計 Noise Power。</p>
 <p>若 WSS Noise 的 mean 為 \(\mu\)，variance 為 \(\sigma^2\)，其 Ensemble Power 為：</p>
 \[P=\mathbb E[N^2[k]]=\sigma^2+\mu^2\]
 <p>只有 zero mean 時，Power 才等於 variance。實際量測時，常使用 Sample Power 作為 Estimator：</p>
