@@ -868,15 +868,18 @@ hr {
 <p>WSS 保證統計特性不隨時間改變，Ergodicity 才讓單條 realization 的長時間平均代表對應的 Ensemble Average。兩者不能混為一談。</p>
 </article>
 <article class="spec-section" id="power"><h2>06. Noise Power Estimation</h2>
-<p>實務上往往難以取得多條 independent realizations，因此以下假設只能觀測一條 realization，並沿時間取得 samples 來估計 Noise Power。</p>
-<p>若 WSS Noise 的 mean 為 \(\mu\)，variance 為 \(\sigma^2\)，其 Ensemble Power 為：</p>
+<p>實務上往往難以取得多條 independent realizations，因此假設只能觀測一條 realization，目標是估計 Ensemble Power。若 WSS Noise 的 mean 為 \(\mu\)，variance 為 \(\sigma^2\)：</p>
 \[P=\mathbb E[N^2[k]]=\sigma^2+\mu^2\]
-<p>只有 zero mean 時，Power 才等於 variance。實際量測時，常使用 Sample Power 作為 Estimator：</p>
+<p>Zero mean 時，\(P=\sigma^2\)。沿時間取得 \(L\) 筆 samples，使用 Sample Power 作為 Estimator：</p>
 \[\widehat P_L=\frac1L\sum_{k=0}^{L-1}N^2[k]\]
-<p>由於 WSS 保證 \(\mathbb E[N^2[k]]\) 不隨時間改變：</p>
-\[\mathbb E[\widehat P_L]=\frac1L\sum_{k=0}^{L-1}\mathbb E[N^2[k]]=P\]
-<p>所以 WSS 足以保證此 Estimator 為 Unbiased。但這並不代表增加 sample 數量後就能得到正確的 Power，上一節就是反例。若此 Process 具有 Power Ergodicity，使 Time-Average Power 依機率收斂（或幾乎必然收斂）至 \(P\)，則此 Estimator 也具有 Consistency。</p>
-
+<h3>WSS → Unbiased</h3>
+<p>WSS 保證每個時間點的 \(\mathbb E[N^2[k]]\) 都等於 \(P\)，因此：</p>
+\[\mathbb E[\widehat P_L]=\frac1L\sum_{k=0}^{L-1}\mathbb E[N^2[k]]=\frac{LP}{L}=P\]
+<p>這個期望值是跨 realizations 計算的。Unbiased 只保證所有可能的 Estimate 平均等於 \(P\)，不代表目前這條 realization 的 Estimate 接近 \(P\)，也不保證增加 \(L\) 後結果會更準確。</p>
+<h3>Power Ergodicity → Consistency</h3>
+<p>若 Noise Process 具有 Power Ergodicity，則：</p>
+\[\widehat P_L\xrightarrow[L\to\infty]{p}P\]
+<p>不必取得更多 realizations，只需增加同一條 realization 的觀測長度，即可使 Estimate 依機率收斂到 Ensemble Power。這就是此 Estimator 的 Consistency。</p>
 </article>
 <article class="spec-section" id="connections"><h2>Connections</h2>
 <p><a href="../../mathematical-foundations/noise-and-probability/">Random Vectors, Noise &amp; Probability</a> — Noise Power 與 variance 的關係，以及 Random Vector 的二階統計特性。</p>
