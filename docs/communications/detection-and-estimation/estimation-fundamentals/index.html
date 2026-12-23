@@ -810,14 +810,11 @@ hr {
 .dark-diagram .e{text-anchor:end}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#estimator"><span class="toc-number">01</span><span>Parameter, Estimator &amp; Estimate</span></a><a href="#bias"><span class="toc-number">02</span><span>Bias &amp; Variance</span></a><a href="#consistency"><span class="toc-number">03</span><span>Consistency</span></a><a href="#averages"><span class="toc-number">04</span><span>Ensemble Average &amp; Time Average</span></a><a href="#wss"><span class="toc-number">05</span><span>WSS &amp; Ergodicity</span></a><a href="#power"><span class="toc-number">06</span><span>Noise Power Estimation</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / DETECTION-AND-ESTIMATION</div><h1>Estimation Fundamentals</h1></header><main class="content">
 <article class="spec-section" id="estimator"><h2>01. Parameter, Estimator &amp; Estimate</h2>
-<p>假設我們想知道 Noise 的 mean，但手上只有有限筆 samples。要先區分「想知道的量」和「用資料算出來的量」。</p>
-<p>令 \(X_i\) 為第 \(i\) 筆 random sample，\(x_i\) 為實際觀測值，\(L\) 為 sample 數量。假設所有 samples 具有相同 mean \(\mu\)。</p>
-<div class="table-wrap"><table><thead><tr><th></th><th>Sample Mean 的例子</th><th>意義</th></tr></thead><tbody>
-<tr><td>Parameter</td><td>\(\mu=\mathbb E[X_i]\)</td><td>未知但固定的真值</td></tr>
-<tr><td>Estimator</td><td>\(\widehat\mu_L=\frac1L\sum_{i=1}^L X_i\)</td><td>Random variable，因為每次取得的 samples 不同</td></tr>
-<tr><td>Estimate</td><td>\(\widehat\mu_L(x_1,\ldots,x_L)=\frac1L\sum_{i=1}^L x_i\)</td><td>實際算出來的數值</td></tr>
-</tbody></table></div>
-<p>Estimator 本身具有 probability distribution，因此可以討論它的 mean、variance 及收斂性。這些統計特性描述的是估計結果，而不是原始 samples。</p>
+<p>Parameter 是我們想估計的未知真值。Estimator 可以視為一個 Random Variable，而 Estimate 就是這個 Random Variable 的一次 realization（sample）。</p>
+<p>以 Sample Mean 為例，令 \(X_i\) 為具有相同 mean \(\mu\) 的 random samples，\(L\) 為 sample 數量。</p>
+\[\widehat\mu_L=\frac1L\sum_{i=1}^L X_i\]
+<p>\(\mu\) 是 Parameter，\(\widehat\mu_L\) 是 Estimator。代入實際觀測值後得到的數值就是 Estimate。</p>
+<p>因此 Bias、variance 與 Consistency 都是 Estimator 的性質，而非單次 Estimate 的性質。</p>
 </article>
 <article class="spec-section" id="bias"><h2>02. Bias &amp; Variance</h2>
 <p>令 \(\theta\) 為待估的固定 scalar parameter，\(\widehat\theta_L\) 為其 Estimator。</p>
