@@ -1,0 +1,861 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="keywords" content="mlsd, error-sequence, pairwise-error-probability, distance-spectrum, ffe"><title>MLSD Detection Performance | Project-GLS</title><style>
+:root {
+  --paper: #f5f0e5;
+  --paper-panel: #fffcf4;
+  --ink: #1c2b46;
+  --text: #4a4a44;
+  --muted: #797f8b;
+  --teal: #117a65;
+  --teal-dark: #0e6754;
+  --line: #b0a99c;
+  --line-soft: #e6e0d3;
+  --grid: rgba(164, 144, 106, 0.15);
+  --side: 248px;
+  --content: 1120px;
+  --content-padding: clamp(1.5rem, 4vw, 3.4rem);
+  --measure: none;
+  --display: "Source Serif 4", "Noto Sans TC", Georgia, serif;
+  --sans: "Noto Sans TC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fs-section: 1.32rem;
+  --fs-group: 1.08rem;
+  --fs-item: 1rem;
+  --fs-body: 0.95rem;
+  --fs-aux: 0.88rem;
+  --fs-caption: 0.78rem;
+  --fs-tag: 0.68rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-attachment: fixed;
+  background-size: 14px 14px;
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(17, 122, 101, 0.18);
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), #5cc0a8);
+  box-shadow: 0 0 8px rgba(17, 122, 101, 0.4);
+  transition: width 80ms linear;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar:hover {
+  scrollbar-color: rgba(17, 122, 101, 0.4) transparent;
+}
+
+.sidebar-brand {
+  display: block;
+  padding: 1.4rem 1.4rem 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sidebar-brand__name {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.sidebar-brand__edition {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.side-toc {
+  padding: 0.4rem 0 2rem;
+}
+
+.side-toc__label {
+  padding: 0.9rem 1.4rem 0.45rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.side-toc a {
+  display: block;
+  border-left: 2px solid transparent;
+  padding: 0.34rem 1.4rem;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 130ms, border-color 130ms, background-color 130ms;
+}
+
+.side-toc a.sub {
+  padding-left: 2.2rem;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.side-toc a:hover,
+.side-toc a.active {
+  border-left-color: var(--teal);
+  color: var(--teal-dark);
+  background: rgba(17, 122, 101, 0.05);
+}
+
+.side-toc a.active {
+  font-weight: 700;
+}
+
+.main {
+  width: 100%;
+  max-width: calc(100vw - var(--side));
+  min-width: 0;
+}
+
+.site-header {
+  padding: 2.2rem var(--content-padding) 1.2rem;
+}
+
+.site-header__kicker {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.site-header h1 {
+  margin: 0.55rem 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.site-header p {
+  min-height: 1.25rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.signal {
+  position: relative;
+  width: 200px;
+  height: 2px;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(17, 122, 101, 0.18);
+}
+
+.signal::after {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  content: "";
+  animation: signal-sweep 3.4s ease-in-out infinite;
+}
+
+@keyframes signal-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(290%); }
+}
+
+.chapter-nav {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  gap: 0.1rem;
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+  padding: 0.25rem var(--content-padding) 0;
+  background: rgba(245, 240, 229, 0.93);
+  backdrop-filter: blur(12px);
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.chapter-nav a {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding: 0.6rem 0.85rem;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 150ms, border-color 150ms;
+}
+
+.chapter-nav a:hover {
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+
+.chapter-nav a.active {
+  border-bottom-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content);
+  padding: 2rem var(--content-padding) 5.5rem;
+}
+
+.spec-section {
+  max-width: var(--measure);
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem 2.2rem 2.2rem;
+  background: var(--paper-panel);
+  box-shadow: 0 1px 2px rgba(28, 43, 70, 0.04), 0 12px 30px rgba(28, 43, 70, 0.07);
+}
+
+.spec-section > :first-child {
+  margin-top: 0;
+}
+
+.spec-section h2,
+.spec-section h3,
+.spec-section h4 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.2;
+  scroll-margin-top: 4.5rem;
+}
+
+.spec-section h2 {
+  margin: 0 0 1.2rem;
+  font-size: var(--fs-section);
+}
+
+.spec-section h3 {
+  margin: 2.6rem 0 0.6rem;
+  font-size: var(--fs-group);
+}
+
+.spec-section h4 {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--fs-item);
+}
+
+.spec-section p,
+.spec-section ul,
+.spec-section ol,
+.spec-section blockquote,
+.spec-section pre,
+.spec-section .table-wrap,
+.spec-section figure {
+  max-width: var(--measure);
+}
+
+.spec-section p {
+  margin: 0.9rem 0 0;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+.spec-section ul,
+.spec-section ol {
+  margin: 0.9rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.spec-section li {
+  font-size: var(--fs-body);
+  margin: 0.35rem 0;
+  text-wrap: pretty;
+}
+
+.spec-section li::marker {
+  color: var(--teal);
+}
+
+span[title] {
+  cursor: help;
+}
+
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--teal);
+  padding: 0.7rem 1rem 0.75rem;
+  background: rgba(17, 122, 101, 0.06);
+  font-size: var(--fs-aux);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  margin: 1.2rem 0 0.4rem;
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 0.2rem 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-aux);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom-color: var(--line);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spec-section tbody tr:hover td {
+  background: rgba(17, 122, 101, 0.09);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+figure {
+  margin: 1.4rem 0;
+  overflow: hidden;
+  border: 1px solid #ddd5c6;
+  border-radius: 10px;
+  padding: 1rem 1.2rem 0.9rem;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-box {
+  fill: #fffdf6;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.svg-box--switch {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-box--tl {
+  fill: #dde7f5;
+  stroke: #2f5d9e;
+}
+
+.svg-box--dll {
+  fill: #f6e4cf;
+  stroke: #c27c0e;
+}
+
+.svg-box--phy {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-label {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.svg-note,
+.svg-mono,
+.svg-safe,
+.svg-risk {
+  font-family: var(--sans);
+  font-size: 11.5px;
+}
+
+.svg-note {
+  fill: var(--ink);
+}
+
+.svg-mono {
+  fill: var(--teal-dark);
+  font-weight: 500;
+}
+
+.svg-safe {
+  fill: var(--teal-dark);
+}
+
+.svg-risk {
+  fill: #a33b3b;
+  font-weight: 500;
+}
+
+.svg-bus {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+
+.svg-link {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.svg-port {
+  stroke-width: 1.6;
+}
+
+.svg-port--up {
+  fill: #2f5d9e;
+  stroke: #2f5d9e;
+}
+
+.svg-port--down {
+  fill: #c27c0e;
+  stroke: #c27c0e;
+}
+
+.svg-port--up-pseudo {
+  fill: #fffdf6;
+  stroke: #2f5d9e;
+}
+
+.svg-port--down-pseudo {
+  fill: #fffdf6;
+  stroke: #c27c0e;
+}
+
+figcaption {
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  font-size: var(--fs-aux);
+  font-weight: 700;
+}
+
+figcaption span {
+  display: block;
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+}
+
+.figure--topology-map .svg-label {
+  font-size: 15px;
+}
+
+.figure--topology-map .svg-label[font-size="17"] {
+  font-size: 17px;
+}
+
+.figure--topology-map .svg-note,
+.figure--topology-map .svg-mono {
+  font-size: 13.5px;
+}
+
+/* 圖內文字和正文同大：版面最寬時 viewBox 1000 縮放為約 0.9 倍，17px 約等於正文的 15.2px */
+.figure--body-text .svg-label,
+.figure--body-text .svg-note,
+.figure--body-text .svg-mono,
+.figure--body-text .svg-safe,
+.figure--body-text .svg-risk {
+  font-size: 17px;
+}
+
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 1.4rem 0 0.4rem;
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-grid li {
+  border-left: 2px solid var(--teal);
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.step-grid strong {
+  display: block;
+  color: var(--ink);
+}
+
+pre {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 1rem;
+  background: rgba(21, 42, 73, 0.045);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  border-radius: 4px;
+  padding: 0.08rem 0.3rem;
+  color: var(--ink);
+  background: rgba(21, 42, 73, 0.07);
+}
+
+hr {
+  max-width: var(--measure);
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.landing-page {
+  min-height: 100vh;
+}
+
+.landing {
+  width: min(1040px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 5rem 0;
+}
+
+.landing__header {
+  margin-bottom: 2.4rem;
+}
+
+.landing h1 {
+  margin: 0.35rem 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.landing__header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.chapter-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.4rem;
+  color: var(--text);
+  background: var(--paper-panel);
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+}
+
+.chapter-card__number {
+  color: var(--teal-dark);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapter-card h2 {
+  margin: 0.4rem 0;
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.chapter-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main {
+    max-width: 100vw;
+  }
+
+  .sidebar-brand {
+    min-height: auto;
+  }
+
+  .side-toc {
+    display: flex;
+    gap: 0.2rem;
+    overflow-x: auto;
+    padding: 0 1rem 0.8rem;
+  }
+
+  .side-toc__label {
+    display: none;
+  }
+
+  .side-toc a,
+  .side-toc a.sub {
+    flex: 0 0 auto;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .side-toc a:hover,
+  .side-toc a.active {
+    border-bottom-color: var(--teal);
+  }
+
+  .figure-row,
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.svg-box--lane0 {
+  fill: #dde7f5;
+  stroke: #2f5d9e;
+}
+
+.svg-box--lane1 {
+  fill: #f6e4cf;
+  stroke: #c27c0e;
+}
+
+.svg-box--lane2 {
+  fill: rgba(17, 122, 101, 0.1);
+  stroke: var(--teal-dark);
+}
+
+.svg-box--lane3 {
+  fill: #ece1f0;
+  stroke: #7a4a8c;
+}
+
+[data-release-page][hidden] { display: none; }
+  
+.equation{margin:1.1rem 0;padding:.25rem 0;color:var(--ink);font-family:var(--display);font-size:clamp(1rem,2.1vw,1.27rem);overflow-x:auto;text-align:center;white-space:nowrap}.sim{border:1px solid var(--line-soft);border-radius:10px;padding:1.2rem;margin:1rem 0}.sim label{display:flex;justify-content:space-between;color:var(--ink);font-weight:700}.sim input{width:100%;accent-color:var(--teal);margin:1rem 0}.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.sim-grid div{padding:.8rem;border-top:2px solid #2f5d9e}.sim-grid div+div{border-color:#b97516}.sim-grid strong,.sim-grid small{display:block}.sim-grid strong{font:600 1.5rem var(--mono);color:var(--ink)}.spec-section{scroll-margin-top:3rem}.content{padding-top:1rem}.site-header h1{max-width:900px}.side-toc a{padding-block:.65rem}.site-header p{font-size:.9rem}.svg-note{font-size:13px}.equation sub,.equation sup{font-size:.72em}@media(max-width:600px){.spec-section{padding:1.1rem}.content{padding-inline:.75rem}.site-header{padding-inline:1rem}.sim-grid{gap:.4rem}.sim-grid strong{font-size:1.1rem}figure{padding:.5rem}td:first-child{white-space:normal}}@media print{.sidebar,.scroll-progress,.sim input{display:none}.layout{display:block}.main{max-width:none}.content{max-width:none}.spec-section{box-shadow:none;break-inside:auto}figure,.table-wrap{break-inside:avoid}body{background:white}}
+.equation{white-space:normal;text-align:left;font-size:clamp(1rem,2vw,1.2rem)}.equation .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
+.side-toc a { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.45rem; align-items: baseline; }
+.side-toc .toc-number { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.dark-diagram{background-color:#17191c;background-image:radial-gradient(circle,rgba(208,216,227,.22) .65px,transparent .85px);background-size:10px 10px;border-color:#17191c}.dark-diagram svg{background:transparent}.dark-diagram figcaption,.dark-diagram figcaption span{color:#e2e8f0}
+/* Text and stroke classes for the dark dot-grid diagrams. */
+.dark-diagram .pn-t{fill:#e2e8f0;font-size:18px;font-weight:700}
+.dark-diagram .note-t{fill:#9099a5;font-size:15px;font-weight:600}
+.dark-diagram .vec-t{fill:#86b7ff;font-size:17px;font-weight:700}
+.dark-diagram .sum-t{fill:#68d6ae;font-size:17px;font-weight:700}
+.dark-diagram .res-t{fill:#efba70;font-size:17px;font-weight:700}
+.dark-diagram .eq-t{fill:#e2e8f0;font-size:18px;font-weight:600}
+.dark-diagram .nm{font-family:"Cambria Math","Segoe UI Symbol",serif;font-weight:400}
+.dark-diagram .ok-t{fill:#68d6ae;font-size:15px;font-weight:700}
+.dark-diagram .warn-t{fill:#f28b82;font-size:15px;font-weight:700}
+.dark-diagram .vec{stroke:#86b7ff;stroke-width:2.2;fill:none}
+.dark-diagram .lnk{stroke:#68d6ae;stroke-width:3;fill:none}
+.dark-diagram .res{stroke:#efba70;stroke-width:3;fill:none}
+.dark-diagram .axis{stroke:#9099a5;stroke-width:1.2;fill:none}
+.dark-diagram .guide{stroke:#9099a5;stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.dark-diagram .guide.solid{stroke-dasharray:none}
+.dark-diagram .sep{stroke:rgba(208,216,227,.25);stroke-width:1.5;stroke-dasharray:4 5}
+.dark-diagram .lvl{stroke:#86b7ff;stroke-width:2.5;fill:rgba(134,183,255,.06)}
+.dark-diagram path.lvl{fill:none}
+.dark-diagram .lvl.out{stroke:#68d6ae;fill:rgba(104,214,174,.06)}
+.dark-diagram .box{fill:#202c2c;stroke:#68d6ae;stroke-width:1.4}
+.dark-diagram .box-t{fill:#e2e8f0;font-size:17px;font-weight:700}
+.dark-diagram .box-s{fill:#68d6ae;font-size:15px;font-weight:600}
+.dark-diagram .c{text-anchor:middle}
+.dark-diagram .e{text-anchor:end}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#distance"><span class="toc-number">01</span><span>Error Sequence &amp; Distance Spectrum</span></a><a href="#pep"><span class="toc-number">02</span><span>Pairwise Error Probability</span></a><a href="#colored-noise"><span class="toc-number">03</span><span>Detection under Colored Noise</span></a><a href="#invariance"><span class="toc-number">04</span><span>Detection Invariance under Linear Transformation</span></a><a href="#complexity"><span class="toc-number">05</span><span>Performance &amp; Complexity Trade-off</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / SEQUENCE-DETECTION</div><h1>MLSD Detection Performance</h1><p>sequence-detection · distance · performance</p></header><main class="content">
+<article class="spec-section" id="distance"><h2>01. Error Sequence &amp; Distance Spectrum</h2>
+<p>考慮實數線性通訊系統 \(\mathbf y=\mathbf H\mathbf x+\mathbf n\)，其中 \(\mathbf H\) 為 Channel Matrix，\(\mathbf n\) 為 Noise Vector。令兩個合法候選序列 \(\mathbf x_a,\mathbf x_b\) 的 Error Sequence 為 \(\mathbf e=\mathbf x_a-\mathbf x_b\)。</p>
+\[d_{ab}^2=\|\mathbf H\mathbf e\|^2=\mathbf e^T\underbrace{\mathbf H^T\mathbf H}_{\mathbf G}\mathbf e.\]
+<p>令 \(\mathbf G\) 為 Gram Matrix，\(\mathbf q_i\) 為其單位 eigenvectors，\(\lambda_i\) 為對應 eigenvalues。沿 eigenbasis 展開 \(\mathbf e=\sum_i a_i\mathbf q_i\)：</p>
+\[d_{ab}^2=\sum_i\lambda_i a_i^2\geq\lambda_{\min}\|\mathbf e\|^2.\]
+<p>最小 eigenvalue 提供距離的理論下界，但合法 Error Sequence 受到 symbol alphabet 限制，不一定能完全落在最小 eigenvalue 的方向。例如 PAM4 alphabet 為 \(\{-3,-1,1,3\}\) 時，每個差值只能取 \(\{-6,-4,-2,0,2,4,6\}\)。</p>
+<p>Detection Performance 不只取決於 Minimum Distance，也受到各距離的 Error Event 數量與 bit error weight 影響。下圖示意相同 Minimum Distance、不同 Distance Spectrum 的兩個 Channel。</p>
+<figure class="dark-diagram"><svg viewBox="0 0 600 320" role="img" aria-label="距離平方 4、9、16 時，A 的事件數為 1、10、100，B 為 100、10、1"><text class="pn-t" x="20" y="30">Distance Spectrum</text><rect x="320" y="17" width="14" height="14" fill="#86b7ff"/><text class="note-t" x="341" y="29">A</text><rect x="400" y="17" width="14" height="14" fill="#efba70"/><text class="note-t" x="421" y="29">B</text><path class="axis" d="M65 55V260H565"/><path class="guide" d="M65 65H565M65 162.5H565"/><g class="note-t" text-anchor="end"><text x="55" y="70">100</text><text x="55" y="168">50</text><text x="55" y="265">0</text></g><g fill="#86b7ff"><rect x="110" y="258.05" width="38" height="1.95"/><rect x="270" y="240.5" width="38" height="19.5"/><rect x="430" y="65" width="38" height="195"/></g><g fill="#efba70"><rect x="152" y="65" width="38" height="195"/><rect x="312" y="240.5" width="38" height="19.5"/><rect x="472" y="258.05" width="38" height="1.95"/></g><g class="note-t" text-anchor="middle"><text x="129" y="250">1</text><text x="171" y="58">100</text><text x="289" y="232">10</text><text x="331" y="232">10</text><text x="449" y="58">100</text><text x="491" y="250">1</text><text x="150" y="282">4</text><text x="310" y="282">9</text><text x="470" y="282">16</text><text x="315" y="309">Squared Distance</text></g></svg><figcaption>相同 AWGN 與 Event 權重下，高 SNR 時較多的低距離 Error Events 會使 Pairwise Error Probability 加總較大。圖為概念例子，不是實測 BER。</figcaption></figure>
+</article>
+<article class="spec-section" id="pep"><h2>02. Pairwise Error Probability</h2>
+<p>令 \(\mathbf s_a=\mathbf H\mathbf x_a,\ \mathbf s_b=\mathbf H\mathbf x_b\) 為兩個不同的 noiseless 接收點。實際傳送 \(\mathbf s_a\) 時，錯誤候選的 Euclidean metric 較小的條件為：</p>
+\[\|\mathbf s_a+\mathbf n-\mathbf s_b\|^2<\|\mathbf n\|^2.\]
+<p>展開並消去共同項，令 \(d=\|\mathbf s_b-\mathbf s_a\|>0\)，\(\mathbf u=(\mathbf s_b-\mathbf s_a)/d\) 為指向錯誤候選點的 unit vector：</p>
+\[\begin{aligned}d^2-2d\mathbf n^T\mathbf u&<0,\\\mathbf n^T\mathbf u&>\frac d2.\end{aligned}\]
+<p>多維度 Pairwise Detection 等價於沿候選點連線方向的一維判決。垂直方向的 Noise 分量在兩個 metric 中抵消。</p>
+<figure class="dark-diagram"><svg viewBox="0 0 600 285" role="img" aria-label="noise 投影超過兩候選點連線中點，接收點落在錯誤候選一側"><defs><marker id="pep-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#86b7ff"/></marker></defs><rect x="300" y="40" width="260" height="180" fill="#f28b82" opacity=".07"/><path class="axis" d="M40 190H560"/><path d="M300 40V230" stroke="#efba70" stroke-width="3" stroke-dasharray="6 5"/><text class="res-t" x="300" y="27" text-anchor="middle">Decision Boundary</text><circle cx="105" cy="190" r="6" fill="#68d6ae"/><circle cx="495" cy="190" r="6" fill="#f28b82"/><text class="sum-t" x="105" y="215" text-anchor="middle">sₐ</text><text class="warn-t" x="495" y="215" text-anchor="middle">sᵦ</text><path d="M105 190L370 78M105 190H370" fill="none" stroke="#86b7ff" stroke-width="3" marker-end="url(#pep-arrow)"/><path class="guide" d="M370 78V190"/><circle cx="370" cy="78" r="5" fill="#86b7ff"/><text class="vec-t" x="382" y="71">y</text><text class="vec-t" x="220" y="115">n</text><text class="vec-t" x="225" y="181">nᵀu</text><path class="axis" d="M105 238V252M105 245H300M300 238V252"/><text class="note-t" x="202" y="272" text-anchor="middle">d/2</text></svg></figure>
+<p>若 \(\mathbf n\sim\mathcal N(\mathbf0,\sigma^2\mathbf I)\)，沿 unit vector 的投影仍為 \(\mathcal N(0,\sigma^2)\)。定義 Standard Gaussian 的右尾機率：</p>
+\[Q(t)=P(Z>t)=\frac{1}{\sqrt{2\pi}}\int_t^\infty e^{-z^2/2}\,dz,\quad Z\sim\mathcal N(0,1).\]
+\[P(a\rightarrow b)=P(\mathbf n^T\mathbf u>d/2)=Q\left(\frac{d_{ab}}{2\sigma}\right).\]
+<p>PEP 描述單一錯誤候選勝過正確候選的機率，不等於多候選 ML 判決的完整 Sequence Error Rate 或 BER。若兩候選映射為同一接收點，必須另外處理 metric tie。</p>
+</article>
+<article class="spec-section" id="colored-noise"><h2>03. Detection under Colored Noise</h2>
+<p>若 Noise 為與輸入 independent 的 zero mean jointly Gaussian，且 covariance \(\mathbf C_n\) 為 positive definite，可利用 <a href="../../signals-and-systems/noise-whitening/#white">Whitening</a>，令 \(\mathbf W\mathbf C_n\mathbf W^T=\mathbf I\)、\(\mathbf W^T\mathbf W=\mathbf C_n^{-1}\)。新的 Effective Channel 為 \(\mathbf W\mathbf H\)。</p>
+\[P(a\rightarrow b)=Q\left(\frac12\|\mathbf W\mathbf H\mathbf e\|\right)=Q\left(\frac12\sqrt{\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf H\mathbf e}\right).\]
+<p>定義 Noise-normalized Gram Matrix：</p>
+\[\mathbf G_w=\mathbf H^T\mathbf C_n^{-1}\mathbf H.\]
+<p>其 eigenvalues 代表各 unit eigenvector 方向經過 Channel 變換與 Noise 正規化後的平方距離增益。若 \(\mathbf G_w\mathbf q_i=\lambda_i\mathbf q_i\)，則 \(\lambda_i=\|\mathbf W\mathbf H\mathbf q_i\|^2\)。此處的距離同時考慮 Channel 與 Noise，而非單純接收能量。</p>
+</article>
+<article class="spec-section" id="invariance"><h2>04. Detection Invariance under Linear Transformation</h2>
+<p>假設 MLSD 前的 FFE 是作用於完整觀測向量的可逆線性變換 \(\mathbf F\)，且不引入額外 Noise 或數值失真：</p>
+\[\mathbf y'=\mathbf F\mathbf H\mathbf x+\mathbf F\mathbf n,\qquad\mathbf H'=\mathbf F\mathbf H,\qquad\mathbf C'_n=\mathbf F\mathbf C_n\mathbf F^T.\]
+<p>將新的 Channel 與 covariance 代入 Noise-normalized Gram Matrix：</p>
+\[\begin{aligned}\mathbf G'_w&=\mathbf H'^T(\mathbf C'_n)^{-1}\mathbf H'\\&=\mathbf H^T\mathbf F^T(\mathbf F\mathbf C_n\mathbf F^T)^{-1}\mathbf F\mathbf H\\&=\mathbf H^T\mathbf F^T\mathbf F^{-T}\mathbf C_n^{-1}\mathbf F^{-1}\mathbf F\mathbf H\\&=\mathbf H^T\mathbf C_n^{-1}\mathbf H=\mathbf G_w.\end{aligned}\]
+<p>更一般地，對任意候選序列的 Residual \(\mathbf r=\mathbf y-\mathbf H\mathbf x\)：</p>
+\[(\mathbf F\mathbf r)^T(\mathbf F\mathbf C_n\mathbf F^T)^{-1}(\mathbf F\mathbf r)=\mathbf r^T\mathbf C_n^{-1}\mathbf r.\]
+<p>所有候選 Metric 均保持不變，完整 MLSD 的判決（相同 tie-breaking）與 BER 亦不變。這不要求實際執行 Whitening，直接使用正確的 Mahalanobis Distance 亦可。</p>
+<p><strong>可逆線性 FFE 不會改善完整 MLSD 的理論偵測效能。</strong> 此結論假設完整保留觀測資訊、正確建模 Effective Channel 及 Noise Covariance、不限制 Channel Memory 或 State 數量、不提前判決，且無額外量化或精度損失。</p>
+</article>
+<article class="spec-section" id="complexity"><h2>05. Performance &amp; Complexity Trade-off</h2>
+<p>實際 MLSD 受硬體複雜度限制，無法建模任意長度的 Channel Memory。對 alphabet size \(M\)、ISI memory \(L\) 的完整 AWGN trellis，每步有 \(M^L\) 個 states。例如 PAM4 的 \(L=5\) 降至 \(L=2\)，states 從 1024 降至 16。但 colored noise 的正確 metric 可能需要更長的有效 state memory。</p>
+<p>FFE 可以集中 Effective Channel 能量至較短的目標 Impulse Response，讓有限複雜度 MLSD 更容易處理。除了 Modeled Channel 的 Distance Spectrum，也必須考慮 Noise Covariance 與 Residual ISI。</p>
+<h3 id="residual-isi">Residual ISI Power &amp; Correlation</h3><p>若只建模前三個 taps，未建模部分為 \(r[k]=h_3x[k-3]+h_4x[k-4]\)，且實數輸入 symbols 為 i.i.d.、zero mean、variance 為 \(\sigma_x^2\)：</p>
+\[\begin{aligned}P_r&=E[r[k]^2]\\&=h_3^2\sigma_x^2+h_4^2\sigma_x^2+2h_3h_4 E[x[k-3]x[k-4]]\\&=\sigma_x^2(h_3^2+h_4^2).\end{aligned}\]
+<p>此處由模型直接推導 Ensemble Power，不必透過 Power Ergodicity 證明時間平均估計的收斂性。相鄰的 Residual ISI samples 共享輸入 \(x[k-3]\)：</p>
+\[\begin{aligned}r[k+1]&=h_3x[k-2]+h_4x[k-3],\\\operatorname{Cov}(r[k],r[k+1])&=\sigma_x^2h_3h_4.\end{aligned}\]
+<p>Residual ISI 一般不是 independent white noise，且可能與其他時間點的 modeled symbols 相關，因此不能直接視為與輸入 independent 的 AWGN。</p>
+<figure class="dark-diagram"><svg viewBox="0 0 600 310" role="img" aria-label="概念圖：有限複雜度下最佳化 FFE 可使偵測效能更接近完整 MLSD 基準"><defs><marker id="perf-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9099a5"/></marker></defs><path d="M65 26V260H580" stroke="#9099a5" stroke-width="1.6" fill="none" marker-end="url(#perf-axis)"/><path d="M65 45H565" stroke="#68d6ae" stroke-width="3" stroke-dasharray="6 5"/><text class="ok-t" x="565" y="35" text-anchor="end">Optimal MLSD Reference</text><path d="M65 235C125 150 175 100 220 92C310 63 430 48 565 47" fill="none" stroke="#86b7ff" stroke-width="3"/><path d="M65 247C125 240 175 220 220 189C315 78 465 54 565 51" fill="none" stroke="#efba70" stroke-width="3"/><path class="guide" d="M220 80V260"/><circle cx="220" cy="92" r="4" fill="#86b7ff"/><circle cx="220" cy="189" r="4" fill="#efba70"/><text class="vec-t" x="235" y="86">Optimized FFE + MLSD</text><text class="res-t" x="355" y="137">Baseline</text><text class="note-t" x="220" y="280" text-anchor="middle">Complexity Limit</text><text class="note-t" x="565" y="302" text-anchor="end">Complexity</text><text class="note-t" transform="translate(24 156) rotate(-90)" text-anchor="middle">Detection Performance</text></svg><figcaption>概念示意，縱軸越高代表偵測效能越好。實際曲線與增益仍須透過實驗驗證。</figcaption></figure>
+<p><strong>FFE 的價值是協助有限複雜度的 MLSD 接近完整 MLSD 的理論基準，而非改變該基準。</strong> FFE 的最佳化目標與實際收益留待 Reference Model 與後續實驗驗證。</p>
+</article><article class="spec-section" id="connections"><h2>Connections</h2><p><a href="../mlsd-fundamentals/">MLSD Fundamentals</a> — Sequence Detection 的距離準則。</p><p><a href="../viterbi/">Viterbi Algorithm</a> — Channel Memory 與 Trellis Complexity。</p><p><a href="../../mathematical-foundations/quadratic-form/#eigenbasis">Quadratic Form</a> — Gram Matrix 的 eigenbasis 與 Energy Gain。</p><p><a href="../../detection-and-estimation/map-ml/">MAP &amp; ML</a> — Gaussian likelihood、ML metric 與候選點距離。</p><p><a href="../../signals-and-systems/noise-whitening/">Noise Whitening</a> — covariance transformation 與 Mahalanobis Distance。</p><p><a href="../../detection-and-estimation/estimation-fundamentals/#power">Estimation Fundamentals</a> — Ensemble Power 與 Sample Power。</p></article>
+</main></div></div><script>document.addEventListener('DOMContentLoaded',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.querySelector('.content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});</script></body></html>

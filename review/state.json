@@ -942,6 +942,10 @@
         {
           "document": "map",
           "section": "isi"
+        },
+        {
+          "document": "mlsdp",
+          "section": "distance"
         }
       ]
     },
@@ -974,6 +978,10 @@
         {
           "document": "map",
           "section": "comparison"
+        },
+        {
+          "document": "mlsdp",
+          "section": "distance"
         }
       ]
     },
@@ -1436,6 +1444,90 @@
           "section": "power"
         }
       ]
+    },
+    {
+      "id": "error-sequence-eigenvalue-bound",
+      "name": "Eigenvalue 距離下界與合法 Error Sequence 的限制",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "distance"
+        }
+      ]
+    },
+    {
+      "id": "pairwise-error-probability",
+      "name": "Orthogonal Projection 與 AWGN Pairwise Error Probability",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "pep"
+        }
+      ]
+    },
+    {
+      "id": "colored-noise-pep",
+      "name": "Colored Noise 下的 PEP 與 Noise-normalized Gram Matrix",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "colored-noise"
+        }
+      ]
+    },
+    {
+      "id": "invertible-detection-invariance",
+      "name": "可逆線性變換下 ML Detection Metric 的不變性",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "invariance"
+        }
+      ]
+    },
+    {
+      "id": "ffe-mlsd-complexity",
+      "name": "FFE 與有限複雜度 MLSD 的效能關係",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "complexity"
+        }
+      ]
+    },
+    {
+      "id": "residual-isi-statistics",
+      "name": "Residual ISI 的功率與時間相關性",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "residual-isi"
+        }
+      ]
     }
   ],
   "sources": {
@@ -1482,6 +1574,10 @@
     "est": {
       "path": "docs/communications/detection-and-estimation/estimation-fundamentals/index.html",
       "sha": "a08d06980950174ae3c2b0ee2fa6ded224ea031f"
+    },
+    "mlsdp": {
+      "path": "docs/communications/sequence-detection/mlsd-detection-performance/index.html",
+      "sha": "0afbbf60613723fb48c2ddeb8c8ec687f2bf0abb"
     }
   }
 }
