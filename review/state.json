@@ -604,6 +604,10 @@
         {
           "document": "np",
           "section": "power"
+        },
+        {
+          "document": "est",
+          "section": "power"
         }
       ]
     },
@@ -1348,6 +1352,90 @@
           "section": "ffe"
         }
       ]
+    },
+    {
+      "id": "estimator-realization",
+      "name": "Unknown Parameter、Estimator 與 Estimate 的關係",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "est",
+          "section": "estimator"
+        }
+      ]
+    },
+    {
+      "id": "estimator-bias-variance",
+      "name": "Estimator 的 Bias、Variance 與 Sample Mean 性質",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "est",
+          "section": "bias"
+        }
+      ]
+    },
+    {
+      "id": "estimator-consistency",
+      "name": "Consistency 與 Unbiased、Variance 趨零的區別",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "est",
+          "section": "consistency"
+        }
+      ]
+    },
+    {
+      "id": "ensemble-time-averages",
+      "name": "Random Process 的 Ensemble Average 與 Time Average",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "est",
+          "section": "averages"
+        }
+      ]
+    },
+    {
+      "id": "stationarity-ergodicity",
+      "name": "WSS 與 Ergodicity 的差異、單條 realization 的反例",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "est",
+          "section": "wss"
+        }
+      ]
+    },
+    {
+      "id": "noise-power-estimation",
+      "name": "Sample Power：WSS 推出 Unbiased，Power Ergodicity 推出 Consistency",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "est",
+          "section": "power"
+        }
+      ]
     }
   ],
   "sources": {
@@ -1390,6 +1478,10 @@
     "nw": {
       "path": "docs/communications/signals-and-systems/noise-whitening/index.html",
       "sha": "febe259f6ab2deae5fd7c6b93aadcc5ed4890d83"
+    },
+    "est": {
+      "path": "docs/communications/detection-and-estimation/estimation-fundamentals/index.html",
+      "sha": "a08d06980950174ae3c2b0ee2fa6ded224ea031f"
     }
   }
 }
