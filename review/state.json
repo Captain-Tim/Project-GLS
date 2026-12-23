@@ -1276,10 +1276,10 @@
     {
       "id": "mahalanobis-whitening",
       "name": "Mahalanobis Distance 與 Whitening 後 Euclidean Distance 等價及幾何意義",
-      "d": 3.5614104368813786,
-      "s": 7.955499506409588,
-      "last": "2026-12-20T04:23:13.199Z",
-      "due": "2026-12-23T04:23:13.199Z",
+      "d": 3.5530773957413357,
+      "s": 18.41818823484725,
+      "last": "2026-12-23T06:21:52.330Z",
+      "due": "2026-12-30T06:21:52.330Z",
       "sources": [
         {
           "document": "nw",
