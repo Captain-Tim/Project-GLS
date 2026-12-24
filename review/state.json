@@ -1364,10 +1364,10 @@
     {
       "id": "estimator-realization",
       "name": "Unknown Parameter、Estimator 與 Estimate 的關係",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:52:51.411Z",
+      "due": "2026-12-25T02:52:51.411Z",
       "sources": [
         {
           "document": "est",
@@ -1378,10 +1378,10 @@
     {
       "id": "estimator-bias-variance",
       "name": "Estimator 的 Bias、Variance 與 Sample Mean 性質",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:45:57.146Z",
+      "due": "2026-12-25T02:45:57.146Z",
       "sources": [
         {
           "document": "est",
@@ -1392,10 +1392,10 @@
     {
       "id": "estimator-consistency",
       "name": "Consistency 與 Unbiased、Variance 趨零的區別",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-24T02:48:23.390Z",
+      "due": "2026-12-25T02:48:23.390Z",
       "sources": [
         {
           "document": "est",
@@ -1406,10 +1406,10 @@
     {
       "id": "ensemble-time-averages",
       "name": "Random Process 的 Ensemble Average 與 Time Average",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:39:31.403Z",
+      "due": "2026-12-25T02:39:31.403Z",
       "sources": [
         {
           "document": "est",
@@ -1420,10 +1420,10 @@
     {
       "id": "stationarity-ergodicity",
       "name": "WSS 與 Ergodicity 的差異、單條 realization 的反例",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T05:11:37.197Z",
+      "due": "2026-12-25T05:11:37.197Z",
       "sources": [
         {
           "document": "est",
@@ -1434,10 +1434,10 @@
     {
       "id": "noise-power-estimation",
       "name": "Sample Power：WSS 推出 Unbiased，Power Ergodicity 推出 Consistency",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T03:05:02.738Z",
+      "due": "2026-12-25T03:05:02.738Z",
       "sources": [
         {
           "document": "est",
@@ -1448,10 +1448,10 @@
     {
       "id": "error-sequence-eigenvalue-bound",
       "name": "Eigenvalue 距離下界與合法 Error Sequence 的限制",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:43:48.925Z",
+      "due": "2026-12-25T02:43:48.925Z",
       "sources": [
         {
           "document": "mlsdp",
@@ -1462,10 +1462,10 @@
     {
       "id": "pairwise-error-probability",
       "name": "Orthogonal Projection 與 AWGN Pairwise Error Probability",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T03:31:47.877Z",
+      "due": "2026-12-25T03:31:47.877Z",
       "sources": [
         {
           "document": "mlsdp",
@@ -1476,10 +1476,10 @@
     {
       "id": "colored-noise-pep",
       "name": "Colored Noise 下的 PEP 與 Noise-normalized Gram Matrix",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:37:13.006Z",
+      "due": "2026-12-25T02:37:13.006Z",
       "sources": [
         {
           "document": "mlsdp",
@@ -1490,10 +1490,10 @@
     {
       "id": "invertible-detection-invariance",
       "name": "可逆線性變換下 ML Detection Metric 的不變性",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:58:56.807Z",
+      "due": "2026-12-25T02:58:56.807Z",
       "sources": [
         {
           "document": "mlsdp",
@@ -1504,10 +1504,10 @@
     {
       "id": "ffe-mlsd-complexity",
       "name": "FFE 與有限複雜度 MLSD 的效能關係",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-24T02:56:15.452Z",
+      "due": "2026-12-25T02:56:15.452Z",
       "sources": [
         {
           "document": "mlsdp",
@@ -1518,10 +1518,10 @@
     {
       "id": "residual-isi-statistics",
       "name": "Residual ISI 的功率與時間相關性",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 6.4133,
+      "s": 0.212,
+      "last": "2026-12-24T03:31:47.877Z",
+      "due": "2026-12-25T03:31:47.877Z",
       "sources": [
         {
           "document": "mlsdp",
