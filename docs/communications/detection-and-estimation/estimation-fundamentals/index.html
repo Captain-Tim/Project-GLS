@@ -878,11 +878,17 @@ hr {
 <h3>WSS → Unbiased</h3>
 <p>WSS 保證每個時間點的 \(\mathbb E[N^2[k]]\) 都等於 \(P\)，因此：</p>
 \[\mathbb E[\widehat P_L]=\frac1L\sum_{k=0}^{L-1}\mathbb E[N^2[k]]=\frac{LP}{L}=P\]
-<p>這個期望值是跨 realizations 計算的。Unbiased 只保證所有可能的 Estimate 平均等於 \(P\)，不代表目前這條 realization 的 Estimate 接近 \(P\)，也不保證增加 \(L\) 後結果會更準確。</p>
+<p><strong>Ensemble Dimension：</strong>固定觀測長度 \(L\)，若取得越來越多來自同一 Noise Process 的 independent realizations，並將各自的 Estimate 取平均，則平均結果會收斂至 Ensemble Power \(P\)。但這不代表單一 realization 的 Estimate 接近真值，也不保證增加 \(L\) 後結果會更準確。</p>
 <h3>Power Ergodicity → Consistency</h3>
 <p>若 Noise Process 具有 Power Ergodicity，則：</p>
 \[\widehat P_L\xrightarrow[L\to\infty]{p}P\]
-<p>不必取得更多 realizations，只需增加同一條 realization 的觀測長度，即可使 Estimate 依機率收斂到 Ensemble Power。這就是此 Estimator 的 Consistency。</p>
+<p><strong>Time Dimension：</strong>不必取得更多 realizations，只需增加同一條 realization 的觀測長度，即可使 Estimate 依機率收斂至 Ensemble Power。</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Unbiasedness</th><th>Consistency</th></tr></thead><tbody>
+<tr><td>觀測維度</td><td>Ensemble</td><td>Time</td></tr>
+<tr><td>增加的數量</td><td>Realizations（固定 \(L\)）</td><td>Samples（\(L\to\infty\)）</td></tr>
+<tr><td>充分條件（此 Estimator）</td><td>WSS</td><td>WSS + Power Ergodicity</td></tr>
+</tbody></table></div>
+<p>此處的 Time Dimension 是 Noise Power Estimation 的具體情境。一般 Estimation Theory 中，Consistency 關注的是 Sample Size，不一定是時間維度。</p>
 </article>
 <article class="spec-section" id="connections"><h2>Connections</h2>
 <p><a href="../../mathematical-foundations/noise-and-probability/">Random Vectors, Noise &amp; Probability</a> — Noise Power 與 variance 的關係，以及 Random Vector 的二階統計特性。</p>
