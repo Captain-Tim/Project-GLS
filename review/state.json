@@ -1329,9 +1329,9 @@
       "id": "whitened-detection-model",
       "name": "Whitening 必須同時變換 Received Signal、Channel 與 Noise，維持 ML Metric",
       "d": 1,
-      "s": 18.546898123819332,
-      "last": "2026-12-20T04:36:53.662Z",
-      "due": "2026-12-27T04:36:53.662Z",
+      "s": 50.451630235262996,
+      "last": "2026-12-28T05:44:27.245Z",
+      "due": "2027-01-17T05:44:27.245Z",
       "sources": [
         {
           "document": "map",
