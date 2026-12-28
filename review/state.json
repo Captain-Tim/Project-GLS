@@ -1434,10 +1434,10 @@
     {
       "id": "noise-power-estimation",
       "name": "Sample Power：WSS 推出 Unbiased，Power Ergodicity 推出 Consistency",
-      "d": 2.118103970459015,
-      "s": 2.3065,
-      "last": "2026-12-24T03:05:02.738Z",
-      "due": "2026-12-25T03:05:02.738Z",
+      "d": 2.1112142357853942,
+      "s": 16.177263202654682,
+      "last": "2026-12-28T05:32:52.347Z",
+      "due": "2027-01-04T05:32:52.347Z",
       "sources": [
         {
           "document": "est",
