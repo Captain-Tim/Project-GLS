@@ -1347,9 +1347,9 @@
       "id": "wss-noise-sum-difference-modes",
       "name": "WSS Noise：Common / Differential Mode 與方向 Variance",
       "d": 1,
-      "s": 18.521754181758595,
-      "last": "2026-12-20T04:31:27.524Z",
-      "due": "2026-12-27T04:31:27.524Z",
+      "s": 50.42665486745571,
+      "last": "2026-12-28T05:42:27.050Z",
+      "due": "2027-01-17T05:42:27.050Z",
       "sources": [
         {
           "document": "np",
