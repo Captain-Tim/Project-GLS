@@ -1406,10 +1406,10 @@
     {
       "id": "ensemble-time-averages",
       "name": "Random Process 的 Ensemble Average 與 Time Average",
-      "d": 2.118103970459015,
-      "s": 2.3065,
-      "last": "2026-12-24T02:39:31.403Z",
-      "due": "2026-12-25T02:39:31.403Z",
+      "d": 2.1112142357853942,
+      "s": 16.177263202654682,
+      "last": "2026-12-28T03:26:38.218Z",
+      "due": "2027-01-04T03:26:38.218Z",
       "sources": [
         {
           "document": "est",
