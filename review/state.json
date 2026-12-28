@@ -1476,10 +1476,10 @@
     {
       "id": "colored-noise-pep",
       "name": "Colored Noise 下的 PEP 與 Noise-normalized Gram Matrix",
-      "d": 2.118103970459015,
-      "s": 2.3065,
-      "last": "2026-12-24T02:37:13.006Z",
-      "due": "2026-12-25T02:37:13.006Z",
+      "d": 7.394502741279718,
+      "s": 0.6614165256503188,
+      "last": "2026-12-28T03:16:57.144Z",
+      "due": "2026-12-29T03:16:57.144Z",
       "sources": [
         {
           "document": "mlsdp",
