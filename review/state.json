@@ -246,6 +246,10 @@
         {
           "document": "qf",
           "section": "eigenbasis"
+        },
+        {
+          "document": "svd",
+          "section": "energy"
         }
       ]
     },
@@ -292,6 +296,10 @@
         {
           "document": "qf",
           "section": "eigenbasis"
+        },
+        {
+          "document": "svd",
+          "section": "energy"
         }
       ]
     },
@@ -380,6 +388,10 @@
         {
           "document": "qf",
           "section": "geometry"
+        },
+        {
+          "document": "svd",
+          "section": "eigenbasis"
         }
       ]
     },
@@ -398,6 +410,10 @@
         {
           "document": "map",
           "section": "isi"
+        },
+        {
+          "document": "svd",
+          "section": "applications"
         }
       ]
     },
@@ -544,6 +560,10 @@
         {
           "document": "op",
           "section": "orthogonality"
+        },
+        {
+          "document": "svd",
+          "section": "subspaces"
         }
       ]
     },
@@ -928,6 +948,10 @@
         {
           "document": "qf",
           "section": "connections"
+        },
+        {
+          "document": "svd",
+          "section": "applications"
         }
       ]
     },
@@ -1066,6 +1090,10 @@
         {
           "document": "dj",
           "section": "examples"
+        },
+        {
+          "document": "svd",
+          "section": "subspaces"
         }
       ]
     },
@@ -1456,6 +1484,10 @@
         {
           "document": "mlsdp",
           "section": "distance"
+        },
+        {
+          "document": "svd",
+          "section": "applications"
         }
       ]
     },
@@ -1528,6 +1560,104 @@
           "section": "residual-isi"
         }
       ]
+    },
+    {
+      "id": "singular-value-decomposition",
+      "name": "SVD 的雙基底座標轉換、方向縮放與逐分量 Decoupling",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "geometry"
+        }
+      ]
+    },
+    {
+      "id": "singular-vectors-gram-eigenbasis",
+      "name": "SVD 與 AᵀA、AAᵀ 的 Eigenbasis 關係及非任意 ONB 的原因",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "eigenbasis"
+        }
+      ]
+    },
+    {
+      "id": "singular-subspace-bases",
+      "name": "SVD 表示四大基本子空間的基底、維度與資訊傳遞",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "subspaces"
+        }
+      ]
+    },
+    {
+      "id": "pseudoinverse-projection",
+      "name": "Pseudo-inverse 的 SVD 表示與 A⁺A、AA⁺ 的 Orthogonal Projection 意義",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "pseudoinverse"
+        }
+      ]
+    },
+    {
+      "id": "least-squares-normal-equation",
+      "name": "Least Squares 的 Column Space 投影、Residual 與 Normal Equation 幾何推導",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "least-squares"
+        }
+      ]
+    },
+    {
+      "id": "minimum-norm-solution",
+      "name": "Pseudo-inverse 最小 Norm 解與 Row Space、Null Space 的畢氏定理",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "least-squares"
+        }
+      ]
+    },
+    {
+      "id": "singular-value-noise-enhancement",
+      "name": "SVD 下 ZF Noise Covariance 與小 Singular Value 的 Noise Enhancement",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "svd",
+          "section": "applications"
+        }
+      ]
     }
   ],
   "sources": {
@@ -1578,6 +1708,10 @@
     "mlsdp": {
       "path": "docs/communications/sequence-detection/mlsd-detection-performance/index.html",
       "sha": "0afbbf60613723fb48c2ddeb8c8ec687f2bf0abb"
+    },
+    "svd": {
+      "path": "docs/communications/mathematical-foundations/svd/index.html",
+      "sha": "c5dd39553e763eb19319f91a3a3cae1ce1a496b4"
     }
   }
 }
