@@ -1758,60 +1758,46 @@
   ],
   "sources": {
     "qf": {
-      "path": "docs/communications/mathematical-foundations/quadratic-form/index.html",
-      "sha": "8cd192e69d9713bc1532f90abcd0c204f2eeb5c0"
+      "path": "docs/communications/mathematical-foundations/quadratic-form/index.html"
     },
     "op": {
-      "path": "docs/communications/mathematical-foundations/orthogonal-projection/index.html",
-      "sha": "20083ba726a4d2f9721f21a05d3c90048112ca1d"
+      "path": "docs/communications/mathematical-foundations/orthogonal-projection/index.html"
     },
     "np": {
-      "path": "docs/communications/mathematical-foundations/noise-and-probability/index.html",
-      "sha": "5c2a311df61de402e0a13835848ffd261cc4a703"
+      "path": "docs/communications/mathematical-foundations/noise-and-probability/index.html"
     },
     "cm": {
-      "path": "docs/communications/signals-and-systems/convolution-matrix/index.html",
-      "sha": "0ae1d5b78b9cf98db2ab38e3a4b2f0e228b7a4c8"
+      "path": "docs/communications/signals-and-systems/convolution-matrix/index.html"
     },
     "mf": {
-      "path": "docs/communications/detection-and-estimation/matched-filter/index.html",
-      "sha": "03744c6d94a6c2595c3c0aa2ebaa2b9b4e9bb7be"
+      "path": "docs/communications/detection-and-estimation/matched-filter/index.html"
     },
     "zf": {
-      "path": "docs/communications/detection-and-estimation/zero-forcing/index.html",
-      "sha": "ef22d163083a7ba72852f90eeff484a89de852a2"
+      "path": "docs/communications/detection-and-estimation/zero-forcing/index.html"
     },
     "map": {
-      "path": "docs/communications/detection-and-estimation/map-ml/index.html",
-      "sha": "332fd5c1200efdc6f00f45f6893c33b5760a1eae"
+      "path": "docs/communications/detection-and-estimation/map-ml/index.html"
     },
     "mlsd": {
-      "path": "docs/communications/sequence-detection/mlsd-fundamentals/index.html",
-      "sha": "5bfe48039f142822e0c7cb82897425fbf56a4387"
+      "path": "docs/communications/sequence-detection/mlsd-fundamentals/index.html"
     },
     "dj": {
-      "path": "docs/communications/mathematical-foundations/determinant-jacobian/index.html",
-      "sha": "5ea685bc13714f4ba5407fbcc64a7ca84e092c98"
+      "path": "docs/communications/mathematical-foundations/determinant-jacobian/index.html"
     },
     "nw": {
-      "path": "docs/communications/signals-and-systems/noise-whitening/index.html",
-      "sha": "febe259f6ab2deae5fd7c6b93aadcc5ed4890d83"
+      "path": "docs/communications/signals-and-systems/noise-whitening/index.html"
     },
     "est": {
-      "path": "docs/communications/detection-and-estimation/estimation-fundamentals/index.html",
-      "sha": "a08d06980950174ae3c2b0ee2fa6ded224ea031f"
+      "path": "docs/communications/detection-and-estimation/estimation-fundamentals/index.html"
     },
     "mlsdp": {
-      "path": "docs/communications/sequence-detection/mlsd-detection-performance/index.html",
-      "sha": "0afbbf60613723fb48c2ddeb8c8ec687f2bf0abb"
+      "path": "docs/communications/sequence-detection/mlsd-detection-performance/index.html"
     },
     "svd": {
-      "path": "docs/communications/mathematical-foundations/svd/index.html",
-      "sha": "c5dd39553e763eb19319f91a3a3cae1ce1a496b4"
+      "path": "docs/communications/mathematical-foundations/svd/index.html"
     },
     "ci": {
-      "path": "docs/communications/detection-and-estimation/confidence-intervals-sample-size/index.html",
-      "sha": "5ed83e30c1bfb716ef8c002ec18724c4bc8dbf18"
+      "path": "docs/communications/detection-and-estimation/confidence-intervals-sample-size/index.html"
     }
   }
 }

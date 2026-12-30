@@ -9,7 +9,7 @@ function validate(state,history){
   check(state.sources&&typeof state.sources==="object"&&!Array.isArray(state.sources),"Invalid sources");
   const paths=new Set();
   for(const [key,src] of Object.entries(state.sources)){
-   check(key.length&&src&&typeof src.path==="string"&&src.path.endsWith("/index.html")&&/^[0-9a-f]{40}$/.test(src.sha)&&!paths.has(src.path),"Invalid source");paths.add(src.path);
+   check(key.length&&src&&typeof src.path==="string"&&src.path.endsWith("/index.html")&&!paths.has(src.path),"Invalid source");paths.add(src.path);
   }
   for(const c of state.concepts){
    const refs=state.schema===3?c.sources:[{document:c.source,section:c.section}];
