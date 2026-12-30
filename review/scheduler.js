@@ -23,6 +23,6 @@ function review(c,r,t,target=.95){
  s=Math.max(.001,s);const interval=Math.max(1,Math.round(s/f*(target**(-1/w[20])-1)));
  return {...c,s,d,last:new Date(now).toISOString(),due:new Date(now+interval*DAY).toISOString()};
 }
-function queue(state,t){const now=timestamp(t);return state.concepts.filter(c=>c.due==null||timestamp(c.due)<=now).map(c=>({...c,r:retrievability(c,t)})).sort((a,b)=>(a.r??-1)-(b.r??-1)||a.id.localeCompare(b.id));}
-function record(state,id,r,t){const c=state.concepts.find(c=>c.id===id);if(!c)throw Error("Unknown concept");const next=review(c,r,t,state.target_retention);return {state:{...state,concepts:state.concepts.map(x=>x.id===id?next:x)},entry:{id,rating:r,at:next.last,d:next.d,s:next.s,due:next.due}};}
+function queue(state,t){const now=timestamp(t);return state.concepts.filter(c=>c.retired!==true&&(c.due==null||timestamp(c.due)<=now)).map(c=>({...c,r:retrievability(c,t)})).sort((a,b)=>(a.r??-1)-(b.r??-1)||a.id.localeCompare(b.id));}
+function record(state,id,r,t){const c=state.concepts.find(c=>c.id===id);if(!c)throw Error("Unknown concept");if(c.retired===true)throw Error("Retired concept");const next=review(c,r,t,state.target_retention);return {state:{...state,concepts:state.concepts.map(x=>x.id===id?next:x)},entry:{id,rating:r,at:next.last,d:next.d,s:next.s,due:next.due}};}
 if(typeof module!=="undefined")module.exports={review,queue,record,retrievability};

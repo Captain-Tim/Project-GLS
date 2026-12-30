@@ -25,3 +25,11 @@
 - ID 建立後不改。新 ID 不用文件前綴命名，既有 ID 的前綴（如 qf-）也不代表它屬於哪份文件
 - 合併重複 Concept 時保留已評分的 ID。兩邊都有 History 就不合併，交給學習者決定
 - 改完 state 先通過 validate.js 的 validate(state, history) 才 commit
+
+## 文件改版與 Concept 維護
+
+- 排版、圖片及文字精簡若不改變核心知識，保留 Concept 與複習紀錄。章節移動或改名時更新 sources，保留 ID 與 FSRS state
+- 刪除知識點時先檢查其他來源。若仍有足夠來源，只移除失效引用。若核心知識或驗證目標改變，先向學習者提議修訂、替換或停用 Concept。新增 Concept 也須經學習者同意
+- 停用 Concept 須經學習者同意，設定 `retired: true`。保留 ID、FSRS state 與 history，不再出題或寫入評分。移除失效來源後允許 sources 為空。未設定 retired 或為 false 時照常排程，且須至少有一個有效來源
+- 恢復停用的 Concept 前確認核心知識不變且來源有效，移除 retired 欄位或設為 false，沿用原排程與紀錄。改變核心知識時勿直接沿用舊 ID 的評分紀錄
+- 修改文件與相關 sources 或停用狀態盡量放入同一個 commit，先執行 validate(state, history)。歷史紀錄不得刪除或改寫

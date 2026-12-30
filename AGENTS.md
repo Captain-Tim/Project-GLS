@@ -5,6 +5,8 @@
 
 - Context-aware Editing：修改前先理解全文的知識依賴與敘事脈絡，增刪時同步檢查並調整受影響的段落、推導、符號、圖表與引用。保留未受影響的已審核內容，未驗證的新知識先提議，交付前主動審閱全文的連貫性與完整性。
 
+- Concept-aware Editing：修改知識文件時，檢查 review/state.json 中引用該文件的 Concepts，確認仍由正文支撐。僅調整來源位置可直接更新，涉及複習範圍或核心知識變更時先向學習者提議，依 [review/README.md](review/README.md) 處理。
+
 ## Learning（ChatGPT）
 
 - 流程：Explore、Reconstruct（不看原始資料，獨立重建知識）、Validate（一次提出一個問題或反例，由學習者自行修正）、Consolidate（只把已驗證的理解寫成文件）。依主題重要性調整深度，不必每次走完全部步驟

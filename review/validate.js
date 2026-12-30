@@ -13,7 +13,7 @@ function validate(state,history){
   }
   for(const c of state.concepts){
    const refs=state.schema===3?c.sources:[{document:c.source,section:c.section}];
-   check(Array.isArray(refs)&&refs.length>0,"Concept requires sources");
+   check(Array.isArray(refs)&&(refs.length>0||c.retired===true),"Active concept requires sources");
    if(state.schema===3)check(!("source" in c)&&!("section" in c),"Legacy concept source fields");
    const seen=new Set();
    for(const ref of refs){
@@ -23,7 +23,7 @@ function validate(state,history){
   }
  }else check(state.schema===1||state.schema===undefined,"Unsupported schema");
  const ids=new Set(),latest=new Map();
- for(const c of state.concepts){check(typeof c.id==="string"&&c.id.length&&!ids.has(c.id),"Invalid or duplicate concept ID");ids.add(c.id);}
+ for(const c of state.concepts){check(typeof c.id==="string"&&c.id.length&&!ids.has(c.id),"Invalid or duplicate concept ID");check(!("retired" in c)||typeof c.retired==="boolean","Invalid retired flag");ids.add(c.id);}
  for(const h of history){
   check(ids.has(h.id)&&[1,2,3,4].includes(h.rating)&&iso(h.at)&&iso(h.due)&&h.due>h.at&&Number.isFinite(h.d)&&h.d>=1&&h.d<=10&&Number.isFinite(h.s)&&h.s>0,"Invalid history entry");
   check(!latest.has(h.id)||latest.get(h.id).at<h.at,"Non-increasing review time");
