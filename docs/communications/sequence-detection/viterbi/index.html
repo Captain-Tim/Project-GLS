@@ -817,22 +817,20 @@ hr {
 \[s_k=(x[k-1],\ldots,x[k-L]).\]
 <p>加入新的 symbol \(x[k]\) 後，即得到下一個 state \(s_{k+1}=(x[k],\ldots,x[k-L+1])\)。Trellis 是所有可能 states 隨時間排列的結構，branch 代表一次 symbol transition。</p>
 <figure class="dark-diagram">
-<svg viewBox="0 0 1000 290" role="img" aria-label="NRZ Trellis，L 等於 1：sₖ 的 +1 與 −1 兩個 states 各有兩條 transition 通往 sₖ₊₁，共四條 branches。從 +1 選擇 x[k] 等於 −1 時抵達 −1">
+<svg viewBox="0 0 1000 300" role="img" aria-label="NRZ Trellis，L 等於 1：sₖ 的 +1 與 −1 兩個 states 各有兩條 transition 通往 sₖ₊₁，共四條 branches。從 +1 選擇 x[k] 等於 −1 時抵達 −1">
 <defs><marker id="vt-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker><marker id="vt-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#68d6ae"/></marker></defs>
 <text x="20" y="30"><tspan class="pn-t">NRZ Trellis</tspan><tspan class="note-t" dx="10">L = 1</tspan></text>
-<text class="note-t c" x="150" y="70">State s<tspan dy="4" font-size="11">k</tspan></text><text class="note-t c" x="600" y="70">State s<tspan dy="4" font-size="11">k+1</tspan></text>
+<text class="note-t c" x="150" y="70">State s<tspan dy="4" font-size="11">k</tspan></text><text class="note-t c" x="850" y="70">State s<tspan dy="4" font-size="11">k+1</tspan></text>
 <rect class="box" x="105" y="86" width="90" height="48" rx="10"/><text class="box-t c" x="150" y="116">+1</text>
-<rect class="box" x="105" y="216" width="90" height="48" rx="10"/><text class="box-t c" x="150" y="246">−1</text>
-<rect class="box" x="555" y="86" width="90" height="48" rx="10"/><text class="box-t c" x="600" y="116">+1</text>
-<rect class="box" x="555" y="216" width="90" height="48" rx="10"/><text class="box-t c" x="600" y="246">−1</text>
-<g fill="none" stroke="#9099a5" stroke-width="2.2" marker-end="url(#vt-x)"><path d="M195 110H547"/><path d="M195 240H547"/><path d="M195 228L547 122"/></g>
-<path class="lnk" d="M195 122L547 228" marker-end="url(#vt-t)"/>
-<text class="ok-t c" x="420" y="218">x[k] = −1</text>
-<line class="sep" x1="700" y1="56" x2="700" y2="270"/>
-<path d="M730 125h30" fill="none" stroke="#9099a5" stroke-width="2.2"/>
-<text class="eq-t" x="774" y="130">Possible Transition</text><text class="note-t" x="774" y="151">4 branches / step</text>
-<path class="lnk" d="M730 195h30"/>
-<text class="eq-t" x="774" y="200">Example Transition</text><text class="note-t" x="774" y="221">s<tspan dy="4" font-size="11">k</tspan><tspan dy="-4"> = +1 → s</tspan><tspan dy="4" font-size="11">k+1</tspan><tspan dy="-4"> = −1</tspan></text>
+<rect class="box" x="105" y="236" width="90" height="48" rx="10"/><text class="box-t c" x="150" y="266">−1</text>
+<rect class="box" x="805" y="86" width="90" height="48" rx="10"/><text class="box-t c" x="850" y="116">+1</text>
+<rect class="box" x="805" y="236" width="90" height="48" rx="10"/><text class="box-t c" x="850" y="266">−1</text>
+<g fill="none" stroke="#9099a5" stroke-width="2.2" marker-end="url(#vt-x)"><path d="M195 110H797"/><path d="M195 260H797"/><path d="M195 248L797 122"/></g>
+<path class="lnk" d="M195 122L797 248" marker-end="url(#vt-t)"/>
+<text x="500" y="98" text-anchor="middle"><tspan class="vec-t" style="fill:#9099a5">Possible Transition</tspan><tspan class="note-t" dx="8">4 branches / step</tspan></text>
+<text class="ok-t" x="215" y="160">x[k] = −1</text>
+<text class="sum-t e" x="790" y="182">Example Transition</text>
+<text class="note-t e" x="790" y="203">s<tspan dy="4" font-size="11">k</tspan><tspan dy="-4"> = +1 → s</tspan><tspan dy="4" font-size="11">k+1</tspan><tspan dy="-4"> = −1</tspan></text>
 </svg>
 </figure>
 <p>完整 Trellis 的規模為：</p>
@@ -851,24 +849,18 @@ hr {
 <article class="spec-section" id="optimality"><h2>03. Path Merging &amp; Optimality</h2>
 <p>當兩條路徑進入相同的完整 state 時，它們保留了完全相同、足以影響未來 observations 的歷史資訊。對任意相同的未來 symbol sequence，兩條路徑將產生相同的未來 Branch Metrics。</p>
 <figure class="dark-diagram">
-<svg viewBox="0 0 1000 300" role="img" aria-label="Path A 的 Path Metric 為 3，Path B 為 5，兩條路徑進入同一個 state。Path A 保留為 Survivor Path，Path B 被淘汰，兩者之後共享相同的未來選擇">
+<svg viewBox="0 0 1000 310" role="img" aria-label="Path A 的 Path Metric 為 3，Path B 為 5，兩條路徑進入同一個 state。Path A 保留為 Survivor Path，Path B 被淘汰，兩者之後共享相同的未來選擇">
 <defs><marker id="vm-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#68d6ae"/></marker><marker id="vm-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f28b82"/></marker><marker id="vm-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86b7ff"/></marker></defs>
 <text x="20" y="30"><tspan class="pn-t">Path Merging &amp; Survivor Selection</tspan></text>
-<path class="lnk" d="M70 100H210L342 160" marker-end="url(#vm-t)"/>
-<path d="M70 240H210L342 180" fill="none" stroke="#f28b82" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#vm-r)"/>
-<path class="vec" d="M490 160L590 100H672" marker-end="url(#vm-b)"/>
-<path class="vec" d="M490 180L590 240H672" marker-end="url(#vm-b)"/>
-<g fill="#e2e8f0"><circle cx="70" cy="100" r="4"/><circle cx="210" cy="100" r="4"/><circle cx="70" cy="240" r="4"/><circle cx="210" cy="240" r="4"/></g>
-<rect class="box" x="350" y="144" width="140" height="52" rx="10"/><text class="box-t c" x="420" y="176">Same State</text>
-<text class="ok-t" x="70" y="80">Path A：J<tspan dy="4" font-size="12">A</tspan><tspan dy="-4"> = 3</tspan></text>
-<text class="warn-t" x="70" y="272">Path B：J<tspan dy="4" font-size="12">B</tspan><tspan dy="-4"> = 5</tspan></text>
-<line class="sep" x1="720" y1="56" x2="720" y2="280"/>
-<path class="lnk" d="M750 105h30"/>
-<text class="eq-t" x="794" y="110">Survivor Path</text><text class="note-t" x="794" y="131">Path Metric 較小，保留</text>
-<path d="M750 170h30" fill="none" stroke="#f28b82" stroke-width="2.2" stroke-dasharray="6 5"/>
-<text class="eq-t" x="794" y="175">Pruned Path</text><text class="note-t" x="794" y="196">Path Metric 較大，淘汰</text>
-<path class="vec" d="M750 235h30"/>
-<text class="eq-t" x="794" y="240">相同的未來選擇</text><text class="note-t" x="794" y="261">兩條路徑的後續成本相同</text>
+<path class="lnk" d="M70 100H300L432 166" marker-end="url(#vm-t)"/>
+<path d="M70 260H300L432 194" fill="none" stroke="#f28b82" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#vm-r)"/>
+<path class="vec" d="M580 166L700 100H930" marker-end="url(#vm-b)"/>
+<path class="vec" d="M580 194L700 260H930" marker-end="url(#vm-b)"/>
+<g fill="#e2e8f0"><circle cx="70" cy="100" r="4"/><circle cx="300" cy="100" r="4"/><circle cx="70" cy="260" r="4"/><circle cx="300" cy="260" r="4"/></g>
+<rect class="box" x="440" y="154" width="140" height="52" rx="10"/><text class="box-t c" x="510" y="186">Same State</text>
+<text class="ok-t" x="70" y="80">Path A：J<tspan dy="4" font-size="12">A</tspan><tspan dy="-4"> = 3</tspan></text><text class="sum-t" x="70" y="128">Survivor Path</text><text class="note-t" x="70" y="149">Path Metric 較小，保留</text>
+<text class="warn-t" x="70" y="288">Path B：J<tspan dy="4" font-size="12">B</tspan><tspan dy="-4"> = 5</tspan></text><text class="warn-t" x="70" y="222" style="font-size:17px">Pruned Path</text><text class="note-t" x="70" y="243">Path Metric 較大，淘汰</text>
+<text class="vec-t" x="712" y="177">相同的未來選擇</text><text class="note-t" x="712" y="198">兩條路徑的後續成本相同</text>
 </svg>
 <figcaption>Path Metric 較大的路徑不可能在相同的未來延伸中反超，因此可以安全淘汰。</figcaption>
 </figure>

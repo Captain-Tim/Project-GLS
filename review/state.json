@@ -1811,7 +1811,7 @@
     },
     "ci": {
       "path": "docs/communications/detection-and-estimation/confidence-intervals-sample-size/index.html",
-      "sha": "a3b0046bc3fd759f7e439512bed3bf4473c53e69"
+      "sha": "5ed83e30c1bfb716ef8c002ec18724c4bc8dbf18"
     }
   }
 }
