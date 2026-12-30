@@ -1400,6 +1400,10 @@
         {
           "document": "est",
           "section": "estimator"
+        },
+        {
+          "document": "ci",
+          "section": "sampling"
         }
       ]
     },
@@ -1414,6 +1418,10 @@
         {
           "document": "est",
           "section": "bias"
+        },
+        {
+          "document": "ci",
+          "section": "sampling"
         }
       ]
     },
@@ -1428,6 +1436,10 @@
         {
           "document": "est",
           "section": "consistency"
+        },
+        {
+          "document": "ci",
+          "section": "sampling"
         }
       ]
     },
@@ -1658,6 +1670,90 @@
           "section": "applications"
         }
       ]
+    },
+    {
+      "id": "clt-sample-size",
+      "name": "CLT 的 Sample Mean 適用條件與 Sample Size／重複實驗次數的差異",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "ci",
+          "section": "sampling"
+        }
+      ]
+    },
+    {
+      "id": "asymptotic-normality-maximum",
+      "name": "Consistency 不代表 Asymptotic Normality：Sample Maximum 的 CDF 與 PDF",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "ci",
+          "section": "sampling"
+        }
+      ]
+    },
+    {
+      "id": "hypothesis-testing-false-alarm",
+      "name": "已知理論 BER 的 Hypothesis Testing、Sigma 倍數與 False Alarm",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "ci",
+          "section": "testing"
+        }
+      ]
+    },
+    {
+      "id": "confidence-interval-coverage",
+      "name": "Confidence Level 的重複抽樣意義、Wald Confidence Interval 與 z 值",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "ci",
+          "section": "confidence"
+        }
+      ]
+    },
+    {
+      "id": "relative-error-sample-size",
+      "name": "由 Confidence Level、相對誤差反推 BER Sample Size 與預期 Error Count",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "ci",
+          "section": "size"
+        }
+      ]
+    },
+    {
+      "id": "ber-normal-approximation",
+      "name": "Bernoulli 的 Gaussian Approximation 條件、尾端機率及 correlated errors 限制",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "ci",
+          "section": "limitations"
+        }
+      ]
     }
   ],
   "sources": {
@@ -1712,6 +1808,10 @@
     "svd": {
       "path": "docs/communications/mathematical-foundations/svd/index.html",
       "sha": "c5dd39553e763eb19319f91a3a3cae1ce1a496b4"
+    },
+    "ci": {
+      "path": "docs/communications/detection-and-estimation/confidence-intervals-sample-size/index.html",
+      "sha": "7d58300929611a9696cc85467623f8ad99b1275b"
     }
   }
 }
