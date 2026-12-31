@@ -821,8 +821,8 @@ hr {
 <article class="spec-section" id="pep"><h2>02. Pairwise Error Probability</h2>
 <p>AWGN 下，ML 選擇 Euclidean metric 最小的候選序列。對已收到的同一組 \(\mathbf y\)，比較兩個候選的 metric：</p>
 \[D_a=\|\mathbf y-\mathbf H\mathbf x_a\|^2,\qquad D_b=\|\mathbf y-\mathbf H\mathbf x_b\|^2.\]
-<p>分析 PEP 時，先假設實際傳送 \(\mathbf x_a\)，因此 \(\mathbf y=\mathbf H\mathbf x_a+\mathbf n\)。此時 \(D_b<D_a\) 表示錯誤候選勝過正確候選：</p>
-\[P(a\rightarrow b)=P(D_b<D_a\mid\mathbf x=\mathbf x_a).\]
+<p>分析 PEP 時，先假設實際傳送 \(\mathbf x_a\)，因此 \(\mathbf y=\mathbf H\mathbf x_a+\mathbf n\)。此時 \(D_b&lt;D_a\) 表示錯誤候選勝過正確候選：</p>
+\[P(a\rightarrow b)=P(D_b&lt;D_a\mid\mathbf x=\mathbf x_a).\]
 <p>將同一個 \(\mathbf y\) 代入兩個 metric，再令 \(\mathbf s_a=\mathbf H\mathbf x_a,\ \mathbf s_b=\mathbf H\mathbf x_b\) 為不同的 noiseless 接收點，得到錯誤判決條件：</p>
 \[\begin{aligned}\|\mathbf n\|^2&>\|\mathbf H(\mathbf x_a-\mathbf x_b)+\mathbf n\|^2\\&=\|\mathbf H\mathbf e+\mathbf n\|^2.\end{aligned}\]
 <p>因此 Error Sequence \(\mathbf e\) 由兩個候選的比較自然產生。假設真實輸入是為了分析條件錯誤機率，不代表 Receiver 已知真實輸入或能單獨取得 Noise。</p>
