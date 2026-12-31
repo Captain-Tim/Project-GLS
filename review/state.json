@@ -1754,6 +1754,24 @@
           "section": "limitations"
         }
       ]
+    },
+    {
+      "id": "ml-to-pep-derivation",
+      "name": "由 ML 判決建立 PEP 條件事件與 Error Sequence 推導",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "mlsdp",
+          "section": "pep"
+        },
+        {
+          "document": "mlsdp",
+          "section": "colored-noise"
+        }
+      ]
     }
   ],
   "sources": {
