@@ -819,8 +819,13 @@ hr {
 <figure class="dark-diagram"><svg viewBox="0 0 1000 316" role="img" aria-label="距離平方 4、9、16 時，Channel A 的 Error Event 數量為 1、10、100，Channel B 為 100、10、1。藍色為 Channel A，低距離 Error Events 較少。黃色為 Channel B，低距離 Error Events 較多"><defs><marker id="ds-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">Distance Spectrum</tspan><tspan class="note-t" dx="10">概念例子</tspan></text><rect x="350" y="17" width="14" height="14" fill="#86b7ff"/><text x="372" y="30"><tspan class="vec-t">Channel A</tspan><tspan class="note-t" dx="8">低距離 Error Events 較少</tspan></text><rect x="675" y="17" width="14" height="14" fill="#efba70"/><text x="697" y="30"><tspan class="res-t">Channel B</tspan><tspan class="note-t" dx="8">低距離 Error Events 較多</tspan></text><path class="guide" d="M50 90H940M50 170H940"/><path class="axis" d="M50 250H966" marker-end="url(#ds-x)"/><path class="axis" d="M50 250V46" marker-end="url(#ds-x)"/><rect x="189" y="248.4" width="40" height="1.6" fill="#86b7ff"/><text class="note-t c" x="209" y="241.4" style="fill:#cbd5e1">1</text><rect x="231" y="90" width="40" height="160" fill="#efba70"/><text class="note-t c" x="251" y="83" style="fill:#cbd5e1">100</text><text class="note-t c" x="230" y="272">4</text><rect x="429" y="234" width="40" height="16" fill="#86b7ff"/><text class="note-t c" x="449" y="227" style="fill:#cbd5e1">10</text><rect x="471" y="234" width="40" height="16" fill="#efba70"/><text class="note-t c" x="491" y="227" style="fill:#cbd5e1">10</text><text class="note-t c" x="470" y="272">9</text><rect x="765" y="90" width="40" height="160" fill="#86b7ff"/><text class="note-t c" x="785" y="83" style="fill:#cbd5e1">100</text><rect x="807" y="248.4" width="40" height="1.6" fill="#efba70"/><text class="note-t c" x="827" y="241.4" style="fill:#cbd5e1">1</text><text class="note-t c" x="806" y="272">16</text><text class="note-t e" x="42" y="255">0</text><text class="note-t e" x="42" y="175">50</text><text class="note-t e" x="42" y="95">100</text><text class="note-t" x="60" y="62">Error Events</text><text class="note-t e" x="966" y="296">Squared Distance</text></svg><figcaption>相同 AWGN 與 Event 權重下，高 SNR 時較多的低距離 Error Events 會使 Pairwise Error Probability 加總較大。圖為概念例子，不是實測 BER。</figcaption></figure>
 </article>
 <article class="spec-section" id="pep"><h2>02. Pairwise Error Probability</h2>
-<p>令 \(\mathbf s_a=\mathbf H\mathbf x_a,\ \mathbf s_b=\mathbf H\mathbf x_b\) 為兩個不同的 noiseless 接收點。實際傳送 \(\mathbf s_a\) 時，錯誤候選的 Euclidean metric 較小的條件為：</p>
-\[\|\mathbf s_a+\mathbf n-\mathbf s_b\|^2<\|\mathbf n\|^2.\]
+<p>AWGN 下，ML 選擇 Euclidean metric 最小的候選序列。對已收到的同一組 \(\mathbf y\)，比較兩個候選的 metric：</p>
+\[D_a=\|\mathbf y-\mathbf H\mathbf x_a\|^2,\qquad D_b=\|\mathbf y-\mathbf H\mathbf x_b\|^2.\]
+<p>分析 PEP 時，先假設實際傳送 \(\mathbf x_a\)，因此 \(\mathbf y=\mathbf H\mathbf x_a+\mathbf n\)。此時 \(D_b<D_a\) 表示錯誤候選勝過正確候選：</p>
+\[P(a\rightarrow b)=P(D_b<D_a\mid\mathbf x=\mathbf x_a).\]
+<p>將同一個 \(\mathbf y\) 代入兩個 metric，再令 \(\mathbf s_a=\mathbf H\mathbf x_a,\ \mathbf s_b=\mathbf H\mathbf x_b\) 為不同的 noiseless 接收點，得到錯誤判決條件：</p>
+\[\begin{aligned}\|\mathbf n\|^2&>\|\mathbf H(\mathbf x_a-\mathbf x_b)+\mathbf n\|^2\\&=\|\mathbf H\mathbf e+\mathbf n\|^2.\end{aligned}\]
+<p>因此 Error Sequence \(\mathbf e\) 由兩個候選的比較自然產生。假設真實輸入是為了分析條件錯誤機率，不代表 Receiver 已知真實輸入或能單獨取得 Noise。</p>
 <p>展開並消去共同項，令 \(d=\|\mathbf s_b-\mathbf s_a\|>0\)，\(\mathbf u=(\mathbf s_b-\mathbf s_a)/d\) 為指向錯誤候選點的 unit vector：</p>
 \[\begin{aligned}d^2-2d\mathbf n^T\mathbf u&<0,\\\mathbf n^T\mathbf u&>\frac d2.\end{aligned}\]
 <p>多維度 Pairwise Detection 等價於沿候選點連線方向的一維判決。垂直方向的 Noise 分量在兩個 metric 中抵消。</p>
@@ -831,8 +836,24 @@ hr {
 <p>PEP 描述單一錯誤候選勝過正確候選的機率，不等於多候選 ML 判決的完整 Sequence Error Rate 或 BER。若兩候選映射為同一接收點，必須另外處理 metric tie。</p>
 </article>
 <article class="spec-section" id="colored-noise"><h2>03. Detection under Colored Noise</h2>
-<p>若 Noise 為與輸入 independent 的 zero mean jointly Gaussian，且 covariance \(\mathbf C_n\) 為 positive definite，可利用 <a href="../../signals-and-systems/noise-whitening/#white">Whitening</a>，令 \(\mathbf W\mathbf C_n\mathbf W^T=\mathbf I\)、\(\mathbf W^T\mathbf W=\mathbf C_n^{-1}\)。新的 Effective Channel 為 \(\mathbf W\mathbf H\)。</p>
-\[P(a\rightarrow b)=Q\left(\frac12\|\mathbf W\mathbf H\mathbf e\|\right)=Q\left(\frac12\sqrt{\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf H\mathbf e}\right).\]
+<p>若 \(\mathbf n\sim\mathcal N(\mathbf 0,\mathbf C_n)\)，Noise 與輸入 independent，且 covariance \(\mathbf C_n\) 為 positive definite，<a href="../../detection-and-estimation/map-ml/#colored-noise">ML metric</a> 改為 squared Mahalanobis distance：</p>
+\[D(\mathbf x)=(\mathbf y-\mathbf H\mathbf x)^T\mathbf C_n^{-1}(\mathbf y-\mathbf H\mathbf x).\]
+<p>同樣假設實際傳送 \(\mathbf x_a\)，代入 \(\mathbf y=\mathbf H\mathbf x_a+\mathbf n\)。錯誤候選 \(\mathbf x_b\) 勝過正確候選的條件為：</p>
+\[\mathbf n^T\mathbf C_n^{-1}\mathbf n>(\mathbf H\mathbf e+\mathbf n)^T\mathbf C_n^{-1}(\mathbf H\mathbf e+\mathbf n).\]
+<p>由 \(\mathbf C_n^{-1}\) 的對稱性，展開並消去共同項：</p>
+\[-2\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf n>\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf H\mathbf e.\]
+<p>定義 Noise-normalized squared distance \(d_{w,ab}^2\) 與 scalar random variable \(T\)：</p>
+\[\begin{aligned}d_{w,ab}^2&=\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf H\mathbf e,\\T&=-\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf n.\end{aligned}\]
+<p>由 Gaussian 線性轉換與 <a href="../../signals-and-systems/noise-whitening/#cov">covariance transformation</a>，\(T\) 為 zero mean Gaussian，且：</p>
+\[\begin{aligned}\operatorname{Var}(T)&=\mathbf e^T\mathbf H^T\mathbf C_n^{-1}\mathbf C_n\mathbf C_n^{-1}\mathbf H\mathbf e\\&=d_{w,ab}^2.\end{aligned}\]
+<p>對不同 noiseless 接收點，\(d_{w,ab}>0\)。將錯誤判決條件標準化：</p>
+\[P(a\rightarrow b)=P\left(T>\frac{d_{w,ab}^2}{2}\right)=Q\left(\frac{d_{w,ab}}{2}\right).\]
+<h3>Connection to Whitening</h3>
+<p>上述推導不需先進行 whitening。但將 Noise Covariance 做 EVD，\(\mathbf C_n=\mathbf Q_n\mathbf\Lambda_n\mathbf Q_n^T\)，可將距離中的 \(\mathbf C_n^{-1}\) 拆解為：</p>
+\[\mathbf C_n^{-1}=\mathbf Q_n\mathbf\Lambda_n^{-1}\mathbf Q_n^T=\underbrace{\mathbf Q_n\mathbf\Lambda_n^{-1/2}}_{\mathbf W^T}\underbrace{\mathbf\Lambda_n^{-1/2}\mathbf Q_n^T}_{\mathbf W}.\]
+<p>其中 \(\mathbf W\) 正是 <a href="../../signals-and-systems/noise-whitening/#white">Whitening Matrix</a>，滿足 \(\mathbf W\mathbf C_n\mathbf W^T=\mathbf I\)。因此：</p>
+\[d_{w,ab}^2=\mathbf e^T\mathbf H^T\mathbf W^T\mathbf W\mathbf H\mathbf e=\|\mathbf W\mathbf H\mathbf e\|^2.\]
+<p>Mahalanobis distance 即 whitening 空間中的 Euclidean distance。原始距離 \(\|\mathbf H\mathbf e\|\) 只描述 Channel 後的幾何距離，而此處的距離依各方向的 Noise Power 正規化，才能直接用於 PEP。</p>
 <p>定義 Noise-normalized Gram Matrix：</p>
 \[\mathbf G_w=\mathbf H^T\mathbf C_n^{-1}\mathbf H.\]
 <p>其 eigenvalues 代表各 unit eigenvector 方向經過 Channel 變換與 Noise 正規化後的平方距離增益。若 \(\mathbf G_w\mathbf q_i=\lambda_i\mathbf q_i\)，則 \(\lambda_i=\|\mathbf W\mathbf H\mathbf q_i\|^2\)。此處的距離同時考慮 Channel 與 Noise，而非單純接收能量。</p>
