@@ -1342,10 +1342,10 @@
     {
       "id": "colored-noise-ml",
       "name": "Colored Gaussian Noise 的 Residual Likelihood 與 ML Metric、AWGN Metric 的限制",
-      "d": 9.855857103045642,
-      "s": 0.9245673722414154,
-      "last": "2026-12-30T09:58:32.833Z",
-      "due": "2026-12-31T09:58:32.833Z",
+      "d": 9.841229615239433,
+      "s": 0.9764881099780971,
+      "last": "2026-12-31T08:18:08.862Z",
+      "due": "2027-01-01T08:18:08.862Z",
       "sources": [
         {
           "document": "map",
