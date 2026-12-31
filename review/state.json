@@ -1772,6 +1772,42 @@
           "section": "colored-noise"
         }
       ]
+    },
+    {
+      "id": "least-squares-zero-forcing",
+      "name": "Full Column Rank 下 Least Squares 與 ZF 的等價、WH = I 的可行條件",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "zf",
+          "section": "matrix-form"
+        },
+        {
+          "document": "svd",
+          "section": "least-squares"
+        }
+      ]
+    },
+    {
+      "id": "minimum-noise-zero-forcing",
+      "name": "Pseudo-inverse ZF 的子空間映射與 White Noise 下的最小輸出 Noise Power",
+      "d": null,
+      "s": null,
+      "last": null,
+      "due": null,
+      "sources": [
+        {
+          "document": "zf",
+          "section": "matrix-form"
+        },
+        {
+          "document": "svd",
+          "section": "applications"
+        }
+      ]
     }
   ],
   "sources": {
