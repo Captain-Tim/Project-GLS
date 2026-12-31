@@ -1730,10 +1730,10 @@
     {
       "id": "relative-error-sample-size",
       "name": "由 Confidence Level、相對誤差反推 BER Sample Size 與預期 Error Count",
-      "d": null,
-      "s": null,
-      "last": null,
-      "due": null,
+      "d": 2.118103970459015,
+      "s": 2.3065,
+      "last": "2026-12-31T08:18:08.862Z",
+      "due": "2027-01-01T08:18:08.862Z",
       "sources": [
         {
           "document": "ci",
