@@ -1688,10 +1688,10 @@
     {
       "id": "asymptotic-normality-maximum",
       "name": "Consistency 不代表 Asymptotic Normality：Sample Maximum 的 CDF 與 PDF",
-      "d": 2.118103970459015,
-      "s": 2.3065,
-      "last": "2026-12-31T08:18:08.862Z",
-      "due": "2027-01-01T08:18:08.862Z",
+      "d": 1,
+      "s": 18.521754181758595,
+      "last": "2027-01-02T10:35:48.987Z",
+      "due": "2027-01-09T10:35:48.987Z",
       "sources": [
         {
           "document": "ci",
