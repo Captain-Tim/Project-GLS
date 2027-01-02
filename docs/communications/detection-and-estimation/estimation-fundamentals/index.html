@@ -813,7 +813,9 @@ hr {
 @media(max-width:600px){.dark-diagram .panels{grid-template-columns:1fr;gap:1rem;background:none}}
 /* Consistency cases: the 2×2 table selects one case. Without JavaScript, and in print, all cases are shown. */
 .case-table a{display:block;margin:-.35rem -.5rem;border:1px solid transparent;border-radius:6px;padding:.35rem .5rem;text-decoration:none}
-.case-table a:hover{border-color:var(--teal)}
+.case-table th{font-family:var(--sans);font-size:inherit;font-weight:700;letter-spacing:normal;text-transform:none;color:var(--ink)}
+.spec-section .case-table tbody tr:hover td{background:transparent}
+.case-table a:hover{border-color:var(--teal);background:rgba(17,122,101,.09)}
 .case-table a[aria-current]{border-color:var(--teal);color:var(--ink);background:rgba(17,122,101,.14);font-weight:700}
 .case h3{scroll-margin-top:1.5rem}
 @media screen{.cases.ready .case:not(.active){display:none}}
