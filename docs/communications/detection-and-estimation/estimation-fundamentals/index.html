@@ -811,6 +811,12 @@ hr {
 /* Paired panels: side by side with a dashed divider, stacked on narrow screens so labels stay readable. */
 .dark-diagram .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;background:repeating-linear-gradient(rgba(208,216,227,.25) 0 4px,transparent 4px 9px) center/1.5px 100% no-repeat}
 @media(max-width:600px){.dark-diagram .panels{grid-template-columns:1fr;gap:1rem;background:none}}
+/* Interactive Gaussian mixture in the Consistency section. */
+.dark-diagram .mix-control{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding:.4rem 4% 1rem;color:#e2e8f0;font-size:var(--fs-aux);font-weight:700}
+.dark-diagram .mix-control input{flex:1 1 12rem;min-width:0;height:1.75rem;margin:0;accent-color:#86b7ff}
+.dark-diagram .mix-control output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dark-diagram .mix-mass{fill:rgba(104,214,174,.32)}
+.dark-diagram .mix-band{fill:rgba(104,214,174,.08)}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#estimator"><span class="toc-number">01</span><span>Unknown Parameter, Estimator &amp; Estimate</span></a><a href="#bias"><span class="toc-number">02</span><span>Bias &amp; Variance</span></a><a href="#consistency"><span class="toc-number">03</span><span>Consistency</span></a><a href="#averages"><span class="toc-number">04</span><span>Ensemble Average &amp; Time Average</span></a><a href="#wss"><span class="toc-number">05</span><span>WSS &amp; Ergodicity</span></a><a href="#power"><span class="toc-number">06</span><span>Noise Power Estimation</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / DETECTION-AND-ESTIMATION</div><h1>Estimation Fundamentals</h1></header><main class="content">
 <article class="spec-section" id="estimator"><h2>01. Unknown Parameter, Estimator &amp; Estimate</h2>
 <p>Unknown Parameter 是欲估計的未知參數。Estimator 可以視為一個 Random Variable，而 Estimate 就是這個 Random Variable 的一次 realization（sample）。</p>
@@ -844,6 +850,7 @@ hr {
 \[\lim_{L\to\infty}\operatorname{Bias}(\widehat\theta_L)=0,\qquad\lim_{L\to\infty}\operatorname{Var}(\widehat\theta_L)=0\]
 <p>前一節的 Sample Mean 滿足這兩項條件，右圖則可對應至 \(\widehat\mu_L+5\)，其結果集中在 \(\mu+5\)。</p>
 <p>反過來，Unbiased 也不保證 Consistent。例如對具有非零 variance 的 samples，始終只使用第一筆 sample \(X_1\) 估計 \(\mu\)，即使取得更多資料，估計結果的分散程度也不會改變。</p>
+<figure class="dark-diagram" id="consistency-mixture"><div class="mix-control"><label for="mix-n">Sample Size N = <output for="mix-n" data-mix="n">2</output></label><input id="mix-n" type="range" min="2" max="10" step="1" value="2"><span>Bias = 1/N = <output for="mix-n" data-mix="bias">0.50</output></span></div><div class="panels"><svg viewBox="0 0 500 306" role="img" aria-label="真值 θ 附近的局部放大圖。容許區間 θ − ε 到 θ + ε 固定不變，N 增加時主要分量變窄並集中在區間內，區間內的機率趨近 1。"><defs><marker id="ef-mx-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">固定容許區間</tspan><tspan class="note-t" dx="10">θ 附近放大</tspan></text><rect class="mix-band" x="165" y="120" width="180" height="130"/><path class="axis" d="M50 250H466" marker-end="url(#ef-mx-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-mx-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="298">估計值</text><path class="mix-mass" data-mix="mass"/><path class="guide" d="M255 60V250"/><path class="guide" d="M165 120V250M345 120V250" style="stroke:#68d6ae"/><path class="lvl" data-mix="near-b" style="stroke:#efba70"/><path class="lvl" data-mix="near-a"/><text class="eq-t c" x="255" y="274">θ</text><text class="sum-t c" x="165" y="274">θ − ε</text><text class="sum-t c" x="345" y="274">θ + ε</text><text class="sum-t e" x="466" y="98">區間內機率 <tspan data-mix="p"></tspan></text></svg><svg viewBox="0 0 500 306" role="img" aria-label="整體分布。主要分量位於 θ，次要分量位於 θ + N。N 增加時，次要分量的面積趨近零，位置卻離真值越來越遠。"><text x="20" y="30"><tspan class="pn-t">整體分布</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-mx-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-mx-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="298">估計值</text><path class="guide" d="M87 76V250"/><path class="guide" data-mix="far-g" style="stroke:#efba70"/><path class="axis" data-mix="dist" marker-start="url(#ef-mx-x)" marker-end="url(#ef-mx-x)"/><text class="note-t c" y="182" data-mix="dist-t">N</text><path class="lvl" data-mix="far-b" style="stroke:#efba70;fill:rgba(239,186,112,.32)"/><path class="lvl" data-mix="far-a" style="fill:rgba(134,183,255,.2)"/><text class="vec-t" x="98" y="98">主要分量</text><text class="res-t c" y="148" data-mix="far-t">次要分量</text><text class="eq-t c" x="87" y="274">θ</text><text class="res-t c" y="274" data-mix="far-x">θ + N</text></svg><svg viewBox="0 0 500 112" role="img" aria-label="兩個分量的機率權重。次要分量的權重為 1/N²，隨 N 增加趨近零。"><text x="20" y="28"><tspan class="pn-t">機率權重（總和 = 1）</tspan></text><rect x="50" y="44" height="24" width="0" fill="#86b7ff" data-mix="w-a"/><rect x="50" y="44" height="24" width="0" fill="#efba70" data-mix="w-b"/><text class="vec-t" x="50" y="94">主要分量 <tspan data-mix="w-at"></tspan></text><text class="res-t e" x="450" y="94">次要分量 <tspan data-mix="w-bt"></tspan></text></svg><svg viewBox="0 0 500 112" role="img" aria-label="兩個分量對整體 variance 的貢獻，總和固定為 1。N 增加時，幾乎全部來自次要分量。"><text x="20" y="28"><tspan class="pn-t">Variance 貢獻（整體 Variance = 1）</tspan></text><rect x="50" y="44" height="24" width="0" fill="#86b7ff" data-mix="v-a"/><rect x="50" y="44" height="24" width="0" fill="#efba70" data-mix="v-b"/><text class="vec-t" x="50" y="94">主要分量 <tspan data-mix="v-at"></tspan></text><text class="res-t e" x="450" y="94">次要分量 <tspan data-mix="v-bt"></tspan></text></svg></div><figcaption>Biased 但 Consistent 的例子，variance 不趨近零。主要分量為權重 1 − 1/N²、mean θ 的 Gaussian，次要分量為權重 1/N²、mean θ + N 的 Gaussian，兩者各自的 variance 均為 1/N²。上方兩圖的 PDF 採用相同且固定的縱軸尺度，曲線已乘上權重，橫軸尺度則不同。Variance 貢獻為各分量在「與整體 mean 距離平方」的期望值中所占的部分。</figcaption></figure>
 </article>
 <article class="spec-section" id="averages"><h2>04. Ensemble Average &amp; Time Average</h2>
 <p>考慮離散時間的實數 Noise Process \(N[k]\)，其一條實際觀測到的 realization 為 \(n[k]\)。固定時間 \(k\) 時，\(N[k]\) 是 random variable。沿著時間觀測到的 \(n[k]\) 則是一串數值。</p>
@@ -895,4 +902,41 @@ hr {
 <p><a href="../map-ml/">Joint Detection: MAP, ML &amp; Minimum Distance</a> — Likelihood 用於選擇未知 Symbol Sequences，亦可用於估計未知參數。</p>
 <p><a href="../confidence-intervals-sample-size/">Confidence Intervals &amp; Sample Size</a> — 由 Estimator 的 distribution 推導信賴區間與所需樣本數。</p><h3>Dive Deeper</h3><p>Sample Variance 與 \(L-1\) 修正、Maximum Likelihood Estimation、MMSE。待後續推導與理解驗證。</p>
 </article>
-</main></div></div><script>document.addEventListener('DOMContentLoaded',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.querySelector('.content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});</script></body></html>
+</main></div></div><script>document.addEventListener('DOMContentLoaded',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.querySelector('.content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});</script><script>
+(()=>{
+  const root=document.getElementById('consistency-mixture'),input=root.querySelector('input');
+  const el=k=>root.querySelector(`[data-mix="${k}"]`);
+  const EPS=.5,BASE=250,YS=45; // EPS: fixed tolerance, drawn only as the symbol ε. YS: px per unit PDF, shared by both plots.
+  const near={x0:255,s:180,lo:-1.1,hi:1.1},far={x0:87,s:34,lo:-1.08,hi:11}; // x is the estimate minus θ.
+  const pdf=(x,m,sd)=>Math.exp(-(((x-m)/sd)**2)/2)/(sd*Math.sqrt(2*Math.PI));
+  const integrate=(f,a,b,n=400)=>{const h=(b-a)/n;let t=(f(a)+f(b))/2;for(let i=1;i<n;i++)t+=f(a+i*h);return t*h;};
+  const curve=(f,v,a,b,close)=>{
+    a=Math.max(a,v.lo);b=Math.min(b,v.hi);if(a>=b)return '';
+    const X=x=>(v.x0+v.s*x).toFixed(1),pts=Array.from({length:121},(_,i)=>{const x=a+(b-a)*i/120;return `${X(x)} ${(BASE-YS*f(x)).toFixed(1)}`;});
+    return close?`M${X(a)} ${BASE}L${pts.join('L')}L${X(b)} ${BASE}Z`:`M${pts.join('L')}`;
+  };
+  const split=(k,a)=>{
+    el(k+'-a').setAttribute('width',400*a);el(k+'-b').setAttribute('x',50+400*a);el(k+'-b').setAttribute('width',400*(1-a));
+    el(k+'-at').textContent=a.toFixed(3);el(k+'-bt').textContent=(1-a).toFixed(3);
+  };
+  const draw=()=>{
+    const N=+input.value,sd=1/N,w=1/N**2,bias=1/N;
+    const a=x=>(1-w)*pdf(x,0,sd),b=x=>w*pdf(x,N,sd),mix=x=>a(x)+b(x);
+    const p=integrate(mix,-EPS,EPS).toFixed(3),far0=far.x0+far.s*N;
+    el('n').textContent=N;el('bias').textContent=bias.toFixed(2);el('p').textContent=p;
+    el('mass').setAttribute('d',curve(mix,near,-EPS,EPS,true));
+    el('near-a').setAttribute('d',curve(a,near,-4*sd,4*sd));
+    el('near-b').setAttribute('d',curve(b,near,N-4*sd,N+4*sd));
+    el('far-a').setAttribute('d',curve(a,far,-4*sd,4*sd));
+    el('far-b').setAttribute('d',curve(b,far,N-4*sd,N+4*sd));
+    el('far-g').setAttribute('d',`M${far0} 158V250`);
+    el('dist').setAttribute('d',`M${far.x0+3} 190H${far0-3}`);
+    el('dist-t').setAttribute('x',(far.x0+far0)/2);
+    el('far-t').setAttribute('x',far0);el('far-x').setAttribute('x',far0);
+    split('w',1-w);
+    split('v',(1-w)*(sd**2+bias**2)); // The far component contributes w(sd² + (N − bias)²), and the two sum to 1.
+    input.setAttribute('aria-valuetext',`N = ${N}，區間內機率 ${p}，整體 variance 1`);
+  };
+  input.addEventListener('input',draw);draw();
+})();
+</script></body></html>
