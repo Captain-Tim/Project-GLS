@@ -811,12 +811,22 @@ hr {
 /* Paired panels: side by side with a dashed divider, stacked on narrow screens so labels stay readable. */
 .dark-diagram .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;background:repeating-linear-gradient(rgba(208,216,227,.25) 0 4px,transparent 4px 9px) center/1.5px 100% no-repeat}
 @media(max-width:600px){.dark-diagram .panels{grid-template-columns:1fr;gap:1rem;background:none}}
-/* Interactive Gaussian mixture in the Consistency section. */
-.dark-diagram .mix-control{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding:.4rem 4% 1rem;color:#e2e8f0;font-size:var(--fs-aux);font-weight:700}
-.dark-diagram .mix-control input{flex:1 1 12rem;min-width:0;height:1.75rem;margin:0;accent-color:#86b7ff}
-.dark-diagram .mix-control output{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.dark-diagram .mix-mass{fill:rgba(104,214,174,.32)}
-.dark-diagram .mix-band{fill:rgba(104,214,174,.08)}
+/* Consistency cases: the 2×2 table selects one case. Without JavaScript, and in print, all cases are shown. */
+.case-table a{display:block;margin:-.35rem -.5rem;border:1px solid transparent;border-radius:6px;padding:.35rem .5rem;text-decoration:none}
+.case-table a:hover{border-color:var(--teal)}
+.case-table a[aria-current]{border-color:var(--teal);color:var(--ink);background:rgba(17,122,101,.14);font-weight:700}
+.case h3{scroll-margin-top:1.5rem}
+@media screen{.cases.ready .case:not(.active){display:none}}
+.case figure:empty{display:none}
+.case .katex-display{overflow-x:auto;overflow-y:hidden;padding-block:.2em}
+.dark-diagram .pdf-control{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding:.4rem 4% 1rem;color:#e2e8f0;font-size:var(--fs-aux);font-weight:700}
+.dark-diagram .pdf-control input{flex:1 1 12rem;min-width:0;height:1.75rem;margin:0;accent-color:#86b7ff}
+.dark-diagram .pdf-control output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dark-diagram .panels.single{grid-template-columns:minmax(0,520px);justify-content:center;background:none}
+.dark-diagram .mass{fill:rgba(104,214,174,.4)}
+.dark-diagram .band{fill:rgba(104,214,174,.08)}
+.dark-diagram .guide.eps{stroke:#68d6ae}
+.dark-diagram .guide.mean{stroke:#e2e8f0}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script></head><body><div class="layout"><aside class="sidebar"><a class="sidebar-brand" href="../../"><span class="sidebar-brand__name">Communications</span><span class="sidebar-brand__edition">Project-GLS</span></a><nav class="side-toc"><a href="#estimator"><span class="toc-number">01</span><span>Unknown Parameter, Estimator &amp; Estimate</span></a><a href="#bias"><span class="toc-number">02</span><span>Bias &amp; Variance</span></a><a href="#consistency"><span class="toc-number">03</span><span>Consistency</span></a><a href="#averages"><span class="toc-number">04</span><span>Ensemble Average &amp; Time Average</span></a><a href="#wss"><span class="toc-number">05</span><span>WSS &amp; Ergodicity</span></a><a href="#power"><span class="toc-number">06</span><span>Noise Power Estimation</span></a><a class="toc-connections" href="#connections"><span class="toc-number" aria-hidden="true"></span><span>Connections</span></a></nav></aside><div class="main"><header class="site-header"><div class="site-header__kicker">COMMUNICATIONS / DETECTION-AND-ESTIMATION</div><h1>Estimation Fundamentals</h1></header><main class="content">
 <article class="spec-section" id="estimator"><h2>01. Unknown Parameter, Estimator &amp; Estimate</h2>
 <p>Unknown Parameter 是欲估計的未知參數。Estimator 可以視為一個 Random Variable，而 Estimate 就是這個 Random Variable 的一次 realization（sample）。</p>
@@ -846,21 +856,24 @@ hr {
 <p>若 Estimator 具有 PDF \(f_L(t)\)，等價地：</p>
 \[\forall\varepsilon>0,\qquad \lim_{L\to\infty}\int_{\theta-\varepsilon}^{\theta+\varepsilon}f_L(t)\,dt=1.\]
 <p>這是 Convergence in Probability。固定容許區間，觀察其中的積分面積如何隨 \(L\) 改變，而非要求每一條 realization 都收斂，也不要求估計結果恰好等於真值。</p>
-<figure class="dark-diagram"><div class="panels"><svg viewBox="0 0 500 290" role="img" aria-label="樣本數量增加時，分布逐漸變窄並集中在真值，所以 consistent。"><defs><marker id="ef-cs-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">Consistent</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-cs-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-cs-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="274">估計值</text><path class="guide" d="M230 60V250"/><text class="eq-t c" x="230" y="274">真值 θ</text><path class="lvl" d="M50 247.1C62.2 245.9 74.4 244.2 86.5 241.7 98.7 239.1 110.9 235.5 123.1 231.2 135.3 226.8 147.5 221.6 159.6 216.5 171.8 211.4 184 206.5 196.2 203 208.4 199.6 220.5 197.7 232.7 198 244.9 198.3 257.1 200.8 269.3 204.7 281.5 208.5 293.6 213.7 305.8 218.8 318 223.9 330.2 229 342.4 233.1 354.5 237.2 366.7 240.4 378.9 242.8 391.1 245.1 403.3 246.6 415.5 247.6 427.6 248.5 439.8 249 452 249.3" style="stroke:#9099a5"/><path class="lvl" d="M50 250C57.6 249.9 65.2 249.9 72.8 249.7 80.4 249.6 88 249.4 95.6 248.8 103.2 248.2 110.8 247.2 118.4 245.4 126 243.6 133.6 240.8 141.2 236.6 148.9 232.4 156.5 226.6 164.1 219.5 171.7 212.3 179.3 203.8 186.9 195.4 194.5 187 202.1 179 209.7 173.4 217.3 167.9 224.9 165.1 232.5 165.8 240.1 166.5 247.7 170.9 255.3 177.4 262.9 183.9 270.5 192.5 278.1 200.9 285.7 209.3 293.3 217.4 300.9 224 308.5 230.6 316.1 235.6 323.8 239.2 331.4 242.8 339 245 346.6 246.5 354.2 247.9 361.8 248.7 369.4 249.1 377 249.5 384.6 249.7 392.2 249.8 399.8 249.9 407.4 250 415 250"/><path class="lvl" d="M135 249.9C139 249.9 142.9 249.9 146.9 249.6 150.8 249.4 154.8 249.1 158.8 248.2 162.7 247.3 166.7 245.8 170.6 242.8 174.6 239.8 178.5 235.2 182.5 227.8 186.5 220.4 190.4 210 194.4 196.7 198.3 183.4 202.3 167 206.2 150.4 210.2 133.8 214.2 117.2 218.1 105.1 222.1 93 226 85.8 230 85.8 234 85.8 237.9 93 241.9 105.1 245.8 117.2 249.8 133.8 253.8 150.4 257.7 167 261.7 183.4 265.6 196.7 269.6 210 273.5 220.4 277.5 227.8 281.5 235.2 285.4 239.8 289.4 242.8 293.3 245.8 297.3 247.3 301.2 248.2 305.2 249.1 309.2 249.4 313.1 249.6 317.1 249.9 321 249.9 325 249.9" style="stroke:#68d6ae"/><text class="sum-t" x="254" y="116">L 大</text><text class="vec-t" x="274" y="180">L 增加</text><text class="note-t" x="330" y="216">L 小</text></svg><svg viewBox="0 0 500 290" role="img" aria-label="樣本數量增加時，分布逐漸變窄但集中在錯誤中心，而非真值，所以不 consistent。"><text x="20" y="30"><tspan class="pn-t">Not Consistent</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-cs-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-cs-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="274">估計值</text><path class="guide" d="M186 60V250"/><text class="eq-t c" x="186" y="274">真值 θ</text><path class="guide" d="M292 60V250" style="stroke:#efba70"/><text class="res-t c" x="292" y="274">錯誤中心</text><path class="lvl" d="M50 249.7C62.2 249.6 74.4 249.3 86.5 248.8 98.7 248.2 110.9 247.4 123.1 245.9 135.3 244.4 147.5 242.2 159.6 239 171.8 235.9 184 231.8 196.2 227 208.4 222.2 220.5 216.8 232.7 211.9 244.9 207.1 257.1 202.8 269.3 200.3 281.5 197.9 293.6 197.3 305.8 198.9 318 200.4 330.2 204 342.4 208.5 354.5 213 366.7 218.4 378.9 223.4 391.1 228.4 403.3 233 415.5 236.6 427.6 240.2 439.8 242.8 452 244.7" style="stroke:#9099a5"/><path class="lvl" d="M107 250C114.7 250 122.3 249.9 130 249.8 137.7 249.7 145.3 249.5 153 249.1 160.7 248.6 168.3 247.9 176 246.4 183.7 244.9 191.3 242.6 199 238.8 206.7 235.1 214.3 229.9 222 223.2 229.7 216.4 237.3 208.2 245 199.7 252.7 191.2 260.3 182.6 268 176.3 275.7 170 283.3 166 291 165.7 298.7 165.4 306.3 168.8 314 174.7 321.7 180.6 329.3 189 337 197.5 344.7 205.9 352.3 214.4 360 221.4 367.7 228.4 375.3 233.9 383 237.8 390.7 241.8 398.3 244.3 406 246 413.7 247.6 421.3 248.4 429 249 436.7 249.5 444.3 249.7 452 249.8"/><path class="lvl" d="M197 249.9C201 249.9 204.9 249.9 208.9 249.6 212.8 249.4 216.8 249.1 220.8 248.2 224.7 247.3 228.7 245.8 232.6 242.8 236.6 239.8 240.5 235.2 244.5 227.8 248.5 220.4 252.4 210 256.4 196.7 260.3 183.4 264.3 167 268.2 150.4 272.2 133.8 276.2 117.2 280.1 105.1 284.1 93 288 85.8 292 85.8 296 85.8 299.9 93 303.9 105.1 307.8 117.2 311.8 133.8 315.8 150.4 319.7 167 323.7 183.4 327.6 196.7 331.6 210 335.5 220.4 339.5 227.8 343.5 235.2 347.4 239.8 351.4 242.8 355.3 245.8 359.3 247.3 363.2 248.2 367.2 249.1 371.2 249.4 375.1 249.6 379.1 249.9 383 249.9 387 249.9" style="stroke:#68d6ae"/><text class="sum-t" x="316" y="116">L 大</text><text class="vec-t" x="336" y="180">L 增加</text><text class="note-t" x="392" y="216">L 小</text></svg></div></figure>
+<figure class="dark-diagram"><div class="panels"><svg viewBox="0 0 500 290" role="img" aria-label="樣本數量增加時，分布逐漸變窄並集中在真值。固定容許區間 θ − ε 到 θ + ε 內的陰影面積趨近 1，所以 consistent。"><defs><marker id="ef-cs-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">Consistent</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-cs-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-cs-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="274">估計值</text><rect class="band" x="184" y="120" width="92" height="130"/><path class="mass" d="M184 250L184.0 224.8L186.3 219.8L188.6 214.1L190.9 207.7L193.2 200.6L195.5 192.8L197.8 184.5L200.1 175.7L202.4 166.4L204.7 156.9L207.0 147.3L209.3 137.7L211.6 128.4L213.9 119.5L216.2 111.3L218.5 104.0L220.8 97.7L223.1 92.6L225.4 88.9L227.7 86.6L230.0 85.8L232.3 86.6L234.6 88.9L236.9 92.6L239.2 97.7L241.5 104.0L243.8 111.3L246.1 119.5L248.4 128.4L250.7 137.7L253.0 147.3L255.3 156.9L257.6 166.4L259.9 175.7L262.2 184.5L264.5 192.8L266.8 200.6L269.1 207.7L271.4 214.1L273.7 219.8L276.0 224.8L276 250Z"/><path class="guide eps" d="M184 120V250M276 120V250"/><path class="guide" d="M230 60V250"/><text class="eq-t c" x="230" y="274">θ</text><text class="ok-t c" x="184" y="274">θ − ε</text><text class="ok-t c" x="276" y="274">θ + ε</text><path class="lvl" d="M50 247.1C62.2 245.9 74.4 244.2 86.5 241.7 98.7 239.1 110.9 235.5 123.1 231.2 135.3 226.8 147.5 221.6 159.6 216.5 171.8 211.4 184 206.5 196.2 203 208.4 199.6 220.5 197.7 232.7 198 244.9 198.3 257.1 200.8 269.3 204.7 281.5 208.5 293.6 213.7 305.8 218.8 318 223.9 330.2 229 342.4 233.1 354.5 237.2 366.7 240.4 378.9 242.8 391.1 245.1 403.3 246.6 415.5 247.6 427.6 248.5 439.8 249 452 249.3" style="stroke:#9099a5"/><path class="lvl" d="M50 250C57.6 249.9 65.2 249.9 72.8 249.7 80.4 249.6 88 249.4 95.6 248.8 103.2 248.2 110.8 247.2 118.4 245.4 126 243.6 133.6 240.8 141.2 236.6 148.9 232.4 156.5 226.6 164.1 219.5 171.7 212.3 179.3 203.8 186.9 195.4 194.5 187 202.1 179 209.7 173.4 217.3 167.9 224.9 165.1 232.5 165.8 240.1 166.5 247.7 170.9 255.3 177.4 262.9 183.9 270.5 192.5 278.1 200.9 285.7 209.3 293.3 217.4 300.9 224 308.5 230.6 316.1 235.6 323.8 239.2 331.4 242.8 339 245 346.6 246.5 354.2 247.9 361.8 248.7 369.4 249.1 377 249.5 384.6 249.7 392.2 249.8 399.8 249.9 407.4 250 415 250"/><path class="lvl" d="M135 249.9C139 249.9 142.9 249.9 146.9 249.6 150.8 249.4 154.8 249.1 158.8 248.2 162.7 247.3 166.7 245.8 170.6 242.8 174.6 239.8 178.5 235.2 182.5 227.8 186.5 220.4 190.4 210 194.4 196.7 198.3 183.4 202.3 167 206.2 150.4 210.2 133.8 214.2 117.2 218.1 105.1 222.1 93 226 85.8 230 85.8 234 85.8 237.9 93 241.9 105.1 245.8 117.2 249.8 133.8 253.8 150.4 257.7 167 261.7 183.4 265.6 196.7 269.6 210 273.5 220.4 277.5 227.8 281.5 235.2 285.4 239.8 289.4 242.8 293.3 245.8 297.3 247.3 301.2 248.2 305.2 249.1 309.2 249.4 313.1 249.6 317.1 249.9 321 249.9 325 249.9" style="stroke:#68d6ae"/><text class="sum-t" x="254" y="116">L 大</text><text class="vec-t" x="274" y="180">L 增加</text><text class="note-t" x="330" y="216">L 小</text></svg><svg viewBox="0 0 500 290" role="img" aria-label="樣本數量增加時，分布逐漸變窄但集中在錯誤中心。固定容許區間 θ − ε 到 θ + ε 內的陰影面積趨近 0，所以不 consistent。"><text x="20" y="30"><tspan class="pn-t">Not Consistent</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-cs-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-cs-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="274">估計值</text><rect class="band" x="140" y="120" width="92" height="130"/><path class="mass" d="M140 250L140.0 250.0L142.3 250.0L144.6 250.0L146.9 250.0L149.2 250.0L151.5 250.0L153.8 250.0L156.1 250.0L158.4 250.0L160.7 250.0L163.0 250.0L165.3 250.0L167.6 250.0L169.9 250.0L172.2 250.0L174.5 250.0L176.8 250.0L179.1 250.0L181.4 250.0L183.7 250.0L186.0 250.0L188.3 250.0L190.6 250.0L192.9 250.0L195.2 250.0L197.5 249.9L199.8 249.9L202.1 249.9L204.4 249.8L206.7 249.7L209.0 249.6L211.3 249.5L213.6 249.3L215.9 249.0L218.2 248.7L220.5 248.2L222.8 247.6L225.1 246.9L227.4 245.9L229.7 244.7L232.0 243.2L232 250Z"/><path class="guide eps" d="M140 120V250M232 120V250"/><path class="guide" d="M186 60V250"/><text class="eq-t c" x="186" y="274">θ</text><text class="ok-t c" x="140" y="274">θ − ε</text><text class="ok-t c" x="232" y="274">θ + ε</text><path class="guide" d="M292 60V250" style="stroke:#efba70"/><text class="res-t c" x="302" y="274">錯誤中心</text><path class="lvl" d="M50 249.7C62.2 249.6 74.4 249.3 86.5 248.8 98.7 248.2 110.9 247.4 123.1 245.9 135.3 244.4 147.5 242.2 159.6 239 171.8 235.9 184 231.8 196.2 227 208.4 222.2 220.5 216.8 232.7 211.9 244.9 207.1 257.1 202.8 269.3 200.3 281.5 197.9 293.6 197.3 305.8 198.9 318 200.4 330.2 204 342.4 208.5 354.5 213 366.7 218.4 378.9 223.4 391.1 228.4 403.3 233 415.5 236.6 427.6 240.2 439.8 242.8 452 244.7" style="stroke:#9099a5"/><path class="lvl" d="M107 250C114.7 250 122.3 249.9 130 249.8 137.7 249.7 145.3 249.5 153 249.1 160.7 248.6 168.3 247.9 176 246.4 183.7 244.9 191.3 242.6 199 238.8 206.7 235.1 214.3 229.9 222 223.2 229.7 216.4 237.3 208.2 245 199.7 252.7 191.2 260.3 182.6 268 176.3 275.7 170 283.3 166 291 165.7 298.7 165.4 306.3 168.8 314 174.7 321.7 180.6 329.3 189 337 197.5 344.7 205.9 352.3 214.4 360 221.4 367.7 228.4 375.3 233.9 383 237.8 390.7 241.8 398.3 244.3 406 246 413.7 247.6 421.3 248.4 429 249 436.7 249.5 444.3 249.7 452 249.8"/><path class="lvl" d="M197 249.9C201 249.9 204.9 249.9 208.9 249.6 212.8 249.4 216.8 249.1 220.8 248.2 224.7 247.3 228.7 245.8 232.6 242.8 236.6 239.8 240.5 235.2 244.5 227.8 248.5 220.4 252.4 210 256.4 196.7 260.3 183.4 264.3 167 268.2 150.4 272.2 133.8 276.2 117.2 280.1 105.1 284.1 93 288 85.8 292 85.8 296 85.8 299.9 93 303.9 105.1 307.8 117.2 311.8 133.8 315.8 150.4 319.7 167 323.7 183.4 327.6 196.7 331.6 210 335.5 220.4 339.5 227.8 343.5 235.2 347.4 239.8 351.4 242.8 355.3 245.8 359.3 247.3 363.2 248.2 367.2 249.1 371.2 249.4 375.1 249.6 379.1 249.9 383 249.9 387 249.9" style="stroke:#68d6ae"/><text class="sum-t" x="316" y="116">L 大</text><text class="vec-t" x="336" y="180">L 增加</text><text class="note-t" x="392" y="216">L 小</text></svg></div></figure>
 <p>令 \(\mu_L=\mathbb E[\widehat\theta_L]\)。對固定 \(L\)，Bias 與 variance 衡量 Estimator Distribution 的位置與分散程度：</p>
 \[\begin{aligned}\operatorname{Bias}(\widehat\theta_L)&=\int t f_L(t)\,dt-\theta=\mu_L-\theta,\\\operatorname{Var}(\widehat\theta_L)&=\int(t-\mu_L)^2 f_L(t)\,dt.\end{aligned}\]
 <p>Consistency 衡量固定區間內的機率質量，不對區間外的誤差大小加權。Variance 則對偏離 mean 的距離做平方加權，因此兩者並不等價。若為離散分布，將積分改為機率加總即可。</p>
-<div class="table-wrap"><table><thead><tr><th></th><th>Variance → 0</th><th>Variance 不趨近 0</th></tr></thead><tbody>
-<tr><td>Biased</td><td>A：取決於 Bias 是否趨近 0</td><td>B：無法判定</td></tr>
-<tr><td>Unbiased</td><td>C：必然 Consistent</td><td>D：無法判定</td></tr>
+<div class="table-wrap case-table"><table><thead><tr><th></th><th>Variance → 0</th><th>Variance 不趨近 0</th></tr></thead><tbody>
+<tr><td>Biased</td><td><a href="#consistency-case-a">A：取決於 Bias 是否趨近 0</a></td><td><a href="#consistency-case-b">B：無法判定</a></td></tr>
+<tr><td>Unbiased</td><td><a href="#consistency-case-c">C：必然 Consistent</a></td><td><a href="#consistency-case-d">D：無法判定</a></td></tr>
 </tbody></table></div>
-<h3 id="consistency-case-a">Case A — Biased, Variance → 0</h3>
+<div class="cases">
+<div class="case"><h3 id="consistency-case-a">Case A — Biased, Variance → 0</h3>
 <p>由 Chebyshev's Inequality，無須 Gaussian 假設：</p>
 \[\Pr\big(|\widehat\theta_L-\mu_L|>\varepsilon\big)\leq\frac{\operatorname{Var}(\widehat\theta_L)}{\varepsilon^2}.\]
 <p>當 variance 趨近 0，Estimator 與自身 mean 的差依機率趨近 0。此時是否 Consistent，取決於 mean 是否趨近真值。比較兩個 Estimator：</p>
 \[\begin{aligned}\text{A1:}\quad\widehat\theta_L&\sim\mathcal N(\theta+1,1/L),\\\text{A2:}\quad\widehat\theta_L&\sim\mathcal N(\theta+1/L,1/L).\end{aligned}\]
 <p>A1 的分布越來越窄，但集中於 \(\theta+1\)，因此 Inconsistent。A2 的分布在變窄的同時，中心逐漸朝 \(\theta\) 移動，因此 Consistent。對任意有限 \(L\)，兩者皆為 Biased。即使 variance 恆為 0，結論仍相同，此時估計值幾乎必然等於其 mean。</p>
-<h3 id="consistency-case-b">Case B — Biased, Variance 不趨近 0</h3>
+<figure class="dark-diagram" data-figure="a"></figure>
+</div>
+<div class="case"><h3 id="consistency-case-b">Case B — Biased, Variance 不趨近 0</h3>
 <p>若 \(\widehat\theta_L\sim\mathcal N(\theta+1,1)\) 且分布不隨 \(L\) 改變，固定容許區間內的機率不會趨近 1，因此 Inconsistent（B1）。</p>
 <p>反例（B2）：以兩個 Gaussian 組成 Mixture Distribution，令 \(L\geq2\)、\(p_L=1/L^2\)。定義 mean 為 \(m\)、variance 為 \(1/L^2\) 的 Gaussian PDF：</p>
 \[g_L(t;m)=\frac{L}{\sqrt{2\pi}}\exp\!\left[-\frac{L^2(t-m)^2}{2}\right].\]
@@ -869,13 +882,16 @@ hr {
 <p>主要分量逐漸集中於真值，權重 \(1-p_L\to1\)，所以固定容許區間內的機率趨近 1。次要分量的權重趨近 0，但中心 \(\theta+L\) 越離越遠。整體 Bias 與 variance 為：</p>
 \[\begin{aligned}\operatorname{Bias}(\widehat\theta_L)&=p_LL=1/L,\\\operatorname{Var}(\widehat\theta_L)&=\underbrace{1/L^2}_{\text{within-component}}+\underbrace{p_L(1-p_L)L^2}_{\text{between-component}}=1.\end{aligned}\]
 <p>兩個分量各自的 variance 都趨近 0，但分量間的距離增加，抵銷了次要分量權重下降對整體 variance 的影響。因此 B2 是 Biased 且 Consistent，整體 variance 卻不趨近 0。</p>
-<figure class="dark-diagram" id="consistency-mixture"><div class="mix-control"><label for="mix-l">Sample Size L = <output for="mix-l" data-mix="l">2</output></label><input id="mix-l" type="range" min="2" max="10" step="1" value="2"><span>Bias = 1/L = <output for="mix-l" data-mix="bias">0.50</output></span></div><div class="panels"><svg viewBox="0 0 500 306" role="img" aria-label="真值 θ 附近的局部放大圖。容許區間 θ − ε 到 θ + ε 固定不變，L 增加時主要分量變窄並集中在區間內，區間內的機率趨近 1。"><defs><marker id="ef-mx-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">固定容許區間</tspan><tspan class="note-t" dx="10">θ 附近放大</tspan></text><rect class="mix-band" x="165" y="120" width="180" height="130"/><path class="axis" d="M50 250H466" marker-end="url(#ef-mx-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-mx-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="298">估計值</text><path class="mix-mass" data-mix="mass"/><path class="guide" d="M255 60V250"/><path class="guide" d="M165 120V250M345 120V250" style="stroke:#68d6ae"/><path class="lvl" data-mix="near-b" style="stroke:#efba70"/><path class="lvl" data-mix="near-a"/><text class="eq-t c" x="255" y="274">θ</text><text class="sum-t c" x="165" y="274">θ − ε</text><text class="sum-t c" x="345" y="274">θ + ε</text><text class="sum-t e" x="466" y="98">區間內機率 <tspan data-mix="p"></tspan></text></svg><svg viewBox="0 0 500 306" role="img" aria-label="整體分布。主要分量位於 θ，次要分量位於 θ + L。L 增加時，次要分量的面積趨近零，位置卻離真值越來越遠。"><text x="20" y="30"><tspan class="pn-t">整體分布</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-mx-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-mx-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="298">估計值</text><path class="guide" d="M87 76V250"/><path class="guide" data-mix="far-g" style="stroke:#efba70"/><path class="axis" data-mix="dist" marker-start="url(#ef-mx-x)" marker-end="url(#ef-mx-x)"/><text class="note-t c" y="182" data-mix="dist-t">L</text><path class="lvl" data-mix="far-b" style="stroke:#efba70;fill:rgba(239,186,112,.32)"/><path class="lvl" data-mix="far-a" style="fill:rgba(134,183,255,.2)"/><text class="vec-t" x="98" y="98">主要分量</text><text class="res-t c" y="148" data-mix="far-t">次要分量</text><text class="eq-t c" x="87" y="274">θ</text><text class="res-t c" y="274" data-mix="far-x">θ + L</text></svg><svg viewBox="0 0 500 112" role="img" aria-label="兩個分量的機率權重。次要分量的權重為 1/L²，隨 L 增加趨近零。"><text x="20" y="28"><tspan class="pn-t">機率權重（總和 = 1）</tspan></text><rect x="50" y="44" height="24" width="0" fill="#86b7ff" data-mix="w-a"/><rect x="50" y="44" height="24" width="0" fill="#efba70" data-mix="w-b"/><text class="vec-t" x="50" y="94">主要分量 <tspan data-mix="w-at"></tspan></text><text class="res-t e" x="450" y="94">次要分量 <tspan data-mix="w-bt"></tspan></text></svg><svg viewBox="0 0 500 112" role="img" aria-label="兩個分量對整體 variance 的貢獻，總和固定為 1。L 增加時，幾乎全部來自次要分量。"><text x="20" y="28"><tspan class="pn-t">Variance 貢獻（整體 Variance = 1）</tspan></text><rect x="50" y="44" height="24" width="0" fill="#86b7ff" data-mix="v-a"/><rect x="50" y="44" height="24" width="0" fill="#efba70" data-mix="v-b"/><text class="vec-t" x="50" y="94">主要分量 <tspan data-mix="v-at"></tspan></text><text class="res-t e" x="450" y="94">次要分量 <tspan data-mix="v-bt"></tspan></text></svg></div><figcaption>Case B2：兩圖採相同縱軸尺度、不同橫軸尺度。Variance 貢獻包含各分量內部的 variance 及分量 mean 與整體 mean 的平方距離。</figcaption></figure>
-<h3 id="consistency-case-c">Case C — Unbiased, Variance → 0</h3>
+<figure class="dark-diagram" data-figure="b"></figure>
+</div>
+<div class="case"><h3 id="consistency-case-c">Case C — Unbiased, Variance → 0</h3>
 <p>Unbiased 代表 \(\mu_L=\theta\)。代入 Case A 的 Chebyshev's Inequality，可知 Estimator 必然依機率收斂至真值。以 \(\mathcal N(\theta,1/L)\) 為例，分布中心固定在真值並逐漸變窄。此結論不依賴 Gaussian 假設。</p>
 <p>更一般地，Bias 與 variance 同時趨近 0 是 Consistency 的充分條件，而非必要條件：</p>
 \[\lim_{L\to\infty}\operatorname{Bias}(\widehat\theta_L)=0,\qquad\lim_{L\to\infty}\operatorname{Var}(\widehat\theta_L)=0\quad\Longrightarrow\quad\widehat\theta_L\xrightarrow{p}\theta.\]
 <p>前一節的 Sample Mean 滿足這兩項條件。</p>
-<h3 id="consistency-case-d">Case D — Unbiased, Variance 不趨近 0</h3>
+<figure class="dark-diagram" data-figure="c"></figure>
+</div>
+<div class="case"><h3 id="consistency-case-d">Case D — Unbiased, Variance 不趨近 0</h3>
 <p>若 \(\widehat\theta_L\sim\mathcal N(\theta,1)\) 且分布不隨 \(L\) 改變，雖然 Unbiased，但固定容許區間內的機率不會趨近 1，因此 Inconsistent（D1）。例如始終以第一筆具有非零 variance 的 sample \(X_1\) 估計其 mean \(\mu\)。</p>
 <p>反例（D2）：沿用 Case B2 的兩個 Gaussian，保留次要分量位於 \(\theta+L\)，將主要分量的 mean 往左移動 \(a_L\)，使整體 Bias 為 0：</p>
 \[f_L(t)=(1-p_L)g_L(t;\theta-a_L)+p_Lg_L(t;\theta+L).\]
@@ -883,6 +899,9 @@ hr {
 <p>雖然次要分量越來越遠，其權重下降得更快，所以主要分量只需越來越小的偏移即可抵銷 Bias。由於 \(a_L\to0\)，主要分量同時靠近真值、變窄，且權重趨近 1，因此 Consistent。</p>
 \[\begin{aligned}\operatorname{Var}(\widehat\theta_L)&=1/L^2+p_L(1-p_L)(L+a_L)^2\\&=1/L^2+\frac{L^2}{L^2-1}\longrightarrow1.\end{aligned}\]
 <p>D2 恆為 Unbiased，但整體 variance 不趨近 0，仍然 Consistent。</p>
+<figure class="dark-diagram" data-figure="d"></figure>
+</div>
+</div>
 </article>
 <article class="spec-section" id="averages"><h2>04. Ensemble Average &amp; Time Average</h2>
 <p>考慮離散時間的實數 Noise Process \(N[k]\)，其一條實際觀測到的 realization 為 \(n[k]\)。固定時間 \(k\) 時，\(N[k]\) 是 random variable。沿著時間觀測到的 \(n[k]\) 則是一串數值。</p>
@@ -935,40 +954,102 @@ hr {
 <p><a href="../confidence-intervals-sample-size/">Confidence Intervals &amp; Sample Size</a> — 由 Estimator 的 distribution 推導信賴區間與所需樣本數。</p><h3>Dive Deeper</h3><p>Sample Variance 與 \(L-1\) 修正、Maximum Likelihood Estimation、MMSE。待後續推導與理解驗證。</p>
 </article>
 </main></div></div><script>document.addEventListener('DOMContentLoaded',()=>{if(typeof renderMathInElement==='function')renderMathInElement(document.querySelector('.content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});</script><script>
+/* Consistency figures. Every x is the estimate minus θ. */
 (()=>{
-  const root=document.getElementById('consistency-mixture'),input=root.querySelector('input');
-  const el=k=>root.querySelector(`[data-mix="${k}"]`);
-  const EPS=.5,BASE=250,YS=45; // EPS: fixed tolerance, drawn only as the symbol ε. YS: px per unit PDF, shared by both plots.
-  const near={x0:255,s:180,lo:-1.1,hi:1.1},far={x0:87,s:34,lo:-1.08,hi:11}; // x is the estimate minus θ.
-  const pdf=(x,m,sd)=>Math.exp(-(((x-m)/sd)**2)/2)/(sd*Math.sqrt(2*Math.PI));
+  const EPS=.5,BASE=250; // EPS: fixed tolerance, labelled only as the symbol ε.
+  const normal=(mean,sd)=>[{w:1,mean,sd}];
+  const mixture=(L,shift)=>[{w:1-1/L**2,mean:-shift,sd:1/L},{w:1/L**2,mean:L,sd:1/L}];
+  const COLORS=['#86b7ff','#efba70'],FILLS=['rgba(134,183,255,.2)','rgba(239,186,112,.32)'];
+  const NOTE='各圖的 PDF 縱軸尺度相同且固定，整體分布的橫軸另行縮小。曲線已乘上分量權重。';
+  // ys: px per unit PDF, shared by all plots of a figure. near: origin and px per unit of the plots around θ.
+  const figures={
+    a:{min:1,max:40,ys:65,near:{x0:175,s:114,lo:-1.1,hi:2.45},stat:L=>['Variance',1/L],panels:[
+      {id:'A1',model:L=>normal(1,L**-.5),tick:true,label:'A1：中心固定在 θ + 1，L 增加時分布變窄，固定容許區間內的機率趨近 0。'},
+      {id:'A2',ok:true,model:L=>normal(1/L,L**-.5),label:'A2：中心 θ + 1/L 隨 L 增加趨近 θ，分布同時變窄，固定容許區間內的機率趨近 1。'}]},
+    b:{min:2,max:10,ys:45,near:{x0:175,s:114,lo:-1.1,hi:2.45},stat:L=>['B2 Bias',1/L],note:NOTE,panels:[
+      {id:'B1',model:()=>normal(1,1),tick:true,label:'B1：以 θ + 1 為中心的分布不隨 L 改變，固定容許區間內的機率維持不變。'},
+      {id:'B2',ok:true,model:L=>mixture(L,0),near:true,label:'B2 在真值附近：主要分量隨 L 增加集中於 θ，固定容許區間內的機率趨近 1。'},
+      {id:'B2',type:'far',model:L=>mixture(L,0),label:'B2 整體分布：次要分量位於 θ + L，隨 L 增加越來越遠，面積趨近 0。'},
+      {type:'bars',model:L=>mixture(L,0),label:'B2 兩分量的機率權重與 Variance 貢獻。次要分量權重趨近 0，卻占了大部分 variance，總和恆為 1。'}]},
+    c:{min:1,max:40,ys:65,near:{x0:250,s:114,lo:-1.75,hi:1.75},stat:L=>['Variance',1/L],panels:[
+      {id:'C',ok:true,model:L=>normal(0,L**-.5),label:'C：中心固定在 θ，L 增加時分布變窄，固定容許區間內的機率趨近 1。'}]},
+    d:{min:2,max:10,ys:45,near:{x0:250,s:114,lo:-1.75,hi:1.75},stat:()=>['D2 Bias',0],note:NOTE,panels:[
+      {id:'D1',model:()=>normal(0,1),label:'D1：以 θ 為中心的分布不隨 L 改變，固定容許區間內的機率維持不變。'},
+      {id:'D2',ok:true,model:L=>mixture(L,L/(L**2-1)),near:true,shift:true,label:'D2 在真值附近：主要分量中心 θ − a_L 從左側靠近 θ，整體 mean 恆為 θ，固定容許區間內的機率趨近 1。'},
+      {id:'D2',type:'far',model:L=>mixture(L,L/(L**2-1)),label:'D2 整體分布：次要分量位於 θ + L，隨 L 增加越來越遠，面積趨近 0。'},
+      {type:'bars',model:L=>mixture(L,L/(L**2-1)),label:'D2 兩分量的機率權重與 Variance 貢獻。次要分量權重趨近 0，卻占了大部分 variance，總和趨近 1。'}]}
+  };
+  const FAR={x0:110,s:31,lo:-1.9,hi:11};
+  const pdf=(c,x)=>c.w*Math.exp(-(((x-c.mean)/c.sd)**2)/2)/(c.sd*Math.sqrt(2*Math.PI));
   const integrate=(f,a,b,n=400)=>{const h=(b-a)/n;let t=(f(a)+f(b))/2;for(let i=1;i<n;i++)t+=f(a+i*h);return t*h;};
-  const curve=(f,v,a,b,close)=>{
-    a=Math.max(a,v.lo);b=Math.min(b,v.hi);if(a>=b)return '';
-    const X=x=>(v.x0+v.s*x).toFixed(1),pts=Array.from({length:121},(_,i)=>{const x=a+(b-a)*i/120;return `${X(x)} ${(BASE-YS*f(x)).toFixed(1)}`;});
-    return close?`M${X(a)} ${BASE}L${pts.join('L')}L${X(b)} ${BASE}Z`:`M${pts.join('L')}`;
+  const meanOf=m=>m.reduce((t,c)=>t+c.w*c.mean,0);
+  const px=(v,x)=>+(v.x0+v.s*x).toFixed(1);
+  const points=(f,v,ys,a,b)=>Array.from({length:121},(_,i)=>{const x=a+(b-a)*i/120;return `${px(v,x)} ${(BASE-ys*f(x)).toFixed(1)}`;}).join('L');
+  const curve=(c,k,v,ys,filled)=>{
+    const a=Math.max(c.mean-4*c.sd,v.lo),b=Math.min(c.mean+4*c.sd,v.hi);
+    return a<b?`<path class="lvl" d="M${points(x=>pdf(c,x),v,ys,a,b)}" style="stroke:${COLORS[k]}${filled?`;fill:${FILLS[k]}`:''}"/>`:'';
   };
-  const split=(k,a)=>{
-    el(k+'-a').setAttribute('width',400*a);el(k+'-b').setAttribute('x',50+400*a);el(k+'-b').setAttribute('width',400*(1-a));
-    el(k+'-at').textContent=a.toFixed(3);el(k+'-bt').textContent=(1-a).toFixed(3);
+  const text=(cls,x,y,t)=>`<text class="${cls}" x="${x}" y="${y}">${t}</text>`;
+  const sub=(t,i)=>`${t}<tspan baseline-shift="sub" font-size="11">${i}</tspan>`;
+  const axes=m=>`<path class="axis" d="M50 250H466" marker-end="url(#${m})"/><path class="axis" d="M50 250V52" marker-end="url(#${m})"/>${text('note-t',60,62,'PDF')}${text('note-t e',466,298,'估計值')}`;
+  const title=(p,note)=>`<text x="20" y="30"><tspan class="pn-t">${p.id}</tspan>${p.type?'':`<tspan class="${p.ok?'ok-t':'warn-t'}" dx="10">${p.ok?'Consistent':'Inconsistent'}</tspan>`}${note?`<tspan class="note-t" dx="10">${note}</tspan>`:''}</text>`;
+  const probability=m=>integrate(x=>m.reduce((t,c)=>t+pdf(c,x),0),-EPS,EPS);
+
+  const nearPlot=(p,f,L,marker)=>{
+    const m=p.model(L),v=f.near,l=px(v,-EPS),r=px(v,EPS),mean=px(v,meanOf(m)),main=px(v,m[0].mean);
+    return title(p,p.near&&'真值附近')+`<rect class="band" x="${l}" y="120" width="${r-l}" height="130"/>`+axes(marker)
+      +`<path class="mass" d="M${l} ${BASE}L${points(x=>m.reduce((t,c)=>t+pdf(c,x),0),v,f.ys,-EPS,EPS)}L${r} ${BASE}Z"/>`
+      +`<path class="guide" d="M${v.x0} 76V250"/><path class="guide eps" d="M${l} 120V250M${r} 120V250"/><path class="guide mean" d="M${mean} 72V250"/>`
+      +(p.shift?`<path class="guide" d="M${main} 86V250" style="stroke:${COLORS[0]}"/>${text('vec-t e',main-14,98,sub('θ − a','L'))}`:'')
+      +m.map((c,k)=>curve(c,k,v,f.ys)).reverse().join('')
+      +text('note-t c',mean,64,'Mean')+text('eq-t c',v.x0,274,'θ')+text('sum-t c',l,274,'θ − ε')+text('sum-t c',r,274,'θ + ε')
+      +(p.tick?text('eq-t c',mean,274,'θ + 1'):'')+text('sum-t e',466,98,`區間內機率 ${probability(m).toFixed(3)}`);
   };
-  const draw=()=>{
-    const L=+input.value,sd=1/L,w=1/L**2,bias=1/L;
-    const a=x=>(1-w)*pdf(x,0,sd),b=x=>w*pdf(x,L,sd),mix=x=>a(x)+b(x);
-    const p=integrate(mix,-EPS,EPS).toFixed(3),far0=far.x0+far.s*L;
-    el('l').textContent=L;el('bias').textContent=bias.toFixed(2);el('p').textContent=p;
-    el('mass').setAttribute('d',curve(mix,near,-EPS,EPS,true));
-    el('near-a').setAttribute('d',curve(a,near,-4*sd,4*sd));
-    el('near-b').setAttribute('d',curve(b,near,L-4*sd,L+4*sd));
-    el('far-a').setAttribute('d',curve(a,far,-4*sd,4*sd));
-    el('far-b').setAttribute('d',curve(b,far,L-4*sd,L+4*sd));
-    el('far-g').setAttribute('d',`M${far0} 158V250`);
-    el('dist').setAttribute('d',`M${far.x0+3} 190H${far0-3}`);
-    el('dist-t').setAttribute('x',(far.x0+far0)/2);
-    el('far-t').setAttribute('x',far0);el('far-x').setAttribute('x',far0);
-    split('w',1-w);
-    split('v',(1-w)*(sd**2+bias**2)); // The far component contributes w(sd² + (L − bias)²), and the two sum to 1.
-    input.setAttribute('aria-valuetext',`L = ${L}，區間內機率 ${p}，整體 variance 1`);
+  const farPlot=(p,f,L,marker)=>{
+    const m=p.model(L),x=px(FAR,L);
+    return title(p,'整體分布')+axes(marker)
+      +`<path class="guide" d="M${FAR.x0} 76V250"/><path class="guide" d="M${x} 158V250" style="stroke:${COLORS[1]}"/><path class="axis" d="M${FAR.x0+3} 190H${x-3}" marker-start="url(#${marker})" marker-end="url(#${marker})"/>`
+      +m.map((c,k)=>curve(c,k,FAR,f.ys,true)).reverse().join('')
+      +text('note-t c',(FAR.x0+x)/2,182,'L')+text('vec-t',FAR.x0+11,98,'主要分量')+text('res-t c',x,148,'次要分量')+text('eq-t c',FAR.x0,274,'θ')+text('res-t c',x,274,'θ + L');
   };
-  input.addEventListener('input',draw);draw();
+  const barPlot=(p,f,L)=>{
+    const m=p.model(L),mean=meanOf(m),unit=250; // Both bars use the same px per unit, so a length of 1 is comparable.
+    const bar=(y,name,parts,total)=>{
+      const [a,b]=parts.map(t=>t*unit);
+      return `<text x="50" y="${y}"><tspan class="pn-t">${name}</tspan></text>${total?text('eq-t e',466,y,`總和 ${(parts[0]+parts[1]).toFixed(3)}`):''}`
+        +`<rect x="50" y="${y+14}" width="${a}" height="24" fill="${COLORS[0]}"/><rect x="${50+a}" y="${y+14}" width="${b}" height="24" fill="${COLORS[1]}"/>`
+        +text('vec-t',50,y+62,parts[0].toFixed(3))+text('res-t e',50+Math.max(a+b,unit),y+62,parts[1].toFixed(3));
+    };
+    return bar(64,'機率權重',m.map(c=>c.w))+bar(190,'Variance 貢獻',m.map(c=>c.w*(c.sd**2+(c.mean-mean)**2)),true);
+  };
+
+  for(const [key,f] of Object.entries(figures)){
+    const root=document.querySelector(`[data-figure="${key}"]`),marker=`ef-case-${key}`,id=`sample-size-${key}`;
+    root.innerHTML=`<div class="pdf-control"><label for="${id}">Sample Size L = <output for="${id}"></output></label><input id="${id}" type="range" min="${f.min}" max="${f.max}" value="${f.min}"><span><span class="stat"></span> = <output for="${id}"></output></span></div>`
+      +`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="${marker}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs></svg>`
+      +`<div class="panels${f.panels.length===1?' single':''}">${f.panels.map(p=>`<svg viewBox="0 0 500 306" role="img" aria-label="${p.label}"></svg>`).join('')}</div>${f.note?`<figcaption>${f.note}</figcaption>`:''}`;
+    const input=root.querySelector('input'),[size,value]=root.querySelectorAll('output'),svgs=root.querySelectorAll('.panels svg');
+    const draw=()=>{
+      const L=+input.value,[name,v]=f.stat(L);
+      size.textContent=L;root.querySelector('.stat').textContent=name;value.textContent=v.toFixed(2);
+      f.panels.forEach((p,i)=>{svgs[i].innerHTML=(p.type==='far'?farPlot:p.type==='bars'?barPlot:nearPlot)(p,f,L,marker);});
+      input.setAttribute('aria-valuetext',`L = ${L}，${f.panels.filter(p=>!p.type).map(p=>`${p.id} 區間內機率 ${probability(p.model(L)).toFixed(3)}`).join('，')}`);
+    };
+    input.addEventListener('input',draw);draw();
+  }
+
+  // Case selection. The table links keep working as plain anchors, and a direct link opens its case.
+  const box=document.querySelector('.cases'),cases=[...box.children],links=[...document.querySelectorAll('.case-table a')];
+  const show=hash=>{
+    const target=cases.find(c=>'#'+c.querySelector('h3').id===hash);if(!target)return null;
+    cases.forEach(c=>c.classList.toggle('active',c===target));
+    links.forEach(a=>a.hash===hash?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    return target;
+  };
+  const jump=()=>show(location.hash)?.querySelector('h3').scrollIntoView({behavior:'instant'});
+  show(links[0].hash);box.classList.add('ready');
+  links.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();show(a.hash);history.replaceState(null,'',a.hash);}));
+  addEventListener('hashchange',jump);
+  document.addEventListener('DOMContentLoaded',jump); // Runs after the KaTeX listener above, so the position accounts for rendered formulas.
 })();
 </script></body></html>
