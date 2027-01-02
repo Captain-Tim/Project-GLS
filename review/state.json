@@ -1702,10 +1702,10 @@
     {
       "id": "hypothesis-testing-false-alarm",
       "name": "已知理論 BER 的 Hypothesis Testing、Sigma 倍數與 False Alarm",
-      "d": 2.118103970459015,
-      "s": 2.3065,
-      "last": "2026-12-31T08:18:08.862Z",
-      "due": "2027-01-01T08:18:08.862Z",
+      "d": 1,
+      "s": 18.521754181758595,
+      "last": "2027-01-02T10:36:19.116Z",
+      "due": "2027-01-09T10:36:19.116Z",
       "sources": [
         {
           "document": "ci",
