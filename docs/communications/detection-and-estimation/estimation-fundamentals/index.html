@@ -862,8 +862,10 @@ hr {
 <p>A1 的分布越來越窄，但集中於 \(\theta+1\)，因此 Inconsistent。A2 的分布在變窄的同時，中心逐漸朝 \(\theta\) 移動，因此 Consistent。對任意有限 \(L\)，兩者皆為 Biased。即使 variance 恆為 0，結論仍相同，此時估計值幾乎必然等於其 mean。</p>
 <h3 id="consistency-case-b">Case B — Biased, Variance 不趨近 0</h3>
 <p>若 \(\widehat\theta_L\sim\mathcal N(\theta+1,1)\) 且分布不隨 \(L\) 改變，固定容許區間內的機率不會趨近 1，因此 Inconsistent（B1）。</p>
-<p>反例（B2）：以兩個 Gaussian 組成 Mixture Distribution，令 \(L\geq2\)、\(p_L=1/L^2\)，兩個分量的 variance 皆為 \(1/L^2\)。</p>
-\[\widehat\theta_L\sim(1-p_L)\mathcal N(\theta,1/L^2)+p_L\mathcal N(\theta+L,1/L^2).\]
+<p>反例（B2）：以兩個 Gaussian 組成 Mixture Distribution，令 \(L\geq2\)、\(p_L=1/L^2\)。定義 mean 為 \(m\)、variance 為 \(1/L^2\) 的 Gaussian PDF：</p>
+\[g_L(t;m)=\frac{L}{\sqrt{2\pi}}\exp\!\left[-\frac{L^2(t-m)^2}{2}\right].\]
+<p>兩個分量的加權和即為 Estimator 的 PDF：</p>
+\[f_L(t)=(1-p_L)g_L(t;\theta)+p_Lg_L(t;\theta+L).\]
 <p>主要分量逐漸集中於真值，權重 \(1-p_L\to1\)，所以固定容許區間內的機率趨近 1。次要分量的權重趨近 0，但中心 \(\theta+L\) 越離越遠。整體 Bias 與 variance 為：</p>
 \[\begin{aligned}\operatorname{Bias}(\widehat\theta_L)&=p_LL=1/L,\\\operatorname{Var}(\widehat\theta_L)&=\underbrace{1/L^2}_{\text{within-component}}+\underbrace{p_L(1-p_L)L^2}_{\text{between-component}}=1.\end{aligned}\]
 <p>兩個分量各自的 variance 都趨近 0，但分量間的距離增加，抵銷了次要分量權重下降對整體 variance 的影響。因此 B2 是 Biased 且 Consistent，整體 variance 卻不趨近 0。</p>
@@ -876,7 +878,8 @@ hr {
 <h3 id="consistency-case-d">Case D — Unbiased, Variance 不趨近 0</h3>
 <p>若 \(\widehat\theta_L\sim\mathcal N(\theta,1)\) 且分布不隨 \(L\) 改變，雖然 Unbiased，但固定容許區間內的機率不會趨近 1，因此 Inconsistent（D1）。例如始終以第一筆具有非零 variance 的 sample \(X_1\) 估計其 mean \(\mu\)。</p>
 <p>反例（D2）：沿用 Case B2 的兩個 Gaussian，保留次要分量位於 \(\theta+L\)，將主要分量的 mean 往左移動 \(a_L\)，使整體 Bias 為 0：</p>
-\[\begin{aligned}\widehat\theta_L&\sim(1-p_L)\mathcal N(\theta-a_L,1/L^2)+p_L\mathcal N(\theta+L,1/L^2),\\-(1-p_L)a_L+p_LL&=0,\qquad a_L=\frac{L}{L^2-1}.\end{aligned}\]
+\[f_L(t)=(1-p_L)g_L(t;\theta-a_L)+p_Lg_L(t;\theta+L).\]
+\[-(1-p_L)a_L+p_LL=0\quad\Longrightarrow\quad a_L=\frac{L}{L^2-1}.\]
 <p>雖然次要分量越來越遠，其權重下降得更快，所以主要分量只需越來越小的偏移即可抵銷 Bias。由於 \(a_L\to0\)，主要分量同時靠近真值、變窄，且權重趨近 1，因此 Consistent。</p>
 \[\begin{aligned}\operatorname{Var}(\widehat\theta_L)&=1/L^2+p_L(1-p_L)(L+a_L)^2\\&=1/L^2+\frac{L^2}{L^2-1}\longrightarrow1.\end{aligned}\]
 <p>D2 恆為 Unbiased，但整體 variance 不趨近 0，仍然 Consistent。</p>
