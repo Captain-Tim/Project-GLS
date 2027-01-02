@@ -1618,10 +1618,10 @@
     {
       "id": "pseudoinverse-projection",
       "name": "Pseudo-inverse 的 SVD 表示與 A⁺A、AA⁺ 的 Orthogonal Projection 意義",
-      "d": 5.102286904192292,
-      "s": 1.3358997622047517,
-      "last": "2026-12-31T08:18:08.862Z",
-      "due": "2027-01-01T08:18:08.862Z",
+      "d": 3.4509277903004594,
+      "s": 7.453440233847974,
+      "last": "2027-01-02T07:41:40.578Z",
+      "due": "2027-01-05T07:41:40.578Z",
       "sources": [
         {
           "document": "svd",
