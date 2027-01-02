@@ -818,7 +818,6 @@ hr {
 .case h3{scroll-margin-top:1.5rem}
 @media screen{.cases.ready .case:not(.active){display:none}}
 .case figure:empty{display:none}
-.case .katex-display{overflow-x:auto;overflow-y:hidden;padding-block:.2em}
 .dark-diagram .pdf-control{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding:.4rem 4% 1rem;color:#e2e8f0;font-size:var(--fs-aux);font-weight:700}
 .dark-diagram .pdf-control input{flex:1 1 12rem;min-width:0;height:1.75rem;margin:0;accent-color:#86b7ff}
 .dark-diagram .pdf-control output{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -855,50 +854,31 @@ hr {
 \[\forall\varepsilon>0,\qquad \lim_{L\to\infty}\Pr\big(|\widehat\theta_L-\theta|\leq\varepsilon\big)=1.\]
 <p>若 Estimator 具有 PDF \(f_L(t)\)，等價地：</p>
 \[\forall\varepsilon>0,\qquad \lim_{L\to\infty}\int_{\theta-\varepsilon}^{\theta+\varepsilon}f_L(t)\,dt=1.\]
-<p>這是 Convergence in Probability。固定容許區間，觀察其中的積分面積如何隨 \(L\) 改變，而非要求每一條 realization 都收斂，也不要求估計結果恰好等於真值。</p>
+<p>這是 Convergence in Probability，不要求每一條 realization 都收斂，也不要求估計結果恰好等於真值。</p>
 <figure class="dark-diagram"><div class="panels"><svg viewBox="0 0 500 290" role="img" aria-label="樣本數量增加時，分布逐漸變窄並集中在真值。固定容許區間 θ − ε 到 θ + ε 內的陰影面積趨近 1，所以 consistent。"><defs><marker id="ef-cs-x" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9099a5"/></marker></defs><text x="20" y="30"><tspan class="pn-t">Consistent</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-cs-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-cs-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="274">估計值</text><rect class="band" x="184" y="120" width="92" height="130"/><path class="mass" d="M184 250L184.0 224.8L186.3 219.8L188.6 214.1L190.9 207.7L193.2 200.6L195.5 192.8L197.8 184.5L200.1 175.7L202.4 166.4L204.7 156.9L207.0 147.3L209.3 137.7L211.6 128.4L213.9 119.5L216.2 111.3L218.5 104.0L220.8 97.7L223.1 92.6L225.4 88.9L227.7 86.6L230.0 85.8L232.3 86.6L234.6 88.9L236.9 92.6L239.2 97.7L241.5 104.0L243.8 111.3L246.1 119.5L248.4 128.4L250.7 137.7L253.0 147.3L255.3 156.9L257.6 166.4L259.9 175.7L262.2 184.5L264.5 192.8L266.8 200.6L269.1 207.7L271.4 214.1L273.7 219.8L276.0 224.8L276 250Z"/><path class="guide eps" d="M184 120V250M276 120V250"/><path class="guide" d="M230 60V250"/><text class="eq-t c" x="230" y="274">θ</text><text class="ok-t c" x="184" y="274">θ − ε</text><text class="ok-t c" x="276" y="274">θ + ε</text><path class="lvl" d="M50 247.1C62.2 245.9 74.4 244.2 86.5 241.7 98.7 239.1 110.9 235.5 123.1 231.2 135.3 226.8 147.5 221.6 159.6 216.5 171.8 211.4 184 206.5 196.2 203 208.4 199.6 220.5 197.7 232.7 198 244.9 198.3 257.1 200.8 269.3 204.7 281.5 208.5 293.6 213.7 305.8 218.8 318 223.9 330.2 229 342.4 233.1 354.5 237.2 366.7 240.4 378.9 242.8 391.1 245.1 403.3 246.6 415.5 247.6 427.6 248.5 439.8 249 452 249.3" style="stroke:#9099a5"/><path class="lvl" d="M50 250C57.6 249.9 65.2 249.9 72.8 249.7 80.4 249.6 88 249.4 95.6 248.8 103.2 248.2 110.8 247.2 118.4 245.4 126 243.6 133.6 240.8 141.2 236.6 148.9 232.4 156.5 226.6 164.1 219.5 171.7 212.3 179.3 203.8 186.9 195.4 194.5 187 202.1 179 209.7 173.4 217.3 167.9 224.9 165.1 232.5 165.8 240.1 166.5 247.7 170.9 255.3 177.4 262.9 183.9 270.5 192.5 278.1 200.9 285.7 209.3 293.3 217.4 300.9 224 308.5 230.6 316.1 235.6 323.8 239.2 331.4 242.8 339 245 346.6 246.5 354.2 247.9 361.8 248.7 369.4 249.1 377 249.5 384.6 249.7 392.2 249.8 399.8 249.9 407.4 250 415 250"/><path class="lvl" d="M135 249.9C139 249.9 142.9 249.9 146.9 249.6 150.8 249.4 154.8 249.1 158.8 248.2 162.7 247.3 166.7 245.8 170.6 242.8 174.6 239.8 178.5 235.2 182.5 227.8 186.5 220.4 190.4 210 194.4 196.7 198.3 183.4 202.3 167 206.2 150.4 210.2 133.8 214.2 117.2 218.1 105.1 222.1 93 226 85.8 230 85.8 234 85.8 237.9 93 241.9 105.1 245.8 117.2 249.8 133.8 253.8 150.4 257.7 167 261.7 183.4 265.6 196.7 269.6 210 273.5 220.4 277.5 227.8 281.5 235.2 285.4 239.8 289.4 242.8 293.3 245.8 297.3 247.3 301.2 248.2 305.2 249.1 309.2 249.4 313.1 249.6 317.1 249.9 321 249.9 325 249.9" style="stroke:#68d6ae"/><text class="sum-t" x="254" y="116">L 大</text><text class="vec-t" x="274" y="180">L 增加</text><text class="note-t" x="330" y="216">L 小</text></svg><svg viewBox="0 0 500 290" role="img" aria-label="樣本數量增加時，分布逐漸變窄但集中在錯誤中心。固定容許區間 θ − ε 到 θ + ε 內的陰影面積趨近 0，所以不 consistent。"><text x="20" y="30"><tspan class="pn-t">Not Consistent</tspan></text><path class="axis" d="M50 250H466" marker-end="url(#ef-cs-x)"/><path class="axis" d="M50 250V52" marker-end="url(#ef-cs-x)"/><text class="note-t" x="60" y="62">PDF</text><text class="note-t e" x="466" y="274">估計值</text><rect class="band" x="140" y="120" width="92" height="130"/><path class="mass" d="M140 250L140.0 250.0L142.3 250.0L144.6 250.0L146.9 250.0L149.2 250.0L151.5 250.0L153.8 250.0L156.1 250.0L158.4 250.0L160.7 250.0L163.0 250.0L165.3 250.0L167.6 250.0L169.9 250.0L172.2 250.0L174.5 250.0L176.8 250.0L179.1 250.0L181.4 250.0L183.7 250.0L186.0 250.0L188.3 250.0L190.6 250.0L192.9 250.0L195.2 250.0L197.5 249.9L199.8 249.9L202.1 249.9L204.4 249.8L206.7 249.7L209.0 249.6L211.3 249.5L213.6 249.3L215.9 249.0L218.2 248.7L220.5 248.2L222.8 247.6L225.1 246.9L227.4 245.9L229.7 244.7L232.0 243.2L232 250Z"/><path class="guide eps" d="M140 120V250M232 120V250"/><path class="guide" d="M186 60V250"/><text class="eq-t c" x="186" y="274">θ</text><text class="ok-t c" x="140" y="274">θ − ε</text><text class="ok-t c" x="232" y="274">θ + ε</text><path class="guide" d="M292 60V250" style="stroke:#efba70"/><text class="res-t c" x="302" y="274">錯誤中心</text><path class="lvl" d="M50 249.7C62.2 249.6 74.4 249.3 86.5 248.8 98.7 248.2 110.9 247.4 123.1 245.9 135.3 244.4 147.5 242.2 159.6 239 171.8 235.9 184 231.8 196.2 227 208.4 222.2 220.5 216.8 232.7 211.9 244.9 207.1 257.1 202.8 269.3 200.3 281.5 197.9 293.6 197.3 305.8 198.9 318 200.4 330.2 204 342.4 208.5 354.5 213 366.7 218.4 378.9 223.4 391.1 228.4 403.3 233 415.5 236.6 427.6 240.2 439.8 242.8 452 244.7" style="stroke:#9099a5"/><path class="lvl" d="M107 250C114.7 250 122.3 249.9 130 249.8 137.7 249.7 145.3 249.5 153 249.1 160.7 248.6 168.3 247.9 176 246.4 183.7 244.9 191.3 242.6 199 238.8 206.7 235.1 214.3 229.9 222 223.2 229.7 216.4 237.3 208.2 245 199.7 252.7 191.2 260.3 182.6 268 176.3 275.7 170 283.3 166 291 165.7 298.7 165.4 306.3 168.8 314 174.7 321.7 180.6 329.3 189 337 197.5 344.7 205.9 352.3 214.4 360 221.4 367.7 228.4 375.3 233.9 383 237.8 390.7 241.8 398.3 244.3 406 246 413.7 247.6 421.3 248.4 429 249 436.7 249.5 444.3 249.7 452 249.8"/><path class="lvl" d="M197 249.9C201 249.9 204.9 249.9 208.9 249.6 212.8 249.4 216.8 249.1 220.8 248.2 224.7 247.3 228.7 245.8 232.6 242.8 236.6 239.8 240.5 235.2 244.5 227.8 248.5 220.4 252.4 210 256.4 196.7 260.3 183.4 264.3 167 268.2 150.4 272.2 133.8 276.2 117.2 280.1 105.1 284.1 93 288 85.8 292 85.8 296 85.8 299.9 93 303.9 105.1 307.8 117.2 311.8 133.8 315.8 150.4 319.7 167 323.7 183.4 327.6 196.7 331.6 210 335.5 220.4 339.5 227.8 343.5 235.2 347.4 239.8 351.4 242.8 355.3 245.8 359.3 247.3 363.2 248.2 367.2 249.1 371.2 249.4 375.1 249.6 379.1 249.9 383 249.9 387 249.9" style="stroke:#68d6ae"/><text class="sum-t" x="316" y="116">L 大</text><text class="vec-t" x="336" y="180">L 增加</text><text class="note-t" x="392" y="216">L 小</text></svg></div></figure>
-<p>令 \(\mu_L=\mathbb E[\widehat\theta_L]\)。對固定 \(L\)，Bias 與 variance 衡量 Estimator Distribution 的位置與分散程度：</p>
-\[\begin{aligned}\operatorname{Bias}(\widehat\theta_L)&=\int t f_L(t)\,dt-\theta=\mu_L-\theta,\\\operatorname{Var}(\widehat\theta_L)&=\int(t-\mu_L)^2 f_L(t)\,dt.\end{aligned}\]
-<p>Consistency 衡量固定區間內的機率質量，不對區間外的誤差大小加權。Variance 則對偏離 mean 的距離做平方加權，因此兩者並不等價。若為離散分布，將積分改為機率加總即可。</p>
+<p>Consistency 只看固定區間內的機率質量，variance 則對偏離 mean 的距離做平方加權，因此兩者並不等價。Bias 與 variance 同時趨近 0 是 Consistency 的充分條件，而非必要條件，且不需 Gaussian 假設。</p>
 <div class="table-wrap case-table"><table><thead><tr><th></th><th>Variance → 0</th><th>Variance 不趨近 0</th></tr></thead><tbody>
 <tr><td>Biased</td><td><a href="#consistency-case-a">A：取決於 Bias 是否趨近 0</a></td><td><a href="#consistency-case-b">B：無法判定</a></td></tr>
 <tr><td>Unbiased</td><td><a href="#consistency-case-c">C：必然 Consistent</a></td><td><a href="#consistency-case-d">D：無法判定</a></td></tr>
 </tbody></table></div>
 <div class="cases">
 <div class="case"><h3 id="consistency-case-a">Case A — Biased, Variance → 0</h3>
-<p>由 Chebyshev's Inequality，無須 Gaussian 假設：</p>
-\[\Pr\big(|\widehat\theta_L-\mu_L|>\varepsilon\big)\leq\frac{\operatorname{Var}(\widehat\theta_L)}{\varepsilon^2}.\]
-<p>當 variance 趨近 0，Estimator 與自身 mean 的差依機率趨近 0。此時是否 Consistent，取決於 mean 是否趨近真值。比較兩個 Estimator：</p>
-\[\begin{aligned}\text{A1:}\quad\widehat\theta_L&\sim\mathcal N(\theta+1,1/L),\\\text{A2:}\quad\widehat\theta_L&\sim\mathcal N(\theta+1/L,1/L).\end{aligned}\]
-<p>A1 的分布越來越窄，但集中於 \(\theta+1\)，因此 Inconsistent。A2 的分布在變窄的同時，中心逐漸朝 \(\theta\) 移動，因此 Consistent。對任意有限 \(L\)，兩者皆為 Biased。即使 variance 恆為 0，結論仍相同，此時估計值幾乎必然等於其 mean。</p>
+<p>Variance 趨近 0 時，分布集中於自身的 mean，是否 Consistent 取決於 mean 是否趨近真值。</p>
+<p>A1 的中心固定在 \(\theta+1\)，因此 Inconsistent。A2 的中心 \(\theta+1/L\) 逐漸靠近 \(\theta\)，因此 Consistent。</p>
 <figure class="dark-diagram" data-figure="a"></figure>
 </div>
 <div class="case"><h3 id="consistency-case-b">Case B — Biased, Variance 不趨近 0</h3>
-<p>若 \(\widehat\theta_L\sim\mathcal N(\theta+1,1)\) 且分布不隨 \(L\) 改變，固定容許區間內的機率不會趨近 1，因此 Inconsistent（B1）。</p>
-<p>反例（B2）：以兩個 Gaussian 組成 Mixture Distribution，令 \(L\geq2\)、\(p_L=1/L^2\)。定義 mean 為 \(m\)、variance 為 \(1/L^2\) 的 Gaussian PDF：</p>
-\[g_L(t;m)=\frac{L}{\sqrt{2\pi}}\exp\!\left[-\frac{L^2(t-m)^2}{2}\right].\]
-<p>兩個分量的加權和即為 Estimator 的 PDF：</p>
-\[f_L(t)=(1-p_L)g_L(t;\theta)+p_Lg_L(t;\theta+L).\]
-<p>主要分量逐漸集中於真值，權重 \(1-p_L\to1\)，所以固定容許區間內的機率趨近 1。次要分量的權重趨近 0，但中心 \(\theta+L\) 越離越遠。整體 Bias 與 variance 為：</p>
-\[\begin{aligned}\operatorname{Bias}(\widehat\theta_L)&=p_LL=1/L,\\\operatorname{Var}(\widehat\theta_L)&=\underbrace{1/L^2}_{\text{within-component}}+\underbrace{p_L(1-p_L)L^2}_{\text{between-component}}=1.\end{aligned}\]
-<p>兩個分量各自的 variance 都趨近 0，但分量間的距離增加，抵銷了次要分量權重下降對整體 variance 的影響。因此 B2 是 Biased 且 Consistent，整體 variance 卻不趨近 0。</p>
+<p>B1 的分布不隨 \(L\) 改變，區間內的機率不會趨近 1，因此 Inconsistent。</p>
+<p>B2 由兩個 Gaussian 分量組成。主要分量集中於 \(\theta\)，次要分量的權重趨近 0，因此 Consistent。但次要分量的中心 \(\theta+L\) 越離越遠，抵銷了權重下降的影響，整體 variance 恆為 1。</p>
 <figure class="dark-diagram" data-figure="b"></figure>
 </div>
 <div class="case"><h3 id="consistency-case-c">Case C — Unbiased, Variance → 0</h3>
-<p>Unbiased 代表 \(\mu_L=\theta\)。代入 Case A 的 Chebyshev's Inequality，可知 Estimator 必然依機率收斂至真值。以 \(\mathcal N(\theta,1/L)\) 為例，分布中心固定在真值並逐漸變窄。此結論不依賴 Gaussian 假設。</p>
-<p>更一般地，Bias 與 variance 同時趨近 0 是 Consistency 的充分條件，而非必要條件：</p>
-\[\lim_{L\to\infty}\operatorname{Bias}(\widehat\theta_L)=0,\qquad\lim_{L\to\infty}\operatorname{Var}(\widehat\theta_L)=0\quad\Longrightarrow\quad\widehat\theta_L\xrightarrow{p}\theta.\]
-<p>前一節的 Sample Mean 滿足這兩項條件。</p>
+<p>分布中心固定在真值，variance 又趨近 0，機率質量必然集中於 \(\theta\)，因此 Consistent。前一節的 Sample Mean 即為一例。</p>
 <figure class="dark-diagram" data-figure="c"></figure>
 </div>
 <div class="case"><h3 id="consistency-case-d">Case D — Unbiased, Variance 不趨近 0</h3>
-<p>若 \(\widehat\theta_L\sim\mathcal N(\theta,1)\) 且分布不隨 \(L\) 改變，雖然 Unbiased，但固定容許區間內的機率不會趨近 1，因此 Inconsistent（D1）。例如始終以第一筆具有非零 variance 的 sample \(X_1\) 估計其 mean \(\mu\)。</p>
-<p>反例（D2）：沿用 Case B2 的兩個 Gaussian，保留次要分量位於 \(\theta+L\)，將主要分量的 mean 往左移動 \(a_L\)，使整體 Bias 為 0：</p>
-\[f_L(t)=(1-p_L)g_L(t;\theta-a_L)+p_Lg_L(t;\theta+L).\]
-\[-(1-p_L)a_L+p_LL=0\quad\Longrightarrow\quad a_L=\frac{L}{L^2-1}.\]
-<p>雖然次要分量越來越遠，其權重下降得更快，所以主要分量只需越來越小的偏移即可抵銷 Bias。由於 \(a_L\to0\)，主要分量同時靠近真值、變窄，且權重趨近 1，因此 Consistent。</p>
-\[\begin{aligned}\operatorname{Var}(\widehat\theta_L)&=1/L^2+p_L(1-p_L)(L+a_L)^2\\&=1/L^2+\frac{L^2}{L^2-1}\longrightarrow1.\end{aligned}\]
-<p>D2 恆為 Unbiased，但整體 variance 不趨近 0，仍然 Consistent。</p>
+<p>D1 的中心在 \(\theta\)，但分布不隨 \(L\) 改變，因此 Inconsistent。例如始終只用第一筆具有非零 variance 的 sample \(X_1\) 估計其 mean \(\mu\)。</p>
+<p>D2 沿用 B2 的次要分量，並將主要分量往左偏移 \(a_L\)，使整體 Bias 為 0。次要分量的權重下降得比距離增加更快，所以 \(a_L\to0\)，主要分量仍集中於 \(\theta\)，因此 Consistent，整體 variance 則趨近 1。</p>
 <figure class="dark-diagram" data-figure="d"></figure>
 </div>
 </div>
